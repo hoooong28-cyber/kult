@@ -20,6 +20,11 @@ export interface ImportedList {
 
 export class ImportError extends Error {}
 
+// Keep the browser deadline beyond the function's 55 s ceiling.
+export const NAVER_IMPORT_CLIENT_TIMEOUT_MS = 60_000;
+const IMPORT_TIMEOUT_MS = 48_000;
+const FIRST_PAGE_TIMEOUT_MS = 36_000;
+
 // Only these public navigation URLs may be resolved. Never forward user cookies.
 export const NAVER_IMPORT_HOSTS: readonly string[] = [
   'naver.me', 'pages.map.naver.com', 'map.naver.com', 'm.map.naver.com', 'm.place.naver.com', 'place.naver.com',
@@ -160,7 +165,7 @@ async function readBookmarkPage(endpoint: URL, request: typeof fetch, signal: Ab
 
 export async function fetchSharedList(input: string, request: typeof fetch = fetch): Promise<ImportedList> {
   let url = validateListUrl(input);
-  const signal = AbortSignal.timeout(25000);
+  const signal = AbortSignal.timeout(IMPORT_TIMEOUT_MS);
   let shareId = shareIdFromUrl(url);
   let singlePlaceId = singlePlaceIdFromUrl(url);
   for (let hops = 0; !shareId && !singlePlaceId && hops < 4; hops++) {
@@ -213,7 +218,9 @@ export async function fetchSharedList(input: string, request: typeof fetch = fet
     return parseBookmarkPage(await readBookmarkPage(endpoint, request, pageSignal), folderId);
   };
 
-  const first = await fetchPage(0, signal);
+  // The first page must obtain the count before any later page can run.
+  // Keep its 12 s attempts intact, but allow a third after two slow 5xx responses.
+  const first = await fetchPage(0, AbortSignal.any([signal, AbortSignal.timeout(FIRST_PAGE_TIMEOUT_MS)]));
   const { name, total } = first;
   if (total > 500) throw new ImportError('한 목록당 최대 500개를 가져올 수 있습니다. 목록을 나눠주세요.');
   if (total > pageSize && first.rawCount !== pageSize) {

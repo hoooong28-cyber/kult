@@ -35,3 +35,35 @@ test('empty lists are a valid snapshot',async()=>{
 });
 
 test('accepts single-place links supported by current main',()=>{assert.equal(validateListUrl('https://map.naver.com/p/entry/place/123').hostname,'map.naver.com');});
+
+test('two slow initial 500s still leave time for a third first-page request and a four-page batch', async t => {
+ const abortTimeout = AbortSignal.timeout.bind(AbortSignal);
+ t.mock.method(AbortSignal, 'timeout', ms => abortTimeout(ms / 10));
+ const delay = (ms, signal) => new Promise((resolve, reject) => {
+   if (signal.aborted) return reject(signal.reason);
+   const cancel = () => { clearTimeout(timer); reject(signal.reason); };
+   const timer = setTimeout(() => {
+     signal.removeEventListener('abort', cancel);
+     resolve();
+   }, ms);
+   signal.addEventListener('abort', cancel, {once:true});
+ });
+ let firstAttempts=0, activeLater=0, peakLater=0;
+ const calls=[];
+ const result=await fetchSharedList(url, async (u, {signal}) => {
+   const offset=Number(new URL(u).searchParams.get('start')); calls.push(offset);
+   if (offset===0 && ++firstAttempts<=2) {
+     await delay(1050,signal);
+     return new Response(null,{status:500});
+   }
+   if (offset!==0) {
+     activeLater++; peakLater=Math.max(peakLater,activeLater);
+     try { await delay(30,signal); } finally { activeLater--; }
+   }
+   return page(offset,86);
+ });
+ assert.equal(result.places.length,86);
+ assert.equal(new Set(result.places.map(p=>p.id)).size,86);
+ assert.equal(peakLater,4);
+ assert.deepEqual(calls,[0,0,0,20,40,60,80]);
+});

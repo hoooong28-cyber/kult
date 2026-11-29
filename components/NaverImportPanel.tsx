@@ -2,7 +2,7 @@
 
 import { MapLink } from './Interaction';
 import { useEffect, useMemo, useState } from 'react';
-import { ImportedList, mergeImportedLists, uniqueImportedPlaces } from '@/lib/naverImport';
+import { ImportedList, mergeImportedLists, uniqueImportedPlaces, NAVER_IMPORT_CLIENT_TIMEOUT_MS } from '@/lib/naverImport';
 
 import { getCurrentUser } from '@/lib/userStore';
 
@@ -50,7 +50,7 @@ export default function NaverImportPanel({
     try {
       const response = await fetch('/api/import/naver', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: link }), signal: AbortSignal.timeout(30000),
+        body: JSON.stringify({ url: link }), signal: AbortSignal.timeout(NAVER_IMPORT_CLIENT_TIMEOUT_MS),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || '목록을 불러오지 못했습니다.');
