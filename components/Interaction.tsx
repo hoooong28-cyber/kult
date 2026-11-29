@@ -41,10 +41,61 @@ export function StoryReading({storyId,children}: {storyId:string;children:ReactN
   return <article ref={ref}>{children}<div ref={end} aria-hidden="true" className="h-1" /></article>;
 }
 export function ShareButton({context}: {context:InteractionContext}) {
-  const [message,setMessage]=useState('');
-  return <div><button className="min-h-11 border border-stone-400 rounded-xl px-4 py-2 text-sm" onClick={async () => {
-    const url=new URL(window.location.href);url.search='';url.hash='';
-    const nativeShare = typeof navigator.share === 'function';
-    try {if(nativeShare) await navigator.share({title:document.title,url:url.toString()});else await navigator.clipboard.writeText(url.toString());track('share',{...context,recommendation_source:sourceFromLocation()});setMessage(nativeShare?'공유했습니다.':'링크를 복사했습니다.');}catch(e){if(!(e instanceof Error && e.name==='AbortError'))setMessage('공유하지 못했습니다. 주소를 직접 복사해 주세요.');}
-  }}>공유하기</button>{message && <p role="status" className="text-xs mt-2">{message}</p>}</div>;
+  const [message, setMessage] = useState('');
+  const [manualUrl, setManualUrl] = useState('');
+  const [busy, setBusy] = useState(false);
+  const actionInFlight = useRef(false);
+
+  async function share(copyOnly: boolean) {
+    if (actionInFlight.current) return;
+    actionInFlight.current = true;
+    setBusy(true);
+    setMessage('');
+    setManualUrl('');
+    // Don't send the entry source, save state, or private fragment to recipients.
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.search = '';
+    cleanUrl.hash = '';
+    const url = cleanUrl.href;
+    const recommendationSource = sourceFromLocation();
+    try {
+      if (!copyOnly && typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: document.title, url });
+          track('share', { ...context, recommendation_source: recommendationSource });
+        } catch (error) {
+          if (!(error instanceof Error && error.name === 'AbortError')) {
+            // Native sharing can consume the original click's clipboard permission.
+            setMessage('공유 앱을 열지 못했어요. 링크 복사를 눌러 주세요.');
+          }
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        track('share', { ...context, recommendation_source: recommendationSource });
+        setMessage('링크를 복사했어요.');
+      } catch {
+        setManualUrl(url);
+        setMessage('아래 링크를 직접 복사해 주세요.');
+      }
+    } finally {
+      actionInFlight.current = false;
+      setBusy(false);
+    }
+  }
+
+  const buttonClass = 'min-h-11 rounded-xl border border-stone-400 px-4 py-2 text-sm';
+  return <div className="min-w-0 max-w-full">
+    <div className="flex flex-wrap gap-2">
+      <button type="button" className={buttonClass} aria-disabled={busy} onClick={() => share(false)}>공유하기</button>
+      <button type="button" className={buttonClass} aria-disabled={busy} onClick={() => share(true)}>링크 복사</button>
+    </div>
+    <p role="status" className={message ? 'mt-2 text-xs' : 'sr-only'}>{message}</p>
+    {manualUrl && <input
+      type="url" readOnly aria-label="공유 링크" value={manualUrl}
+      onFocus={(event) => event.currentTarget.select()}
+      className="mt-2 w-full max-w-md rounded border border-stone-400 bg-transparent px-3 py-2 text-sm"
+    />}
+  </div>;
 }
