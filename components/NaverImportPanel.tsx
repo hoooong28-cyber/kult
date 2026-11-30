@@ -3,6 +3,7 @@
 import { MapLink } from './Interaction';
 import { useEffect, useMemo, useState } from 'react';
 import { ImportedList, uniqueImportedPlaces } from '@/lib/naverImport';
+import { NAVER_IMPORT_FAILURE, NAVER_IMPORT_TIMEOUT, readNaverImportResponse } from '@/lib/naverImportResponse';
 
 import { getCurrentUser, subscribeUser } from '@/lib/userStore';
 import { getLocalNaverLists, importedListEvent, saveLocalNaverList } from '@/lib/localNaverLists';
@@ -56,11 +57,14 @@ export default function NaverImportPanel({
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: link }), signal: AbortSignal.timeout(30000),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || '목록을 불러오지 못했습니다.');
+      const list = await readNaverImportResponse(response);
       if (ownerAtRequest && ownerAtRequest !== getCurrentUser()?.id) return;
-      setPreview(data.list);
-    } catch (e) { setError(e instanceof Error && e.name !== 'TimeoutError' ? e.message : '응답이 늦어지고 있습니다. 잠시 후 다시 시도해주세요.'); }
+      setPreview(list);
+    } catch (e) {
+      const message = e instanceof Error && e.name === 'TimeoutError' ? NAVER_IMPORT_TIMEOUT
+        : e instanceof Error && !(e instanceof TypeError) ? e.message : NAVER_IMPORT_FAILURE;
+      setError(message);
+    }
     finally { setBusy(false); }
   }
 
