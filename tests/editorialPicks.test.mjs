@@ -81,3 +81,23 @@ test('Yeonnam purpose tabs get distinct first picks and shared places receive di
  assert.notEqual(pickCopy(shared,'date').ko,pickCopy(shared,'friends').ko);
  assert.equal(pickCopy(shared,undefined).ko,shared.reason);
 });
+
+test('every shared venue has a distinct reason in both languages for each eligible purpose', () => {
+  let shared = 0;
+  for (const { slug } of picks) {
+    const result = resolveEditorialPick(slug, catalog);
+    if (!result) continue;
+    for (const place of result.places.filter(place => place.purposes.length > 1)) {
+      shared += 1;
+      const reasons = place.purposes.map(purpose => {
+        assert.ok(place.purpose_copy?.[purpose]?.ko?.trim(), `${place.id} · ${purpose} Korean reason`);
+        assert.ok(place.purpose_copy?.[purpose]?.en?.trim(), `${place.id} · ${purpose} English reason`);
+        return pickCopy(place, purpose);
+      });
+      for (const language of ['ko', 'en']) {
+        assert.equal(new Set(reasons.map(reason => reason[language])).size, place.purposes.length, place.id);
+      }
+    }
+  }
+  assert.ok(shared > 0);
+});

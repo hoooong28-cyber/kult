@@ -52,6 +52,16 @@
         "purpose_rank": {
           "date": 1,
           "friends": 3
+        },
+        "purpose_copy": {
+          "date": {
+            "ko": "초록빛 바와 빈티지 가구가 있는 카페에서 자스민 밀크티를 마시는 데이트.",
+            "en": "A jasmine milk tea date amid vintage furniture and a green bar."
+          },
+          "friends": {
+            "ko": "친구와 삼각지에서 만날 때, 커피 말고 자스민 밀크티가 당긴다면.",
+            "en": "Meet friends in Samgakji when you’re in the mood for jasmine milk tea instead of coffee."
+          }
         }
       },
       {
@@ -131,6 +141,16 @@
         "purpose_rank": {
           "friends": 1,
           "solo": 1
+        },
+        "purpose_copy": {
+          "friends": {
+            "ko": "해방촌에서 친구와 페이스트리를 먹고 싶을 때. 빈티지한 공간으로 소개된 베이커리예요.",
+            "en": "Meet friends for pastries at a bakery featured for its vintage interior."
+          },
+          "solo": {
+            "ko": "해방촌을 혼자 둘러보다 페이스트리가 생각날 때 들를 곳.",
+            "en": "A pastry stop while exploring Haebangchon on your own."
+          }
         }
       },
       {
@@ -144,6 +164,16 @@
         "purpose_rank": {
           "date": 1,
           "friends": 2
+        },
+        "purpose_copy": {
+          "date": {
+            "ko": "신흥시장 데이트에서 아이스크림에 와인을 곁들이고 싶을 때.",
+            "en": "Pair ice cream with wine on a date in Sinheung Market."
+          },
+          "friends": {
+            "ko": "친구와 신흥시장에서 만날 때, 와인과 아이스크림을 한자리에서 즐기고 싶다면.",
+            "en": "Meet friends in Sinheung Market for both ice cream and wine."
+          }
         }
       }
     ]
@@ -190,6 +220,16 @@
         "purpose_rank": {
           "date": 3,
           "friends": 1
+        },
+        "purpose_copy": {
+          "date": {
+            "ko": "연남동에서 식사로 데이트를 시작하고 싶을 때, 브런치로.",
+            "en": "Start a date in Yeonnam over brunch."
+          },
+          "friends": {
+            "ko": "친구와 연남동에서 저녁 대신 브런치 약속을 잡을 때.",
+            "en": "Meet friends for brunch in Yeonnam instead of making dinner plans."
+          }
         }
       },
       {
