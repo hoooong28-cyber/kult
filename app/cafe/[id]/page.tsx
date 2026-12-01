@@ -174,7 +174,7 @@ export default async function CafeDetailPage({ params, searchParams }: PageProps
 
             <MapLink placeId={id}
               href={map.href}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-stone-950 font-semibold text-xs hover:bg-amber-300 shadow-md transition-colors self-start"
+              className="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-stone-950 font-semibold text-xs hover:bg-amber-300 shadow-md transition-colors self-start"
             >
               <span>{map.kind === 'place' ? '네이버 지도에서 보기' : '네이버 지도에서 상호 검색'}</span>
               <ExternalLink className="w-4 h-4" />
@@ -187,6 +187,7 @@ export default async function CafeDetailPage({ params, searchParams }: PageProps
             {map.kind === 'search' && cafe.address?.trim() && <MapLink placeId={id}
               href={naverMapSearchUrl(cafe.address)} className="inline-flex min-h-11 shrink-0 items-center underline underline-offset-4">주소로 검색</MapLink>}
           </p>
+          {map.kind === 'search' && cafe.address?.trim() && <p className="mt-1 text-xs text-stone-400">같은 이름의 장소가 보이면 위 주소와 비교해 주세요.</p>}
           <div className="mt-2 flex flex-wrap items-center gap-x-5 text-sm text-stone-200">
             {(visualLabel || hasVenueMenu) && <nav aria-label="공간 이미지와 메뉴 바로 가기" className="flex flex-wrap gap-x-5">
               {visualLabel && <a href="#venue-photo" className="inline-flex min-h-11 items-center underline underline-offset-4">{visualLabel}</a>}
