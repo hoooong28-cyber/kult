@@ -30,3 +30,8 @@ test('returns a successful list, including a valid empty list', async () => {
   const list = { name: 'Test', shareId: 'test', sourceUrl: 'https://naver.me/test', importedAt: '2026-11-30', places: [] };
   assert.deepEqual(await readNaverImportResponse(Response.json({ list })), list);
 });
+
+test('an importer JSON 504 uses the same notice as a hosting timeout', async () => {
+ const response = Response.json({ code: 'NAVER_IMPORT_TIMEOUT', error: 'upstream detail' }, { status: 504 });
+ await assert.rejects(readNaverImportResponse(response), { message: NAVER_IMPORT_TIMEOUT });
+});
