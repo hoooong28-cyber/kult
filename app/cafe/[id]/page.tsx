@@ -2,7 +2,7 @@ import { naverMapSearchUrl, naverVenueMapLink } from '@/lib/naverPlaceLinks';
 import VenuePhoto from '@/components/VenuePhoto';
 import VenueMenu from '@/components/VenueMenu';
 import { getVenueMenu } from '@/lib/venueMenus';
-import { getVenuePhoto } from '@/lib/venuePhotos';
+import { getVenueIllustration, getVenuePhoto } from '@/lib/venuePhotos';
 import React from 'react';
 import CatalogDetailSave from '@/components/CatalogDetailSave';
 import StoryCards from '@/components/StoryCards';
@@ -96,6 +96,7 @@ export default async function CafeDetailPage({ params, searchParams }: PageProps
   const primaryCurator = cafe.curators[0];
   const hasVenueMenu = Boolean(getVenueMenu(cafe));
   const hasVenuePhoto = Boolean(getVenuePhoto(cafe));
+  const visualLabel = hasVenuePhoto ? '공간 사진과 출처' : getVenueIllustration(cafe) ? 'KULT 일러스트 보기' : null;
   const images = (cafe as { images?: string[] }).images || [];
 
   const jsonLd = {
@@ -186,13 +187,16 @@ export default async function CafeDetailPage({ params, searchParams }: PageProps
             {map.kind === 'search' && cafe.address?.trim() && <MapLink placeId={id}
               href={naverMapSearchUrl(cafe.address)} className="inline-flex min-h-11 shrink-0 items-center underline underline-offset-4">주소로 검색</MapLink>}
           </p>
-          {(hasVenuePhoto || hasVenueMenu) && <nav aria-label="사진과 메뉴 바로 가기" className="mt-2 flex flex-wrap gap-x-5 text-sm text-stone-200">
-            {hasVenuePhoto && <a href="#venue-photo" className="inline-flex min-h-11 items-center underline underline-offset-4">공간 사진과 출처</a>}
-            {hasVenueMenu && <a href="#venue-menu" className="inline-flex min-h-11 items-center underline underline-offset-4">메뉴와 출처</a>}
-          </nav>}
+          <div className="mt-2 flex flex-wrap items-center gap-x-5 text-sm text-stone-200">
+            {(visualLabel || hasVenueMenu) && <nav aria-label="공간 이미지와 메뉴 바로 가기" className="flex flex-wrap gap-x-5">
+              {visualLabel && <a href="#venue-photo" className="inline-flex min-h-11 items-center underline underline-offset-4">{visualLabel}</a>}
+              {hasVenueMenu && <a href="#venue-menu" className="inline-flex min-h-11 items-center underline underline-offset-4">메뉴와 출처</a>}
+            </nav>}
+            {!hasVenueMenu && <p className="text-stone-400">아직 확인된 메뉴 정보가 없어요.</p>}
+          </div>
         </div>
 
-        <VenuePhoto cafe={cafe} variant="detail" />
+        <VenuePhoto cafe={cafe} variant="detail" eager />
         <VenueMenu cafe={cafe} />
 
         {/* Highlighted Curator Interview Commentary Quote Box */}
