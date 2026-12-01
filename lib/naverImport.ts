@@ -20,6 +20,16 @@ export interface ImportedList {
 
 export class ImportError extends Error {}
 
+export class ImportTimeoutError extends ImportError {}
+
+function deadlineElapsed(signal: AbortSignal): boolean {
+  return signal.aborted && signal.reason?.name === 'TimeoutError';
+}
+
+function importTimeout(): ImportTimeoutError {
+  return new ImportTimeoutError('네이버가 제한 시간 안에 응답하지 않았습니다.');
+}
+
 // Only these public navigation URLs may be resolved. Never forward user cookies.
 export const NAVER_IMPORT_HOSTS: readonly string[] = [
   'naver.me', 'pages.map.naver.com', 'map.naver.com', 'm.map.naver.com', 'm.place.naver.com', 'place.naver.com',
@@ -135,7 +145,8 @@ async function readBookmarkPage(endpoint: URL, request: typeof fetch, signal: Ab
       await waitForRetry(300 * attempt, signal);
       if (signal.aborted) break;
     }
-    const attemptSignal = AbortSignal.any([signal, AbortSignal.timeout(12000)]);
+    const attemptDeadline = AbortSignal.timeout(12000);
+    const attemptSignal = AbortSignal.any([signal, attemptDeadline]);
     try {
       const response = await request(endpoint.href, { signal: attemptSignal, redirect: 'error', cache: 'no-store', headers: { Accept: 'application/json' } });
       if (!response.ok) {
@@ -151,10 +162,18 @@ async function readBookmarkPage(endpoint: URL, request: typeof fetch, signal: Ab
       }
       lastError = new ImportError('네이버 응답을 읽을 수 없습니다. 잠시 후 다시 시도해주세요.');
     } catch (error) {
-      if (!isTemporaryNetworkError(error)) throw error;
-      lastError = new ImportError('네이버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.');
+      if (deadlineElapsed(signal)) throw importTimeout();
+      // An abort from another failed page is not a request timeout.
+      if (signal.aborted) throw error;
+      if (deadlineElapsed(attemptDeadline)) {
+        lastError = importTimeout();
+      } else {
+        if (!isTemporaryNetworkError(error)) throw error;
+        lastError = new ImportError('네이버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.');
+      }
     }
   }
+  if (deadlineElapsed(signal)) throw importTimeout();
   throw lastError;
 }
 
@@ -164,7 +183,10 @@ export async function fetchSharedList(input: string, request: typeof fetch = fet
   let shareId = shareIdFromUrl(url);
   let singlePlaceId = singlePlaceIdFromUrl(url);
   for (let hops = 0; !shareId && !singlePlaceId && hops < 4; hops++) {
-    const response = await request(url.href, { redirect: 'manual', signal, cache: 'no-store' });
+    const response = await request(url.href, { redirect: 'manual', signal, cache: 'no-store' }).catch(error => {
+      if (deadlineElapsed(signal)) throw importTimeout();
+      throw error;
+    });
     const location = response.headers.get('location');
     await response.body?.cancel();
     if (![301, 302, 303, 307, 308].includes(response.status) || !location) {
