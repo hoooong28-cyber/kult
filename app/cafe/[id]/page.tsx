@@ -96,7 +96,7 @@ export default async function CafeDetailPage({ params, searchParams }: PageProps
   const primaryCurator = cafe.curators[0];
   const hasVenueMenu = Boolean(getVenueMenu(cafe));
   const hasVenuePhoto = Boolean(getVenuePhoto(cafe));
-  const visualLabel = hasVenuePhoto ? '공간 사진과 출처' : getVenueIllustration(cafe) ? 'KULT 일러스트 보기' : null;
+  const visualLabel = hasVenuePhoto ? '공간 이미지 보기' : getVenueIllustration(cafe) ? 'KULT 일러스트 보기' : null;
   const images = (cafe as { images?: string[] }).images || [];
 
   const jsonLd = {

@@ -48,6 +48,8 @@ test('venue menu UI renders a link-only section without a fabricated preview, pr
   const module = { exports: {} };
   const require = name => {
     if (name === 'react/jsx-runtime') return jsx;
+    if (name === 'react') return react;
+    if (name === './VenuePhotoView') return load('VenuePhotoView');
     if (name === '@/lib/venueMenus') return { getVenueMenu };
     assert.fail('Unexpected dependency: ' + name);
   };
@@ -83,21 +85,28 @@ test('menu board requires explicit exact-place Naver filter and independent veri
 });
 
 test('venue visuals prefer a verified photo and label original illustrations', async () => {
-  const [{ readFileSync }, { default: ts }, { createElement }, { renderToStaticMarkup }, jsx, { getVenueIllustration, getVenuePhoto }] = await Promise.all([
+  const [{ readFileSync }, { default: ts }, react, { renderToStaticMarkup }, jsx, { getVenueIllustration, getVenuePhoto }] = await Promise.all([
     import('node:fs'), import('typescript'), import('react'), import('react-dom/server'), import('react/jsx-runtime'), import('../lib/venuePhotos.ts'),
   ]);
-  const output = ts.transpileModule(readFileSync(new URL('../components/VenuePhoto.tsx', import.meta.url), 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
-  }).outputText;
-  const module = { exports: {} };
+  const { createElement } = react;
+  function load(component) {
+    const output = ts.transpileModule(readFileSync(new URL('../components/' + component + '.tsx', import.meta.url), 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+    }).outputText;
+    const module = { exports: {} };
+    new Function('module', 'exports', 'require', output)(module, module.exports, require);
+    return module.exports;
+  }
   const require = name => {
     if (name === 'react/jsx-runtime') return jsx;
+    if (name === 'react') return react;
+    if (name === './VenuePhotoView') return load('VenuePhotoView');
     if (name === '@/lib/venuePhotos') return { getVenueIllustration, getVenuePhoto };
     if (name === 'next/image') return { default: ({ src, alt }) => createElement('img', { src, alt }) };
     assert.fail('Unexpected dependency: ' + name);
   };
-  new Function('module', 'exports', 'require', output)(module, module.exports, require);
-  const render = cafe => renderToStaticMarkup(createElement(module.exports.default, { cafe, variant: 'detail' }));
+  const { default: VenuePhoto } = load('VenuePhoto');
+  const render = cafe => renderToStaticMarkup(createElement(VenuePhoto, { cafe, variant: 'detail' }));
   const html = render(cuco);
   assert.match(html, /id="venue-photo"/);
   assert.match(html, /<img[^>]+alt="쿠코 성수의 원목 테이블/);
