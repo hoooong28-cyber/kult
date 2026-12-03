@@ -280,12 +280,12 @@ export default function ArchivePage() {
                       My Archive
                     </h1>
                     <span className="px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-400 border border-stone-700 text-[10px] font-bold uppercase tracking-wider">
-                      게스트
+                      브라우저 프로필 닫힘
                     </span>
                   </div>
 
                   <p className="text-stone-400 text-xs sm:text-sm max-w-xl leading-relaxed">
-                    지금은 게스트예요. 이 탭에서 브라우저 프로필을 직접 열기 전에는 프로필이나 저장 기록을 표시하지 않아요.
+                    계정에 저장한 공간은 위에서 확인할 수 있어요. 이 브라우저의 프로필과 저장 기록은 프로필을 열면 보여요.
                   </p>
                 </div>
               </div>
@@ -311,12 +311,12 @@ export default function ArchivePage() {
           {/* EDITORIAL STATS MOSAIC */}
           <div className="grid grid-cols-3 gap-3 pt-2">
             <div className="bg-stone-950/60 border border-stone-850 p-4 rounded-2xl text-center space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-stone-400">ARCHIVED</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-stone-400">BROWSER SAVES</span>
               <div className="font-serif text-2xl sm:text-3xl font-extrabold text-stone-100">
                 {savedIds.length + importedCount}
                 <span className="text-xs font-sans font-normal text-stone-400 ml-1">곳</span>
               </div>
-              <p className="text-[11px] text-stone-500">저장한 공간</p>
+              <p className="text-[11px] text-stone-500">이 브라우저에 저장한 공간</p>
             </div>
 
             <div className="bg-stone-950/60 border border-stone-850 p-4 rounded-2xl text-center space-y-1">
@@ -478,10 +478,10 @@ export default function ArchivePage() {
               <div className="flex items-center justify-between border-b border-stone-850 pb-4">
                 <div>
                   <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
-                    MY SAVED SANCTUARIES
+                    BROWSER SAVES
                   </span>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-100 mt-1">
-                    내가 저장해둔 공간 ({allCafes.filter((c) => savedIds.includes(c.id)).length + naverImportedPlaces.length}곳)
+                    이 브라우저에 저장한 공간 ({allCafes.filter((c) => savedIds.includes(c.id)).length + naverImportedPlaces.length}곳)
                   </h2>
                 </div>
 
@@ -616,7 +616,7 @@ export default function ArchivePage() {
                   </div>
                   <div className="space-y-1">
                     <h3 className="font-serif text-xl font-bold text-stone-100">
-                      아직 저장한 공간이 없습니다
+                      아직 이 브라우저에 저장한 공간이 없어요.
                     </h3>
                     <p className="text-xs sm:text-sm text-stone-400 max-w-md mx-auto leading-relaxed">
                       메인 가제트 탐색 페이지에서 마음에 드는 공간의 Bookmark 아이콘을 눌러 나만의 아카이브 서재를 채워보세요.
