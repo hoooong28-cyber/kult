@@ -285,7 +285,7 @@ export default function ArchivePage() {
                   </div>
 
                   <p className="text-stone-400 text-xs sm:text-sm max-w-xl leading-relaxed">
-                    계정에 저장한 공간은 위에서 확인할 수 있어요. 이 브라우저의 프로필과 저장 기록은 프로필을 열면 보여요.
+                    이 브라우저에 저장한 공간은 프로필을 열면 볼 수 있어요.
                   </p>
                 </div>
               </div>
