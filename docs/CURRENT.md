@@ -1,6 +1,6 @@
 # KULT 현재 기준
 
-2026-12-02 KST 기준. 오래된 작업 기록이나 README의 기능 설명을 현재 운영 상태로 간주하지 않는다.
+2026-12-04 KST 기준. 이 기록은 서울 카페·공간 큐레이션 서비스 기준이다. 오래된 작업 기록이나 README의 기능 설명을 현재 운영 상태로 간주하지 않는다.
 
 ## 어느 버전을 봐야 하나
 
@@ -9,7 +9,9 @@
 | 운영 | [KULT](https://kult-eight-bice.vercel.app/) | 기존 운영판. GitHub `main`의 최신 커밋과 실제 운영 배포를 같은 것으로 간주하지 않는다. 아래 초안은 운영 반영되지 않았다. |
 | 공개 모바일 검토 | [연남동 · 친구와](https://kult-git-review-mobile-hong-7332.vercel.app/picks/yeonnam?purpose=friends), `review/mobile` | 마지막 확인에서 비로그인 브라우저로 열렸다. 최신 초안의 변경이 반영된 링크는 아니다. |
 | 통합 개발 | `integration/kult-current` | 제품 개발 기준. 내부 보호 프리뷰와 공개 검토 링크를 구분한다. 새 작업은 어느 기준 커밋을 썼는지 먼저 기록한다. |
-| 최신 검토 초안 | [#5 추천·상세](https://github.com/hoooong28-cyber/kult/pull/5) → [#6 저장·공유·지도](https://github.com/hoooong28-cyber/kult/pull/6) → [#7 이미지 실패 대응](https://github.com/hoooong28-cyber/kult/pull/7) | 순서대로 쌓인 초안. #7 로컬 빌드와 자동 테스트 99개 통과(기존 1개 건너뜀), 모바일 크기 브라우저에서 이미지 실패 확인. Vercel 빌드 통과는 운영 반영이나 운영에서의 동작 확인이 아니다. |
+| 최신 검토 초안 | [#5 추천·상세](https://github.com/hoooong28-cyber/kult/pull/5) → [#6 저장·공유·지도](https://github.com/hoooong28-cyber/kult/pull/6) → [#7 이미지 실패 대응](https://github.com/hoooong28-cyber/kult/pull/7) → [#9 마이 아카이브 안내](https://github.com/hoooong28-cyber/kult/pull/9) | 순서대로 쌓인 초안. #7 로컬 빌드와 자동 테스트 99개 통과(기존 1개 건너뜀), 모바일 크기 브라우저에서 이미지 실패 확인. Vercel 빌드 통과는 운영 반영이나 운영에서의 동작 확인이 아니다. |
+
+- **#9 (`a6c6797`) 검토 결과:** 계정 저장소가 꺼져도 브라우저 프로필을 열면 브라우저 저장을 볼 수 있도록 안내를 수정했다. 390px 로컬 화면에서 모의 계정 활성·비활성 모두 확인했다. 로컬 빌드와 자동 테스트 99개(기존 1개 건너뜀), [해당 커밋의 Vercel 빌드](https://vercel.com/hong-7332/kult/oRjscp2rfHoyj7R8Q8EitVreMEs2)가 통과했다. 실제 계정 재로그인 후 저장 유지와 타 계정 비노출은 확인 전이며 운영에는 반영되지 않았다.
 
 ## 유지할 결정과 완료 기준
 
