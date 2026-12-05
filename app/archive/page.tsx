@@ -64,6 +64,8 @@ export default function ArchivePage() {
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [followingIds, setFollowingIds] = useState<string[]>([]);
   const [allCafes, setAllCafes] = useState<CuratedCafe[]>([]);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [naverImportedPlaces, setNaverImportedPlaces] = useState<ImportedPlace[]>([]);
   const [tasteResult, setTasteResult] = useState<TasteAnalysisResult | null>(null);
   const [clusterProfile, setClusterProfile] = useState<TasteClusterProfile | null>(null);
@@ -90,28 +92,6 @@ export default function ArchivePage() {
     setSavedIds(getSavedCafeIds());
     setFollowingIds(getFollowingIds());
     loadNaverPlaces();
-
-    // Fetch cafes
-    async function fetchCafes() {
-      try {
-        const res = await fetch('/api/cafes?includeClosed=1');
-        if (res.ok) {
-          const data = await res.json();
-          const cafesList: CuratedCafe[] = data.cafes || [];
-          setAllCafes(cafesList);
-
-          const analysis = analyzeSavedTaste(getSavedCafeIds(), cafesList);
-          setTasteResult(analysis);
-
-          const cluster = classifyUserTasteCluster(getSavedCafeIds(), getFollowingIds(), cafesList);
-          setClusterProfile(cluster);
-        }
-      } catch (err) {
-        console.error('Failed to fetch cafes for archive:', err);
-      }
-    }
-
-    fetchCafes();
 
     // Subscriptions
     const unsubArchive = subscribeArchiveChanges((updatedIds) => {
@@ -146,14 +126,39 @@ export default function ArchivePage() {
   }, []);
 
   useEffect(() => {
-    if (allCafes.length > 0) {
+    const controller = new AbortController();
+
+    async function fetchCafes() {
+      try {
+        const res = await fetch('/api/cafes?includeClosed=1', { signal: controller.signal });
+        if (!res.ok) throw new Error('Catalog request failed');
+        const data = await res.json();
+        if (!Array.isArray(data?.cafes)) throw new Error('Invalid catalog response');
+        if (controller.signal.aborted) return;
+        setAllCafes(data.cafes);
+        setCatalogStatus('ready');
+      } catch {
+        if (!controller.signal.aborted) setCatalogStatus('error');
+      }
+    }
+
+    void fetchCafes();
+    return () => controller.abort();
+  }, [catalogAttempt]);
+
+  useEffect(() => {
+    if (catalogStatus === 'ready') {
       const analysis = analyzeSavedTaste(savedIds, allCafes);
       setTasteResult(analysis);
 
       const cluster = classifyUserTasteCluster(savedIds, followingIds, allCafes);
       setClusterProfile(cluster);
     }
-  }, [savedIds, followingIds, allCafes]);
+  }, [savedIds, followingIds, allCafes, catalogStatus]);
+
+  const savedCafes = allCafes.filter((cafe) => savedIds.includes(cafe.id));
+  const missingSavedCount = savedIds.length - savedCafes.length;
+  const browserSaveCount = savedIds.length + naverImportedPlaces.length;
 
   const handleToggleBookmark = (cafeId: string) => {
     if (!currentUser) {
@@ -280,12 +285,12 @@ export default function ArchivePage() {
                       My Archive
                     </h1>
                     <span className="px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-400 border border-stone-700 text-[10px] font-bold uppercase tracking-wider">
-                      게스트
+                      브라우저 프로필 닫힘
                     </span>
                   </div>
 
                   <p className="text-stone-400 text-xs sm:text-sm max-w-xl leading-relaxed">
-                    지금은 게스트예요. 이 탭에서 브라우저 프로필을 직접 열기 전에는 프로필이나 저장 기록을 표시하지 않아요.
+                    이 브라우저에 저장한 공간은 프로필을 열면 볼 수 있어요.
                   </p>
                 </div>
               </div>
@@ -311,12 +316,12 @@ export default function ArchivePage() {
           {/* EDITORIAL STATS MOSAIC */}
           <div className="grid grid-cols-3 gap-3 pt-2">
             <div className="bg-stone-950/60 border border-stone-850 p-4 rounded-2xl text-center space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-stone-400">ARCHIVED</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-stone-400">BROWSER SAVES</span>
               <div className="font-serif text-2xl sm:text-3xl font-extrabold text-stone-100">
                 {savedIds.length + importedCount}
                 <span className="text-xs font-sans font-normal text-stone-400 ml-1">곳</span>
               </div>
-              <p className="text-[11px] text-stone-500">저장한 공간</p>
+              <p className="text-[11px] text-stone-500">이 브라우저에 저장한 공간</p>
             </div>
 
             <div className="bg-stone-950/60 border border-stone-850 p-4 rounded-2xl text-center space-y-1">
@@ -478,10 +483,10 @@ export default function ArchivePage() {
               <div className="flex items-center justify-between border-b border-stone-850 pb-4">
                 <div>
                   <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
-                    MY SAVED SANCTUARIES
+                    BROWSER SAVES
                   </span>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-100 mt-1">
-                    내가 저장해둔 공간 ({allCafes.filter((c) => savedIds.includes(c.id)).length + naverImportedPlaces.length}곳)
+                    이 브라우저에 저장한 공간 ({browserSaveCount}곳)
                   </h2>
                 </div>
 
@@ -494,11 +499,31 @@ export default function ArchivePage() {
                 </Link>
               </div>
 
-              {(allCafes.filter((c) => savedIds.includes(c.id)).length > 0 || naverImportedPlaces.length > 0) ? (
+              {savedIds.length > 0 && (catalogStatus !== 'ready' || missingSavedCount > 0) && (
+                <div className="space-y-2 text-sm text-stone-300">
+                  <p role="status">
+                    {catalogStatus === 'loading' ? '저장한 공간의 정보를 불러오는 중이에요.'
+                      : catalogStatus === 'error' ? '저장한 공간의 정보를 불러오지 못했어요. 저장 기록은 그대로예요.'
+                      : `현재 장소 정보를 확인할 수 없는 저장 기록이 ${missingSavedCount}곳 있어요.`}
+                  </p>
+                  {catalogStatus === 'error' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCatalogStatus('loading');
+                        setCatalogAttempt((attempt) => attempt + 1);
+                      }}
+                      className="min-h-11 rounded-xl border border-stone-700 px-4 font-semibold text-amber-300"
+                    >
+                      다시 불러오기
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {(savedCafes.length > 0 || naverImportedPlaces.length > 0) ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {allCafes
-                    .filter((c) => savedIds.includes(c.id))
-                    .map((cafe) => (
+                  {savedCafes.map((cafe) => (
                       <div
                         key={cafe.id}
                         className="bg-stone-900 border border-stone-850 hover:border-amber-400/40 rounded-3xl p-6 space-y-4 shadow-xl transition-all flex flex-col justify-between group"
@@ -609,14 +634,14 @@ export default function ArchivePage() {
                     </div>
                   ))}
                 </div>
-              ) : (
+              ) : browserSaveCount === 0 ? (
                 <div className="bg-stone-900/60 border border-stone-850 rounded-3xl p-8 sm:p-12 text-center space-y-4">
                   <div className="w-16 h-16 rounded-2xl bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto shadow-inner">
                     <Bookmark className="w-8 h-8 stroke-[1.5]" />
                   </div>
                   <div className="space-y-1">
                     <h3 className="font-serif text-xl font-bold text-stone-100">
-                      아직 저장한 공간이 없습니다
+                      아직 이 브라우저에 저장한 공간이 없어요.
                     </h3>
                     <p className="text-xs sm:text-sm text-stone-400 max-w-md mx-auto leading-relaxed">
                       메인 가제트 탐색 페이지에서 마음에 드는 공간의 Bookmark 아이콘을 눌러 나만의 아카이브 서재를 채워보세요.
@@ -630,7 +655,7 @@ export default function ArchivePage() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
-              )}
+              ) : null}
             </div>
 
             {/* 2. THEMATIC EDITORIAL COLLECTIONS */}
