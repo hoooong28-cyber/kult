@@ -11,9 +11,9 @@ export default function ShareEditorialPick({ path, title }: { path: string; titl
   async function share(copyOnly = false) {
     setStatus('');
     setFallback('');
-    const url = publicEditorialShareUrl(path);
+    const url = publicEditorialShareUrl(path, window.location.origin);
     if (!url) {
-      setStatus('이 목록의 공개 검토 링크는 아직 없어요.');
+      setStatus('이 목록의 공유 링크는 아직 없어요.');
       return;
     }
     setBusy(true);
@@ -38,8 +38,8 @@ export default function ShareEditorialPick({ path, title }: { path: string; titl
 
   return <div>
     <div className="flex flex-wrap gap-2">
-      <button type="button" disabled={busy} onClick={() => share()} className="min-h-11 rounded-lg bg-[#1C342B] px-4 text-sm font-semibold text-white">공개 검토판 공유 · Share</button>
-      <button type="button" disabled={busy} onClick={() => share(true)} className="min-h-11 rounded-lg border border-[#C7D2C9] px-4 text-sm font-semibold text-[#1C342B]">공개 검토판 링크 복사 · Copy link</button>
+      <button type="button" disabled={busy} onClick={() => share()} className="min-h-11 rounded-lg bg-[#1C342B] px-4 text-sm font-semibold text-white">추천 목록 공유 · Share</button>
+      <button type="button" disabled={busy} onClick={() => share(true)} className="min-h-11 rounded-lg border border-[#C7D2C9] px-4 text-sm font-semibold text-[#1C342B]">링크 복사 · Copy link</button>
     </div>
     <p className="mt-2 text-xs text-stone-700" role="status">{status}</p>
     {fallback && <input ref={input} readOnly value={fallback} aria-label="공유 링크 · Share link" onFocus={() => input.current?.select()}
