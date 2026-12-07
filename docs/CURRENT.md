@@ -1,6 +1,6 @@
 # KULT 현재 기준
 
-2026-12-06 KST 기준. 이 기록은 서울 카페·공간 큐레이션 서비스 기준이다. 오래된 작업 기록이나 README의 기능 설명을 현재 운영 상태로 간주하지 않는다.
+2026-12-07 KST 기준. 이 기록은 서울 카페·공간 큐레이션 서비스 기준이다. 오래된 작업 기록이나 README의 기능 설명을 현재 운영 상태로 간주하지 않는다.
 
 ## 어느 버전을 봐야 하나
 
@@ -9,11 +9,13 @@
 | 운영 | [KULT](https://kult-eight-bice.vercel.app/) | 기존 운영판. GitHub `main`의 최신 커밋과 실제 운영 배포를 같은 것으로 간주하지 않는다. 아래 초안은 운영 반영되지 않았다. |
 | 공개 모바일 검토 | [연남동 · 친구와](https://kult-git-review-mobile-hong-7332.vercel.app/picks/yeonnam?purpose=friends), `review/mobile` | 마지막 확인에서 비로그인 브라우저로 열렸다. 최신 초안의 변경이 반영된 링크는 아니다. |
 | 통합 개발 | `integration/kult-current` | 제품 개발 기준. 내부 보호 프리뷰와 공개 검토 링크를 구분한다. 새 작업은 어느 기준 커밋을 썼는지 먼저 기록한다. |
-| 최신 검토 초안 | [#5 추천·상세](https://github.com/hoooong28-cyber/kult/pull/5) → [#6 저장·공유·지도](https://github.com/hoooong28-cyber/kult/pull/6) → [#7 이미지 실패 대응](https://github.com/hoooong28-cyber/kult/pull/7) → [#9 마이 아카이브 안내](https://github.com/hoooong28-cyber/kult/pull/9) → [#10 추천 링크 공유](https://github.com/hoooong28-cyber/kult/pull/10) | 순서대로 쌓인 초안. #7 로컬 빌드와 자동 테스트 99개 통과(기존 1개 건너뜀), 모바일 크기 브라우저에서 이미지 실패 확인. Vercel 빌드 통과는 운영 반영이나 운영에서의 동작 확인이 아니다. |
+| 최신 검토 초안 | [#5 추천·상세](https://github.com/hoooong28-cyber/kult/pull/5) → [#6 저장·공유·지도](https://github.com/hoooong28-cyber/kult/pull/6) → [#7 이미지 실패 대응](https://github.com/hoooong28-cyber/kult/pull/7) → [#9 마이 아카이브 안내](https://github.com/hoooong28-cyber/kult/pull/9) → [#10 추천 링크 공유](https://github.com/hoooong28-cyber/kult/pull/10) → [#11 쿠코 지도 핀](https://github.com/hoooong28-cyber/kult/pull/11) | 순서대로 쌓인 초안. #7 로컬 빌드와 자동 테스트 99개 통과(기존 1개 건너뜀), 모바일 크기 브라우저에서 이미지 실패 확인. Vercel 빌드 통과는 운영 반영이나 운영에서의 동작 확인이 아니다. |
 
 - **[#9 마이 아카이브](https://github.com/hoooong28-cyber/kult/pull/9) (`c67033a`) 검토 결과:** 계정 저장과 브라우저 저장 안내를 구분하고, 장소 정보 요청 지연·실패가 저장 0건으로 보이지 않도록 했다. 390px 로컬 화면에서 지연→503→재시도 후 기존 저장이 다시 나타나며 저장 데이터를 쓰지 않는 것을 확인했다. 로컬 빌드 및 자동 테스트 99개 통과(기존 1개 건너뜀). 실제 계정 재로그인 후 저장 유지와 타 계정 비노출은 확인 전이며 운영에는 반영되지 않았다.
 
 - **[#10 추천 링크 공유](https://github.com/hoooong28-cyber/kult/pull/10) (`22cf5d9`):** 로컬 390px에서 공유·복사 모두 운영과 검토 주소를 구분하고 동네·목적을 유지함을 확인했다. 실제 공개 검토판의 연남동·친구 링크는 로그인 없이 열리지만 이전 문구를 표시한다. 현재 운영은 그 경로에서 404로, 새 추천 경로 운영 반영과 수신자 확인이 남았다.
+
+- **[#11 쿠코 지도 핀](https://github.com/hoooong28-cyber/kult/pull/11) (`abc2a68`):** 상세 지도 핀을 매장 등록 주소의 건물 좌표로 수정했다. 로컬 390px에서 모의 지도 호출, 기존 실사진·메뉴·이름/주소 검색과 하우스키루의 장소 ID 링크를 확인했다. 로컬 빌드·자동 테스트 100개 통과(기존 1개 건너뜀). 실제 네이버 앱·운영에서의 동작 확인은 남았다.
 
 ## 유지할 결정과 완료 기준
 
