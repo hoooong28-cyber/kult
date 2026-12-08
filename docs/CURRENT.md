@@ -17,7 +17,7 @@
 
 - **[#11 쿠코 지도 핀](https://github.com/hoooong28-cyber/kult/pull/11) (`abc2a68`):** 상세 지도 핀을 매장 등록 주소의 건물 좌표로 수정했다. 로컬 390px에서 모의 지도 호출, 기존 실사진·메뉴·이름/주소 검색과 하우스키루의 장소 ID 링크를 확인했다. 로컬 빌드·자동 테스트 100개 통과(기존 1개 건너뜀). 실제 네이버 앱·운영에서의 동작 확인은 남았다.
 
-- **[#12 쿠코 직링크·영업시간](https://github.com/hoooong28-cyber/kult/pull/12) (`a7d5412`):** [네이버 상세](https://naver.me/FxFtDdfC)와 [토스플레이스](https://place.tossplace.com/seoul/seongsu-station/%EC%BF%A0%EC%BD%94/)에서 장소와 매일 11:00–21:00을 확인했다. 추천·상세에서 정확한 지점으로 연결하며 실사진·메뉴 3개, 주소·저장 ID는 유지했다. 로컬 생산 빌드와 자동 테스트 100개 통과(1 skip). 390px/1366px에서 홈→목적→동네→추천→상세→모의 계정 저장·새로고침·아카이브→연남동 공유를 확인했다. 보호 프리뷰는 비로그인 접근이 제한된다. 계정 실저장·교차계정·실제 앱 연결·운영 반영은 미확인.
+- **[#12 쿠코 직링크·영업시간](https://github.com/hoooong28-cyber/kult/pull/12) (`a7d5412`):** [네이버 상세](https://naver.me/FxFtDdfC)와 [토스플레이스](https://place.tossplace.com/seoul/seongsu-station/%EC%BF%A0%EC%BD%94/)에서 장소와 매일 11:00–21:00을 확인했다. 추천·상세에서 정확한 지점으로 연결하며 실사진·메뉴 3개, 주소·저장 ID는 유지했다. 로컬 생산 빌드와 자동 테스트 100개 통과(1 skip). 390px/1366px에서 홈→목적→동네→추천→상세→모의 계정 저장·새로고침·아카이브→연남동 공유를 확인했다. [Vercel 해당 커밋 빌드](https://vercel.com/hong-7332/kult/4L4iyKf9LVtZgxZpzuRd4aVq9QCJ) 통과. 보호 프리뷰는 비로그인 접근이 제한된다. 계정 실저장·교차계정·실제 앱 연결·운영 반영은 미확인.
 
 ### 다음 주 출시 전 검증 순서
 
