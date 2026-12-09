@@ -18,11 +18,11 @@ test('main KULT discovery surfaces use the same masthead and live brand base', (
   assert.match(get('app/explore/page.tsx'), /삼각지 약속/);
   const home = get('app/page.tsx');
   const chooser = get('app/EntryChooser.tsx');
-  assert.match(home, /<EntryChooser options=\{options\}/);
+  assert.match(home, /<EntryChooser options=\{options\} selectedPurpose=/);
   assert.match(chooser, /href=\{['"]\/\?purpose=['"] \+ option\.id\}/);
   assert.match(chooser, /area\.slug \+ ['"]\/['"] \+ purpose\.id/);
-  assert.match(chooser, /useSearchParams\(\)\.getAll\('purpose'\)/);
-  assert.match(chooser, /window\.history\.pushState/);
+  assert.doesNotMatch(chooser, /useSearchParams|pushState|onClick|next\/link/);
+  assert.match(home, /resolvePickPurpose\(\(await searchParams\)\.purpose\)/);
   assert.match(home, /getMergedCafes\(\{ resolveMapCoordinates: false \}\)/);
   assert.match(home, /\/archive#naver-import/);
   assert.match(home, /\/brand\/kult-cafe-cover\.webp" alt=""/);

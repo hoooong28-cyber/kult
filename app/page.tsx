@@ -5,15 +5,15 @@ import EntryChooser from './EntryChooser';
 import Header from '@/components/Header';
 import { getMergedCafes } from '@/lib/curators';
 import { kultMemberSettings } from '@/lib/supabase/server';
-import { pickPurposes, resolvePurposeAreas, resolvePurposeShortlist } from '@/lib/editorialPicks';
+import { pickPurposes, resolvePickPurpose, resolvePurposeAreas, resolvePurposeShortlist } from '@/lib/editorialPicks';
 import styles from './entry.module.css';
 
 type Props = { searchParams: Promise<{ purpose?: string | string[] }> };
 
 export default async function HomePage({ searchParams }: Props) {
-  // Use the same catalog rules as the results routes, but ship only labels and
-  // counts up front so choosing a purpose never waits on another route request.
-  await searchParams;
+  // Render the chosen step in the document itself. The first two taps
+  // must work without JavaScript hydration or prefetched router responses.
+  const purpose = resolvePickPurpose((await searchParams).purpose);
   const catalog = await getMergedCafes({ resolveMapCoordinates: false });
   const options = pickPurposes.map(option => ({
     id: option.id,
@@ -51,7 +51,7 @@ export default async function HomePage({ searchParams }: Props) {
           className={styles.coverImage} />
       </div>
       <div className={styles.inner}>
-        <EntryChooser options={options} />
+        <EntryChooser options={options} selectedPurpose={purpose?.id} />
         <nav className={styles.importLinks} aria-label="네이버 지도 가져오기">
           <Link href="/archive#naver-import">네이버 지도 저장 목록 가져오기 <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" /></Link>
           <Link href="/archive#naver-single">장소 하나 저장</Link>

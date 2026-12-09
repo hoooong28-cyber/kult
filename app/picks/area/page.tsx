@@ -28,9 +28,9 @@ export default async function PickAreaPage({ searchParams }: Props) {
         </div>
       </header>
       {areas.length ? <nav className={styles.areaGrid} aria-labelledby="area-title">
-        {areas.map(area => <Link key={area.slug} href={'/picks/' + area.slug + '/' + purpose.id} className={styles.areaLink}>
+        {areas.map(area => <a key={area.slug} href={'/picks/' + area.slug + '/' + purpose.id} className={styles.areaLink}>
           <span>{area.area}<small lang="en">{area.area_en}</small></span><span className={styles.areaCount}>{area.count}곳 <span aria-hidden="true">↗</span></span>
-        </Link>)}
+        </a>)}
         {allCount > 0 && <Link href={'/picks/all/' + purpose.id} className={styles.areaLink}>
           <span>동네는 아직 미정<small>서울에서 이 목적에 맞는 곳만 보기</small></span><span className={styles.areaCount}>{allCount}곳 <span aria-hidden="true">↗</span></span>
         </Link>}
