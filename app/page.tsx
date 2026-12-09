@@ -45,6 +45,7 @@ export default function HomePage() {
       && (!q || [cafe.name, cafe.name_local, cafe.address, cafe.neighborhood, cafe.notes, gazetteArea(cafe.neighborhood).label]
         .some(value => value.toLowerCase().includes(q))));
   }, [allCafes, selectedNeighborhood, filters]);
+  const showAreaIndex = selectedNeighborhood === 'all' && !filters.search_query?.trim();
   const visibleGroups = React.useMemo(() => groupGazettePlaces(filteredCafes), [filteredCafes]);
   const pinCafes = React.useMemo(() => filteredCafes.filter(cafe => Number.isFinite(cafe.lat) && Number.isFinite(cafe.lng)), [filteredCafes]);
   const selectedPin = pinCafes.find(cafe => cafe.id === selectedCafeId);
@@ -413,8 +414,8 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-2 w-full md:w-1/2 overflow-x-auto pb-1 md:pb-0 text-xs">
-                <button
-                  onClick={() => { setSelectedNeighborhood('all'); setSelectedCafeId(null); }}
+                {(showFullMap || !showAreaIndex) && <button
+                  onClick={() => { setSelectedNeighborhood('all'); setSelectedCafeId(null); handleFilterChange({ search_query: '' }); }}
                   aria-pressed={selectedNeighborhood === 'all'}
                   className={`px-4 py-2 font-semibold rounded-full whitespace-nowrap transition-colors ${
                     selectedNeighborhood === 'all'
@@ -423,8 +424,8 @@ export default function HomePage() {
                   }`}
                 >
                   All Quarters ({allCafes.length})
-                </button>
-                {neighborhoods.map((nh) => (
+                </button>}
+                {showFullMap && neighborhoods.map((nh) => (
                   <button
                     key={nh.id}
                     onClick={() => { setSelectedNeighborhood(nh.id); setSelectedCafeId(null); }}
@@ -467,7 +468,18 @@ export default function HomePage() {
           ) : (
             <div id="gazette-places" className="space-y-7">
               {!visibleGroups.length && <p role="status" className="text-sm text-[#5E5E5D]">{loading ? 'Loading places…' : 'No places match these filters.'}</p>}
-              {visibleGroups.map(group => (
+              {showAreaIndex ? (
+                <div aria-label="Browse by neighborhood" className="grid grid-cols-2 gap-x-3 gap-y-2 sm:gap-x-6">
+                  {neighborhoods.map(area => (
+                    <button key={area.id} type="button"
+                      onClick={() => { setSelectedNeighborhood(area.id); setSelectedCafeId(null); }}
+                      className="flex min-w-0 min-h-12 items-center justify-between gap-2 rounded-lg border border-[#E6DFD3] bg-white px-3 py-2.5 text-left text-sm text-[#1C1C1A] hover:bg-[#F7F3EC] focus-visible:outline-2 focus-visible:outline-[#BF703A]">
+                      <span className="min-w-0 break-words font-semibold">{area.label}</span>
+                      <span className="shrink-0 text-xs tabular-nums text-[#5E5E5D]">{area.cafes.length}<span className="sr-only"> places</span></span>
+                    </button>
+                  ))}
+                </div>
+              ) : visibleGroups.map(group => (
                 <section key={group.id} aria-label={group.label} className="space-y-3">
                   <h4 className="font-serif text-xl font-bold text-[#1C1C1A]">{group.label} <span className="ml-1 font-mono text-xs font-normal text-[#5E5E5D]">({group.cafes.length})</span></h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
