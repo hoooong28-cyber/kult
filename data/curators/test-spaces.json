@@ -4,7 +4,7 @@
     "display_name": "KULT 테스트 공간",
     "identity_tag": "테스트 콘텐츠",
     "bio": "공유 목록 가져오기와 지도 표시를 확인하기 위한 공간입니다. 회원 개인 아카이브와 별도로 관리합니다.",
-    "status": "active",
+    "status": "pending_review",
     "joined_date": "2026-09-26"
   },
   "cafes": [
