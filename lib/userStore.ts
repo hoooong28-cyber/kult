@@ -39,24 +39,6 @@ const DEFAULT_USER: UserProfile = {
   joinedDate: '2026-09-01',
 };
 
-const DEFAULT_POSTS: UserPost[] = [
-  {
-    id: 'post-1',
-    authorId: 'user-eleanor',
-    authorName: '송민지',
-    title: '앤트러사이트 서교',
-    titleLocal: 'Anthracite Seogyo',
-    neighborhood: 'Mapo',
-    address: '서울 마포구 월드컵로12길 11',
-    notes: '음악 소리가 매우 낮고 중정 정원이 계절마다 변해 사색하며 글쓰기에 완벽한 장소입니다.',
-    noiseLevel: '45 dB Quiet',
-    outletRatio: '70% Outlets',
-    signaturePairing: '에티오피아 드립 & 파운드',
-    coverImage: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
-    createdAt: '2026-09-10',
-  },
-];
-
 type UserListener = (user: UserProfile | null) => void;
 type PostsListener = (posts: UserPost[]) => void;
 
@@ -98,29 +80,7 @@ export function signUpUser(
   return newUser;
 }
 
-export const STAFF_TEST_ACCOUNT: UserProfile = {
-  id: 'user-kult-admin',
-  name: 'KULT 운영진 (Editorial Staff)',
-  email: 'admin@kult.magazine',
-  identityTag: 'STAFF EDITORIAL DIRECTORY',
-  bio: 'KULT 공식 에디토리얼 운영진 계정입니다. 서울 스페셜티 카페 큐레이션 검증 및 테스트를 수행합니다.',
-  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-  joinedDate: '2026-09-01',
-};
-
-export function logInStaffTestAccount(): UserProfile {
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(USER_KEY, JSON.stringify(STAFF_TEST_ACCOUNT));
-  }
-  notifyUserListeners(STAFF_TEST_ACCOUNT);
-  return STAFF_TEST_ACCOUNT;
-}
-
 export function logInUser(email: string): UserProfile {
-  if (email.toLowerCase().includes('admin') || email.toLowerCase() === 'admin@kult.magazine') {
-    return logInStaffTestAccount();
-  }
-
   const existing = getCurrentUser();
   if (existing && existing.email === email) return existing;
   
@@ -171,16 +131,14 @@ export function logOutUser() {
 }
 
 export function getUserPosts(): UserPost[] {
-  if (typeof window === 'undefined') return DEFAULT_POSTS;
+  if (typeof window === 'undefined') return [];
   try {
-    const raw = localStorage.getItem(POSTS_KEY);
-    if (!raw) {
-      localStorage.setItem(POSTS_KEY, JSON.stringify(DEFAULT_POSTS));
-      return DEFAULT_POSTS;
-    }
-    return JSON.parse(raw);
-  } catch (e) {
-    return DEFAULT_POSTS;
+    const stored: unknown = JSON.parse(localStorage.getItem(POSTS_KEY) ?? '[]');
+    if (!Array.isArray(stored)) return [];
+    // Earlier builds seeded this synthetic post. Hide it without touching stored records.
+    return stored.filter(post => post && !(post.id === 'post-1' && post.authorId === 'user-eleanor'));
+  } catch {
+    return [];
   }
 }
 
