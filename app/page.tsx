@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import CafeCard from '@/components/CafeCard';
 import StoryCards from '@/components/StoryCards';
 import { stories } from '@/lib/stories';
+import { gazetteArea, groupGazettePlaces } from '@/lib/gazetteAreas.mjs';
 import { track } from '@/lib/interactions';
 import NaverMap from '@/components/map/NaverMap';
 import ReportModal from '@/components/ReportModal';
@@ -17,9 +18,6 @@ import Link from 'next/link';
 
 export default function HomePage() {
   const [allCafes, setAllCafes] = useState<CuratedCafe[]>([]);
-  const [discoveries, setDiscoveries] = useState<CuratedCafe[]>([]);
-  const [filteredCafes, setFilteredCafes] = useState<CuratedCafe[]>([]);
-  const [neighborhoods, setNeighborhoods] = useState<string[]>([]);
   const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('all');
   const [selectedCafeId, setSelectedCafeId] = useState<string | null>(null);
   const [showFullMap, setShowFullMap] = useState(false);
@@ -33,15 +31,22 @@ export default function HomePage() {
     search_query: '',
   });
 
-  const mapQuery = filters.search_query?.trim().toLowerCase();
-  const hasFacilityFilter = Boolean(filters.noise_level || filters.outlet_availability || filters.english_menu);
-  const pinCafes = React.useMemo(() => [
-    ...filteredCafes,
-    ...discoveries.filter(cafe => !hasFacilityFilter
-      && (selectedNeighborhood === 'all' || cafe.neighborhood.split(' · ')[0].toLowerCase() === selectedNeighborhood.toLowerCase())
-      && (!mapQuery || [cafe.name, cafe.name_local, cafe.address, cafe.neighborhood, cafe.notes].some(value => value.toLowerCase().includes(mapQuery)))),
-  ].filter(cafe => Number.isFinite(cafe.lat) && Number.isFinite(cafe.lng)),
-  [filteredCafes, discoveries, hasFacilityFilter, selectedNeighborhood, mapQuery]);
+  const source = filters.search_query?.trim() ? 'search' : 'editorial';
+  const neighborhoods = React.useMemo(() => groupGazettePlaces(allCafes), [allCafes]);
+  const filteredCafes = React.useMemo(() => {
+    const q = filters.search_query?.trim().toLowerCase();
+    const hasFacilityFilter = Boolean(filters.noise_level || filters.outlet_availability || filters.english_menu);
+    return allCafes.filter(cafe =>
+      (selectedNeighborhood === 'all' || gazetteArea(cafe.neighborhood).id === selectedNeighborhood)
+      && !(cafe.content_status === 'discovered' && hasFacilityFilter)
+      && (filters.noise_level !== 'quiet' || ['quiet', 'unknown'].includes(cafe.tags.noise_level))
+      && (!filters.outlet_availability || [filters.outlet_availability, 'unknown'].includes(cafe.tags.outlet_availability))
+      && (!filters.english_menu || cafe.tags.english_menu !== false)
+      && (!q || [cafe.name, cafe.name_local, cafe.address, cafe.neighborhood, cafe.notes, gazetteArea(cafe.neighborhood).label]
+        .some(value => value.toLowerCase().includes(q))));
+  }, [allCafes, selectedNeighborhood, filters]);
+  const visibleGroups = React.useMemo(() => groupGazettePlaces(filteredCafes), [filteredCafes]);
+  const pinCafes = React.useMemo(() => filteredCafes.filter(cafe => Number.isFinite(cafe.lat) && Number.isFinite(cafe.lng)), [filteredCafes]);
   const selectedPin = pinCafes.find(cafe => cafe.id === selectedCafeId);
 
   useEffect(() => {
@@ -51,11 +56,7 @@ export default function HomePage() {
         if (res.ok) {
           const data = await res.json();
           const catalog: CuratedCafe[] = Array.isArray(data.cafes) ? data.cafes : [];
-          const existingCafes = catalog.filter(cafe => cafe.content_status !== 'discovered');
-          setDiscoveries(catalog.filter(cafe => cafe.content_status === 'discovered'));
-          setAllCafes(existingCafes);
-          setFilteredCafes(existingCafes);
-          setNeighborhoods([...new Set(existingCafes.map(c => c.neighborhood))]);
+          setAllCafes(catalog);
         }
       } catch (e) {
         console.error('Failed to load cafe data:', e);
@@ -67,50 +68,6 @@ export default function HomePage() {
     loadData();
 
   }, []);
-
-  useEffect(() => {
-    let result = [...allCafes];
-
-    if (selectedNeighborhood !== 'all') {
-      result = result.filter(
-        (c) => c.neighborhood.toLowerCase() === selectedNeighborhood.toLowerCase()
-      );
-    }
-
-    if (filters.noise_level === 'quiet') {
-      result = result.filter(
-        (c) => c.tags.noise_level === 'quiet' || c.tags.noise_level === 'unknown'
-      );
-    }
-
-    if (filters.outlet_availability === 'many' || filters.outlet_availability === 'few') {
-      result = result.filter(
-        (c) =>
-          c.tags.outlet_availability === 'many' ||
-          c.tags.outlet_availability === 'few' ||
-          c.tags.outlet_availability === 'unknown'
-      );
-    }
-
-    if (filters.english_menu === true) {
-      result = result.filter(
-        (c) => c.tags.english_menu === true || c.tags.english_menu === null
-      );
-    }
-
-    if (filters.search_query) {
-      const q = filters.search_query.toLowerCase();
-      result = result.filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.name_local.toLowerCase().includes(q) ||
-          c.address.toLowerCase().includes(q) ||
-          c.notes.toLowerCase().includes(q)
-      );
-    }
-
-    setFilteredCafes(result);
-  }, [allCafes, selectedNeighborhood, filters]);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#map-explore') {
@@ -135,11 +92,6 @@ export default function HomePage() {
     setFilters((prev) => ({ ...prev, ...updated }));
   };
 
-  const handleResetFilters = () => {
-    setFilters({ neighborhood: 'all', search_query: '' });
-    setSelectedNeighborhood('all');
-  };
-
   return (
     <div className="min-h-screen bg-[#FCF9F5] text-[#1C1C1A] flex flex-col font-sans selection:bg-[#BF703A] selection:text-white pb-28 md:pb-24">
       <Header
@@ -148,9 +100,6 @@ export default function HomePage() {
         onOpenCreatePost={() => setIsCreatePostOpen(true)}
       />
 
-      <Link href="/discoveries" className="block border-b border-[#E6DFD3] px-5 py-4 text-sm text-center hover:bg-[#f6f3ef]">
-        DISCOVERED IN SEOUL · 새로 발견한 서울 공간 15곳 <span className="underline ml-2">둘러보기 →</span>
-      </Link>
       {/* TOP MARQUEE UTILITY BAR */}
       <div className="border-b border-[#E6DFD3] bg-[#FCF9F5] px-4 md:px-12 py-2 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#5E5E5D]">
         <div className="flex items-center gap-4">
@@ -431,17 +380,13 @@ export default function HomePage() {
 
         {/* SECTION 3: CITY GAZETTE & INTERACTIVE MAP EXPLORATION */}
         <section id="map-explore" className="space-y-8">
+          <span id="gazette-discoveries" aria-hidden="true" className="block scroll-mt-24" style={{ marginBottom: 0 }} />
           <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-[#1C1C1A] pb-4 gap-4">
             <div>
               <span className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#BF703A]">SECTION 03 / CARTOGRAPHY &amp; DIRECTORY</span>
               <h3 className="font-serif text-2xl md:text-3xl font-bold tracking-tight text-[#1C1C1A] mt-1">
                 Seoul City Gazette &amp; Cartography
               </h3>
-              {discoveries.length > 0 && (
-                <a href="#gazette-discoveries" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
-                  {discoveries.length} New Seoul Finds <span className="ml-2" aria-hidden="true">↓</span>
-                </a>
-              )}
             </div>
 
             <button
@@ -469,7 +414,8 @@ export default function HomePage() {
 
               <div className="flex items-center gap-2 w-full md:w-1/2 overflow-x-auto pb-1 md:pb-0 text-xs">
                 <button
-                  onClick={() => setSelectedNeighborhood('all')}
+                  onClick={() => { setSelectedNeighborhood('all'); setSelectedCafeId(null); }}
+                  aria-pressed={selectedNeighborhood === 'all'}
                   className={`px-4 py-2 font-semibold rounded-full whitespace-nowrap transition-colors ${
                     selectedNeighborhood === 'all'
                       ? 'bg-[#1C1C1A] text-[#FCF9F5]'
@@ -480,15 +426,16 @@ export default function HomePage() {
                 </button>
                 {neighborhoods.map((nh) => (
                   <button
-                    key={nh}
-                    onClick={() => setSelectedNeighborhood(nh)}
+                    key={nh.id}
+                    onClick={() => { setSelectedNeighborhood(nh.id); setSelectedCafeId(null); }}
+                    aria-pressed={selectedNeighborhood === nh.id}
                     className={`px-4 py-2 font-medium rounded-full whitespace-nowrap transition-colors capitalize ${
-                      selectedNeighborhood === nh
+                      selectedNeighborhood === nh.id
                         ? 'bg-[#1C1C1A] text-[#FCF9F5]'
                         : 'bg-[#FCF9F5] border border-[#E6DFD3] text-[#1C1C1A] hover:border-[#1C1C1A]'
                     }`}
                   >
-                    {nh}
+                    {nh.label} ({nh.cafes.length})
                   </button>
                 ))}
               </div>
@@ -504,7 +451,7 @@ export default function HomePage() {
               </div>
               <NaverMap cafes={pinCafes} selectedCafeId={selectedCafeId} onSelectMarker={(id) => setSelectedCafeId(id)} height="650px" />
               {pinCafes.some(cafe => cafe.content_status === 'discovered') && (
-                <p className="text-xs text-[#5E5E5D]">New Seoul Finds pins show the buildings at the listed addresses. KULT has not visited these places yet.</p>
+                <p className="text-xs text-[#5E5E5D]">Pins for unvisited places mark the listed building address.</p>
               )}
               {selectedPin && (
                 <div className="border-t border-[#E6DFD3] pt-3 text-sm text-[#1C1C1A]" aria-live="polite">
@@ -518,45 +465,24 @@ export default function HomePage() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {filteredCafes.map((cafe) => (
-                <CafeCard
-                  key={cafe.id}
-                  cafe={cafe}
-                  source={filters.search_query ? 'search' : 'editorial'}
-                  isSelected={selectedCafeId === cafe.id}
-                  onSelect={() => setSelectedCafeId(cafe.id)}
-                  onRequireAuth={() => setIsAuthOpen(true)}
-                />
+            <div id="gazette-places" className="space-y-7">
+              {!visibleGroups.length && <p role="status" className="text-sm text-[#5E5E5D]">{loading ? 'Loading places…' : 'No places match these filters.'}</p>}
+              {visibleGroups.map(group => (
+                <section key={group.id} aria-label={group.label} className="space-y-3">
+                  <h4 className="font-serif text-xl font-bold text-[#1C1C1A]">{group.label} <span className="ml-1 font-mono text-xs font-normal text-[#5E5E5D]">({group.cafes.length})</span></h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {group.cafes.map(cafe => (
+                      <CafeCard key={cafe.id} cafe={cafe} source={source}
+                        isSelected={selectedCafeId === cafe.id}
+                        onSelect={() => setSelectedCafeId(cafe.id)}
+                        onRequireAuth={() => setIsAuthOpen(true)} />
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           )}
 
-          {discoveries.length > 0 && (
-            <section id="gazette-discoveries" aria-labelledby="gazette-discoveries-title" className="scroll-mt-24 border-t border-[#E6DFD3] pt-6">
-              <h4 id="gazette-discoveries-title" className="font-serif text-xl font-bold text-[#1C1C1A]">
-                New Seoul Finds <span className="text-sm font-normal">· {discoveries.length} places</span>
-              </h4>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5E5E5D]">
-                Spotted in local magazines, not yet visited by KULT. <span lang="ko">매거진에서 발견한 공간으로, 방문은 아직 확인하지 않았어요.</span>
-              </p>
-              <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-                {discoveries.map(cafe => (
-                  <li key={cafe.id} className="border-b border-[#E6DFD3]">
-                    <Link href={`/cafe/${cafe.id}?source=editorial`} className="flex min-h-14 flex-col justify-center gap-0.5 py-2 text-sm hover:underline focus-visible:underline">
-                      <span className="font-semibold text-[#1C1C1A]">{cafe.name}</span>
-                      <span className="text-xs text-[#5E5E5D]">
-                        <span lang="ko">{cafe.name_local}</span> · {cafe.neighborhood}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/discoveries" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
-                Read the discovery notes and sources
-              </Link>
-            </section>
-          )}
         </section>
 
         {/* SECTION 4: EDITORIAL CONTRIBUTOR CALLOUT BANNER */}
@@ -642,7 +568,7 @@ export default function HomePage() {
       <CreatePostModal
         isOpen={isCreatePostOpen}
         onClose={() => setIsCreatePostOpen(false)}
-        cafes={allCafes}
+        cafes={allCafes.filter(cafe => cafe.content_status !== 'discovered')}
       />
 
       <MobileBottomNav

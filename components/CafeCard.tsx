@@ -20,10 +20,12 @@ interface CafeCardProps {
 
 export default function CafeCard({ cafe, isSelected = false, onSelect, onRequireAuth, source = 'editorial' }: CafeCardProps) {
   const primaryCurator = cafe.curators[0];
+  const discovered = cafe.content_status === 'discovered';
 
   return (
     <Impression event="place_impression" place_id={cafe.id} recommendation_source={source}><div
       onClick={onSelect}
+      data-place-id={cafe.id}
       className={`group relative min-w-0 bg-[#ffffff] hover:bg-[#f6f3ef] border rounded-2xl p-5 sm:p-6 transition-all shadow-xs flex flex-col justify-between cursor-pointer ${
         isSelected
           ? 'border-[#1c1c1a] ring-2 ring-[#1c1c1a]/10 bg-[#f6f3ef]'
@@ -53,13 +55,13 @@ export default function CafeCard({ cafe, isSelected = false, onSelect, onRequire
           <div className="flex items-center gap-2">
             <SavePlaceButton placeId={cafe.id} source={source} compact />
 
-            <FreshnessBadge
+            {discovered ? <span className="rounded-full border border-[#E6DFD3] px-2 py-1 text-[11px] text-[#5E5E5D]">Not yet visited · 방문 미확인</span> : <FreshnessBadge
               isDemo={cafe.is_demo}
               lastVerifiedDate={cafe.last_verified_date}
               monthsAgo={cafe.freshness.months_ago}
               isStale={cafe.freshness.is_stale}
               badgeLabel={cafe.freshness.badge_label}
-            />
+            />}
           </div>
         </div>
 
@@ -69,7 +71,7 @@ export default function CafeCard({ cafe, isSelected = false, onSelect, onRequire
             <Quote className="w-4 h-4 text-[#bf703a] shrink-0 mt-0.5" />
             <div>
               <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#bf703a] block mb-1">
-                {cafe.is_demo ? '테스트 장소 안내' : 'Curator Commentary'}
+                {discovered ? 'Place notes' : cafe.is_demo ? '테스트 장소 안내' : 'Curator Commentary'}
               </span>
               <p className="italic font-serif text-[#1c1c1a]">{cafe.notes}</p>
             </div>
@@ -99,13 +101,13 @@ export default function CafeCard({ cafe, isSelected = false, onSelect, onRequire
             </span>
           )}
 
-          {cafe.tags.outlet_availability === 'unknown' && (
+          {!discovered && cafe.tags.outlet_availability === 'unknown' && (
             <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#f0ede9] text-[#706F6C] border border-[#e5e2de] flex items-center gap-1">
               <HelpCircle className="w-3 h-3 text-[#706F6C]" /> Outlets: Unverified
             </span>
           )}
 
-          {cafe.hours && (
+          {!discovered && cafe.hours && (
             <span className="px-2.5 py-1 rounded-md text-[11px] font-normal text-[#706F6C] flex items-center gap-1 font-mono">
               <Clock className="w-3 h-3 text-[#706F6C]" /> {cafe.hours}
             </span>
@@ -115,7 +117,10 @@ export default function CafeCard({ cafe, isSelected = false, onSelect, onRequire
 
       {/* Footer: Curator attribution & Link to Curator Profile */}
       <div className="pt-3 border-t border-[#e5e2de] flex items-center justify-between gap-3 text-xs">
-        <Link
+        {discovered ? (
+          cafe.discovery_source ? <a href={cafe.discovery_source.url} target="_blank" rel="noopener noreferrer"
+            className="text-[#5e5e5d] hover:underline" onClick={event => event.stopPropagation()}>Source · 출처</a> : <span />
+        ) : <Link
           href={withSource(`/curator/${primaryCurator?.id || 'founder'}`, source)}
           onClick={(e) => e.stopPropagation()}
           className="flex min-w-0 items-center gap-2 text-[#5e5e5d] hover:text-[#1c1c1a] transition-colors"
@@ -129,7 +134,7 @@ export default function CafeCard({ cafe, isSelected = false, onSelect, onRequire
               <span className="text-[#706F6C] ml-1">({primaryCurator.identity_tag})</span>
             )}
           </span>
-        </Link>
+        </Link>}
 
         <Link
           href={withSource(`/cafe/${cafe.id}`, source)}
