@@ -12,12 +12,13 @@
   "cafes": [
     {
       "id": "cuco-seongsu",
+      "naver_place_id": "1351385321",
       "name": "Cuco",
       "name_local": "쿠코 성수",
       "neighborhood": "Seongsu",
       "address": "서울 성동구 아차산로11길 12 진일빌딩 1층",
-      "lat": 37.5451,
-      "lng": 127.0583,
+      "lat": 37.5447802,
+      "lng": 127.0597326,
       "tags": {
         "wifi": true,
         "outlet_availability": "many",
@@ -28,7 +29,7 @@
         "good_for": ["date", "solo", "work"],
         "price_range": "$$"
       },
-      "hours": "화요일 정기휴무, 11:00-22:00",
+      "hours": "매일 11:00-21:00",
       "last_verified_date": "2026-09-01",
       "notes": "공장 개조 형태의 높은 층고와 통창. 노트북 작업하기 좋고 예약 가능한 브런치 맛집."
     },
