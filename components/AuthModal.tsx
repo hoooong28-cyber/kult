@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, UserPlus, LogIn, Sparkles, Feather, ShieldCheck } from 'lucide-react';
-import { signUpUser, logInUser, logInStaffTestAccount } from '@/lib/userStore';
+import { signUpUser, logInUser } from '@/lib/userStore';
 
 interface AuthModalProps {
   isOpen: boolean;
