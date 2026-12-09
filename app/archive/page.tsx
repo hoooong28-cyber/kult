@@ -230,7 +230,7 @@ export default function ArchivePage() {
                   }}
                   className="px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-400 hover:text-stone-200 text-xs font-medium transition-colors"
                 >
-                  로그아웃
+                  보관함 닫기
                 </button>
               </div>
             </div>
@@ -244,7 +244,7 @@ export default function ArchivePage() {
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-3 flex-wrap">
                     <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-100 tracking-tight">
-                      에디터 가입 / 로그인
+                      브라우저 아카이브
                     </h1>
                     <span className="px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-400 border border-stone-700 text-[10px] font-bold uppercase tracking-wider">
                       GUEST VISITOR
@@ -264,7 +264,7 @@ export default function ArchivePage() {
                   className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs transition-colors flex items-center gap-1.5 shadow-md"
                 >
                   <UserPlus className="w-4 h-4" />
-                  <span>에디터 가입 및 로그인</span>
+                  <span>이 브라우저에서 시작</span>
                 </button>
 
                 <button

@@ -51,8 +51,8 @@ export default function Header({ onOpenReport, onOpenAuth, onOpenCreatePost }: H
             className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-[#f0ede9] hover:bg-[#e5e2de] text-[#1c1c1a] border border-[#e5e2de] transition-colors shadow-xs"
           >
             <UserPlus className="w-3.5 h-3.5 text-[#bf703a]" />
-            <span className="hidden sm:inline">에디터 가입/로그인</span>
-            <span className="sm:hidden text-[11px]">프로필</span>
+            <span className="hidden sm:inline">브라우저 저장</span>
+            <span className="sm:hidden text-[11px]">내 저장</span>
           </button>
 
           <Link

@@ -100,7 +100,7 @@ export default function MobileBottomNav({
         className="flex flex-col items-center justify-center gap-0.5 min-w-[56px] py-1 px-2 rounded-xl text-[#706F6C] hover:text-[#1C1C1A] transition-all"
       >
         <User className="w-5 h-5 stroke-[1.8]" />
-        <span className="text-[10px] font-mono tracking-tight">Account</span>
+        <span className="text-[10px] font-mono tracking-tight">Local saves</span>
       </button>
     </nav>
   );

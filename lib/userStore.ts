@@ -57,48 +57,22 @@ export function getCurrentUser(): UserProfile | null {
   }
 }
 
-export function signUpUser(
-  name: string,
-  email: string,
-  bio: string,
-  identityTag: string
-): UserProfile {
-  const newUser: UserProfile = {
-    id: `user-${Date.now()}`,
-    name,
-    email,
-    identityTag: identityTag || 'SEOUL CURATOR',
-    bio: bio || '서울의 조용한 작업 공간을 수집하는 새로운 에디터입니다.',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-    joinedDate: new Date().toISOString().split('T')[0],
-  };
-
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(USER_KEY, JSON.stringify(newUser));
-  }
-  notifyUserListeners(newUser);
-  return newUser;
-}
-
-export function logInUser(email: string): UserProfile {
+export function enableBrowserArchive(): UserProfile {
   const existing = getCurrentUser();
-  if (existing && existing.email === email) return existing;
-  
-  const loggedIn: UserProfile = {
-    id: `user-${Date.now()}`,
-    name: email.split('@')[0] || '에디터',
-    email,
-    identityTag: 'EDITORIAL CURATOR',
-    bio: '서울의 취향 공간을 탐색하고 기록하는 에디터입니다.',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+  if (existing) return existing;
+
+  const profile: UserProfile = {
+    id: `local-${crypto.randomUUID()}`,
+    name: 'KULT',
+    email: '',
+    identityTag: '',
+    bio: '',
+    avatar: '',
     joinedDate: new Date().toISOString().split('T')[0],
   };
-
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(USER_KEY, JSON.stringify(loggedIn));
-  }
-  notifyUserListeners(loggedIn);
-  return loggedIn;
+  localStorage.setItem(USER_KEY, JSON.stringify(profile));
+  notifyUserListeners(profile);
+  return profile;
 }
 
 export function updateUserProfile(
