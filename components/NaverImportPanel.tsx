@@ -43,7 +43,7 @@ export default function NaverImportPanel({
   async function loadList(link: string) {
     if (!getCurrentUser()) {
       if (onRequireAuth) onRequireAuth();
-      setError('회원가입 또는 로그인 후 네이버 지도를 가져올 수 있습니다.');
+      setError('이 브라우저에서 보관함을 시작한 뒤 다시 시도해 주세요.');
       return;
     }
     setBusy(true); setError(''); setMessage(''); setPreview(null);

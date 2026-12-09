@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import CafeCard from '@/components/CafeCard';
 import StoryCards from '@/components/StoryCards';
 import { stories } from '@/lib/stories';
+import { matchesGazetteNeighborhood } from '@/lib/gazetteNeighborhood.mjs';
 import { track } from '@/lib/interactions';
 import NaverMap from '@/components/map/NaverMap';
 import ReportModal from '@/components/ReportModal';
@@ -38,7 +39,7 @@ export default function HomePage() {
   const pinCafes = React.useMemo(() => [
     ...filteredCafes,
     ...discoveries.filter(cafe => !hasFacilityFilter
-      && (selectedNeighborhood === 'all' || cafe.neighborhood.split(' · ')[0].toLowerCase() === selectedNeighborhood.toLowerCase())
+      && matchesGazetteNeighborhood(cafe.neighborhood, selectedNeighborhood)
       && (!mapQuery || [cafe.name, cafe.name_local, cafe.address, cafe.neighborhood, cafe.notes].some(value => value.toLowerCase().includes(mapQuery)))),
   ].filter(cafe => Number.isFinite(cafe.lat) && Number.isFinite(cafe.lng)),
   [filteredCafes, discoveries, hasFacilityFilter, selectedNeighborhood, mapQuery]);
@@ -73,7 +74,7 @@ export default function HomePage() {
 
     if (selectedNeighborhood !== 'all') {
       result = result.filter(
-        (c) => c.neighborhood.toLowerCase() === selectedNeighborhood.toLowerCase()
+        (c) => matchesGazetteNeighborhood(c.neighborhood, selectedNeighborhood)
       );
     }
 
