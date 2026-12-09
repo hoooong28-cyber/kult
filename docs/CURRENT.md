@@ -55,3 +55,8 @@
 
 - 운영 main `967145cca3545943eed1445f6ab2d59afce30b74`은 [Gazette 지도](https://kult-eight-bice.vercel.app/#map-explore)에 주소 확인된 발견 장소 15곳을 추가한다. 운영 브라우저에서 총 18개와 스카프 핀 상세 링크 확인. 방문 미확인 상태 유지. [핀 출처](https://github.com/hoooong28-cyber/kult/blob/main/docs/DISCOVERY_PIN_SOURCES.md).
 - 직전 `367a240c68d586be9c460d50adf714f23d5dbd48`에서 브라우저 프로필의 이름·아바타·소개·수식어를 운영 저장 화면에서 렌더링하지 않는다. 합성 프로필 유무와 기존 저장의 새로고침 유지 검증, 운영 번들 및 게스트 화면 확인. 저장 바이트를 이동·삭제하지 않았고 실제 회원 인증·네이버 자동 가져오기는 범위 밖이다.
+
+### 2026-12-09: Gazette visitor safeguards, draft only
+
+- [Draft #16](https://github.com/hoooong28-cyber/kult/pull/16), `451f7171933aaad24f0638292a193809ef5d458b`, based on public `967145c`. Production bundles still showed a legacy password field and a false sync claim. This is not evidence of credential leakage. The draft replaces those with explicitly browser-only saving without credentials; existing saves and profiles remain byte-for-byte intact. This is not member authentication and does not unblock NAVER transport.
+- Seongsu chip now matches Scarf’s neighborhood without matching all of Seongdong-gu or conflating Seoul Forest; its visit status is unchanged. Build, 18 tests, and isolated 390px/1366px Chromium passed. Map SDK mocked: 18 → Seongsu 3 → Scarf detail → 18. No production or review alias change. Public signup flow remains pending release. Treat review navigation lag as a separate measured performance task.
