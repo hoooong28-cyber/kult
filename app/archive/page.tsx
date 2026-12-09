@@ -4,7 +4,6 @@ import { MapLink } from '@/components/Interaction';
 import React, { useState, useEffect } from 'react';
 import Header from '@/components/Header';
 import ReportModal from '@/components/ReportModal';
-import EditProfileModal from '@/components/EditProfileModal';
 import CreatePostModal from '@/components/CreatePostModal';
 import AuthModal from '@/components/AuthModal';
 import NaverImportPanel from '@/components/NaverImportPanel';
@@ -20,7 +19,6 @@ import {
   subscribeUser,
   subscribePosts,
   logOutUser,
-  UserProfile,
   UserPost,
 } from '@/lib/userStore';
 import { CuratedCafe } from '@/lib/types';
@@ -46,7 +44,6 @@ import {
   Volume2,
   Plug,
   PlusCircle,
-  Edit3,
   UserCheck,
   UserPlus,
   BarChart3,
@@ -57,7 +54,6 @@ export default function ArchivePage() {
   const [importedCount, setImportedCount] = useState(0);
   const [activeTab, setActiveTab] = useState<'collections' | 'posts' | 'twins'>('collections');
   const [isReportOpen, setIsReportOpen] = useState(false);
-  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
@@ -68,7 +64,7 @@ export default function ArchivePage() {
   const [tasteResult, setTasteResult] = useState<TasteAnalysisResult | null>(null);
   const [clusterProfile, setClusterProfile] = useState<TasteClusterProfile | null>(null);
 
-  const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
+  const [hasBrowserProfile, setHasBrowserProfile] = useState(false);
   const [userPosts, setUserPosts] = useState<UserPost[]>([]);
 
   const loadNaverPlaces = () => {
@@ -89,7 +85,7 @@ export default function ArchivePage() {
 
   useEffect(() => {
     // Initial load
-    setCurrentUser(getCurrentUser());
+    setHasBrowserProfile(Boolean(getCurrentUser()));
     setUserPosts(getUserPosts());
     setSavedIds(getSavedCafeIds());
     setFollowingIds(getFollowingIds());
@@ -127,7 +123,7 @@ export default function ArchivePage() {
     });
 
     const unsubUser = subscribeUser((user) => {
-      setCurrentUser(user);
+      setHasBrowserProfile(Boolean(user));
     });
 
     const unsubPosts = subscribePosts((posts) => {
@@ -159,7 +155,7 @@ export default function ArchivePage() {
   }, [savedIds, followingIds, allCafes]);
 
   const handleToggleFollow = (curatorId: string) => {
-    if (!currentUser) {
+    if (!hasBrowserProfile) {
       setIsAuthOpen(true);
       return;
     }
@@ -167,7 +163,7 @@ export default function ArchivePage() {
   };
 
   const handleToggleBookmark = (cafeId: string) => {
-    if (!currentUser) {
+    if (!hasBrowserProfile) {
       setIsAuthOpen(true);
       return;
     }
@@ -204,46 +200,19 @@ export default function ArchivePage() {
             <Feather className="w-48 h-48 text-amber-400" />
           </div>
 
-          {currentUser ? (
+          {hasBrowserProfile ? (
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 justify-between">
               <div className="flex items-start sm:items-center gap-5">
-                <div className="relative shrink-0">
-                  <img
-                    src={currentUser.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'}
-                    alt={currentUser.name}
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-2 ring-amber-400/30 shadow-md"
-                  />
-                  <div className="absolute -bottom-2 -right-2 bg-amber-400 text-stone-950 p-1.5 rounded-xl shadow-md">
-                    <BookOpen className="w-4 h-4 stroke-[2.5]" />
-                  </div>
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-stone-850 border border-stone-750 flex items-center justify-center text-amber-400 shrink-0">
+                  <BookOpen className="w-10 h-10" aria-hidden="true" />
                 </div>
-
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-100 tracking-tight">
-                      {currentUser.name}
-                    </h1>
-                    <span className="px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10px] font-bold uppercase tracking-wider">
-                      {currentUser.identityTag || 'EDITORIAL CURATOR'}
-                    </span>
-                  </div>
-
-                  <p className="text-stone-300 text-xs sm:text-sm max-w-xl leading-relaxed">
-                    {currentUser.bio || '서울의 조용한 작업 공간을 수집하는 에디터입니다.'}
-                  </p>
+                  <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-100">이 브라우저의 아카이브</h1>
+                  <p className="text-stone-300 text-xs sm:text-sm">이곳의 저장은 다른 기기와 동기화되지 않아요.</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 self-stretch sm:self-auto justify-end flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => setIsEditProfileOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-stone-850 hover:bg-stone-800 border border-stone-750 text-stone-300 hover:text-stone-100 text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm"
-                >
-                  <Edit3 className="w-3.5 h-3.5 text-amber-400" />
-                  <span>소개글 수정</span>
-                </button>
-
                 <button
                   type="button"
                   onClick={() => setIsCreatePostOpen(true)}
@@ -257,7 +226,7 @@ export default function ArchivePage() {
                   type="button"
                   onClick={() => {
                     logOutUser();
-                    setCurrentUser(null);
+                    setHasBrowserProfile(false);
                   }}
                   className="px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-400 hover:text-stone-200 text-xs font-medium transition-colors"
                 >
@@ -283,7 +252,7 @@ export default function ArchivePage() {
                   </div>
 
                   <p className="text-stone-400 text-xs sm:text-sm max-w-xl leading-relaxed">
-                    로그인하시면 저장해둔 나만의 카페 서재를 동기화하고 새 공간 아티클을 직접 기고할 수 있습니다.
+                    저장한 공간은 이 브라우저에서 볼 수 있어요. 다른 기기와는 동기화되지 않아요.
                   </p>
                 </div>
               </div>
@@ -996,7 +965,6 @@ export default function ArchivePage() {
 
       {/* MODALS */}
       <ReportModal isOpen={isReportOpen} onClose={() => setIsReportOpen(false)} />
-      <EditProfileModal isOpen={isEditProfileOpen} onClose={() => setIsEditProfileOpen(false)} />
       <CreatePostModal isOpen={isCreatePostOpen} onClose={() => setIsCreatePostOpen(false)} cafes={allCafes} />
       <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
 
