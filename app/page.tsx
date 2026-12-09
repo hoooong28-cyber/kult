@@ -33,6 +33,17 @@ export default function HomePage() {
     search_query: '',
   });
 
+  const mapQuery = filters.search_query?.trim().toLowerCase();
+  const hasFacilityFilter = Boolean(filters.noise_level || filters.outlet_availability || filters.english_menu);
+  const pinCafes = React.useMemo(() => [
+    ...filteredCafes,
+    ...discoveries.filter(cafe => !hasFacilityFilter
+      && (selectedNeighborhood === 'all' || cafe.neighborhood.split(' · ')[0].toLowerCase() === selectedNeighborhood.toLowerCase())
+      && (!mapQuery || [cafe.name, cafe.name_local, cafe.address, cafe.neighborhood, cafe.notes].some(value => value.toLowerCase().includes(mapQuery)))),
+  ].filter(cafe => Number.isFinite(cafe.lat) && Number.isFinite(cafe.lng)),
+  [filteredCafes, discoveries, hasFacilityFilter, selectedNeighborhood, mapQuery]);
+  const selectedPin = pinCafes.find(cafe => cafe.id === selectedCafeId);
+
   useEffect(() => {
     async function loadData() {
       try {
@@ -489,9 +500,22 @@ export default function HomePage() {
             <div className="bg-[#ffffff] border border-[#E6DFD3] rounded-2xl p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <h4 className="font-serif text-lg font-bold text-[#1C1C1A]">Seoul Cartographic Live View</h4>
-                <span className="text-xs font-mono text-[#5E5E5D]">{filteredCafes.length} SPACES PINNED</span>
+                <span className="text-xs font-mono text-[#5E5E5D]">{pinCafes.length} SPACES PINNED</span>
               </div>
-              <NaverMap cafes={filteredCafes} selectedCafeId={selectedCafeId} onSelectMarker={(id) => setSelectedCafeId(id)} height="650px" />
+              <NaverMap cafes={pinCafes} selectedCafeId={selectedCafeId} onSelectMarker={(id) => setSelectedCafeId(id)} height="650px" />
+              {pinCafes.some(cafe => cafe.content_status === 'discovered') && (
+                <p className="text-xs text-[#5E5E5D]">New Seoul Finds pins show the buildings at the listed addresses. KULT has not visited these places yet.</p>
+              )}
+              {selectedPin && (
+                <div className="border-t border-[#E6DFD3] pt-3 text-sm text-[#1C1C1A]" aria-live="polite">
+                  <Link href={`/cafe/${selectedPin.id}?source=map`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                    {selectedPin.name} · View details
+                  </Link>
+                  <p className="text-xs text-[#5E5E5D]">
+                    {selectedPin.address}{selectedPin.content_status === 'discovered' ? ' · Not yet visited by KULT' : ''}
+                  </p>
+                </div>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

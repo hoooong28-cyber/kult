@@ -90,7 +90,12 @@ export default function NaverMap({
 
   // Map Instance Initialization & Marker Rendering
   useEffect(() => {
-    if (!mapLoaded || mapError || !mapContainerRef.current || cafes.length === 0) return;
+    if (!mapLoaded || mapError || !mapContainerRef.current) return;
+    if (cafes.length === 0) {
+      markersRef.current.forEach(marker => marker.setMap(null));
+      markersRef.current.clear();
+      return;
+    }
 
     try {
       if (!window.naver || !window.naver.maps) {
