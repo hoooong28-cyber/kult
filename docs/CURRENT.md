@@ -6,7 +6,7 @@
 
 | 구분 | 링크 / 기준 | 확인한 범위 |
 | --- | --- | --- |
-| 운영 | [KULT](https://kult-eight-bice.vercel.app/) | be439eb. #13 쿠코와 #14 테스트 정리만 반영; 아래 다른 초안은 운영 미반영. |
+| 운영 | [KULT](https://kult-eight-bice.vercel.app/) | 967145c. #13 쿠코와 #14 테스트 정리만 반영; 아래 다른 초안은 운영 미반영. |
 | 공개 모바일 검토 | [연남동 · 친구와](https://kult-git-review-mobile-hong-7332.vercel.app/picks/yeonnam?purpose=friends), `review/mobile` | 마지막 확인에서 비로그인 브라우저로 열렸다. 최신 초안의 변경이 반영된 링크는 아니다. |
 | 통합 개발 | `integration/kult-current` | 제품 개발 기준. 내부 보호 프리뷰와 공개 검토 링크를 구분한다. 새 작업은 어느 기준 커밋을 썼는지 먼저 기록한다. |
 | 최신 검토 초안 | [#5 추천·상세](https://github.com/hoooong28-cyber/kult/pull/5) → [#6 저장·공유·지도](https://github.com/hoooong28-cyber/kult/pull/6) → [#7 이미지 실패 대응](https://github.com/hoooong28-cyber/kult/pull/7) → [#9 마이 아카이브 안내](https://github.com/hoooong28-cyber/kult/pull/9) → [#10 추천 링크 공유](https://github.com/hoooong28-cyber/kult/pull/10) → [#11 쿠코 지도 핀](https://github.com/hoooong28-cyber/kult/pull/11) → [#12 쿠코 직링크·영업시간](https://github.com/hoooong28-cyber/kult/pull/12) | 순서대로 쌓인 초안. #7 로컬 빌드와 자동 테스트 99개 통과(기존 1개 건너뜀), 모바일 크기 브라우저에서 이미지 실패 확인. Vercel 빌드 통과는 운영 반영이나 운영에서의 동작 확인이 아니다. |
@@ -50,3 +50,8 @@
 ## 12/9 운영 Gazette 발견 목록
 
 - 운영 main `be439eb6142178e7261421cffbeadba35a92199c`에서 홈 Seoul City Gazette & Cartography 안에 [New Seoul Finds](https://kult-eight-bice.vercel.app/#gazette-discoveries) 15곳을 별도 방문 미확인 디렉터리로 표시한다. 기존 큐레이션 카드, 지도 핀 수, 데이터·저장 로직은 변경하지 않았다. 390/1366px 로컬 검증에서 15개 고유 링크·앵커 스크롤·상세·기존 3핀 확인, 빌드와 테스트 17개 통과. 운영 카탈로그 15개 고유 발견 장소와 해당 홈 번들을 확인했다.
+
+## 12/9 운영 지도 및 저장 페이지 개인정보
+
+- 운영 main `967145cca3545943eed1445f6ab2d59afce30b74`은 [Gazette 지도](https://kult-eight-bice.vercel.app/#map-explore)에 주소 확인된 발견 장소 15곳을 추가한다. 운영 브라우저에서 총 18개와 스카프 핀 상세 링크 확인. 방문 미확인 상태 유지. [핀 출처](https://github.com/hoooong28-cyber/kult/blob/main/docs/DISCOVERY_PIN_SOURCES.md).
+- 직전 `367a240c68d586be9c460d50adf714f23d5dbd48`에서 브라우저 프로필의 이름·아바타·소개·수식어를 운영 저장 화면에서 렌더링하지 않는다. 합성 프로필 유무와 기존 저장의 새로고침 유지 검증, 운영 번들 및 게스트 화면 확인. 저장 바이트를 이동·삭제하지 않았고 실제 회원 인증·네이버 자동 가져오기는 범위 밖이다.
