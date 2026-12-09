@@ -38,12 +38,12 @@ export default function EntryChooser({ options }: { options: Option[] }) {
       <ul className={styles.choices}>
         {purpose ? <>
           {purpose.areas.map(area => <li key={area.slug}>
-            <Link className={styles.choice} href={'/picks/' + area.slug + '?purpose=' + purpose.id}>
+            <Link className={styles.choice} href={'/picks/' + area.slug + '/' + purpose.id}>
               <span>{area.area}</span><span className={styles.choiceTail}><span className={styles.count}>{area.count}곳</span><ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" /></span>
             </Link>
           </li>)}
           {purpose.allCount > 0 && <li>
-            <Link className={styles.choice} href={'/picks?purpose=' + purpose.id}>
+            <Link className={styles.choice} href={'/picks/all/' + purpose.id}>
               <span className={styles.choiceCopy}><span>동네는 아직 미정</span><small>서울에서 이 목적에 맞는 곳만 보기</small></span>
               <span className={styles.choiceTail}><span className={styles.count}>{purpose.allCount}곳</span><ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" /></span>
             </Link>

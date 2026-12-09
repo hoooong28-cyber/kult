@@ -20,7 +20,7 @@ test('main KULT discovery surfaces use the same masthead and live brand base', (
   const chooser = get('app/EntryChooser.tsx');
   assert.match(home, /<EntryChooser options=\{options\}/);
   assert.match(chooser, /href=\{['"]\/\?purpose=['"] \+ option\.id\}/);
-  assert.match(chooser, /area\.slug \+ ['"]\?purpose=['"] \+ purpose\.id/);
+  assert.match(chooser, /area\.slug \+ ['"]\/['"] \+ purpose\.id/);
   assert.match(chooser, /useSearchParams\(\)\.getAll\('purpose'\)/);
   assert.match(chooser, /window\.history\.pushState/);
   assert.match(home, /getMergedCafes\(\{ resolveMapCoordinates: false \}\)/);
@@ -29,7 +29,11 @@ test('main KULT discovery surfaces use the same masthead and live brand base', (
   assert.doesNotMatch(home, /cuco-seongsu-interior\.jpg|<figcaption>성수 · 쿠코/);
   assert.ok(fs.existsSync(new URL('../public/venues/cuco-seongsu-interior.jpg', import.meta.url)));
   assert.match(get('app/picks/area/page.tsx'), /어느 동네로 갈까요\?/);
-  assert.match(get('app/picks/area/page.tsx'), /area\.slug \+ '\?purpose=' \+ purpose\.id/);
+  assert.match(get('app/picks/area/page.tsx'), /area\.slug \+ '\/' \+ purpose\.id/);
+  const staticResults = get('app/picks/[slug]/[purpose]/page.tsx');
+  assert.match(staticResults, /generateStaticParams/);
+  assert.match(staticResults, /dynamicParams = false/);
+  assert.match(staticResults, /canonical:.*\?purpose=/);
   for (const page of ['app/page.tsx', 'app/explore/page.tsx', 'app/discoveries/page.tsx', 'app/picks/page.tsx', 'app/picks/[slug]/page.tsx']) {
     assert.doesNotMatch(get(page), /사진(?:을)? 준비 중|사진만 볼 수|사진을 확인한 곳부터/);
   }
