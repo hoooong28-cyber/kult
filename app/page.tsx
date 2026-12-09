@@ -17,6 +17,7 @@ import Link from 'next/link';
 
 export default function HomePage() {
   const [allCafes, setAllCafes] = useState<CuratedCafe[]>([]);
+  const [discoveries, setDiscoveries] = useState<CuratedCafe[]>([]);
   const [filteredCafes, setFilteredCafes] = useState<CuratedCafe[]>([]);
   const [neighborhoods, setNeighborhoods] = useState<string[]>([]);
   const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('all');
@@ -38,7 +39,9 @@ export default function HomePage() {
         const res = await fetch('/api/cafes');
         if (res.ok) {
           const data = await res.json();
-          const existingCafes: CuratedCafe[] = (data.cafes || []).filter((c: CuratedCafe) => c.content_status !== 'discovered');
+          const catalog: CuratedCafe[] = Array.isArray(data.cafes) ? data.cafes : [];
+          const existingCafes = catalog.filter(cafe => cafe.content_status !== 'discovered');
+          setDiscoveries(catalog.filter(cafe => cafe.content_status === 'discovered'));
           setAllCafes(existingCafes);
           setFilteredCafes(existingCafes);
           setNeighborhoods([...new Set(existingCafes.map(c => c.neighborhood))]);
@@ -423,6 +426,11 @@ export default function HomePage() {
               <h3 className="font-serif text-2xl md:text-3xl font-bold tracking-tight text-[#1C1C1A] mt-1">
                 Seoul City Gazette &amp; Cartography
               </h3>
+              {discoveries.length > 0 && (
+                <a href="#gazette-discoveries" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+                  {discoveries.length} New Seoul Finds <span className="ml-2" aria-hidden="true">↓</span>
+                </a>
+              )}
             </div>
 
             <button
@@ -498,6 +506,32 @@ export default function HomePage() {
                 />
               ))}
             </div>
+          )}
+
+          {discoveries.length > 0 && (
+            <section id="gazette-discoveries" aria-labelledby="gazette-discoveries-title" className="scroll-mt-24 border-t border-[#E6DFD3] pt-6">
+              <h4 id="gazette-discoveries-title" className="font-serif text-xl font-bold text-[#1C1C1A]">
+                New Seoul Finds <span className="text-sm font-normal">· {discoveries.length} places</span>
+              </h4>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5E5E5D]">
+                Spotted in local magazines, not yet visited by KULT. <span lang="ko">매거진에서 발견한 공간으로, 방문은 아직 확인하지 않았어요.</span>
+              </p>
+              <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+                {discoveries.map(cafe => (
+                  <li key={cafe.id} className="border-b border-[#E6DFD3]">
+                    <Link href={`/cafe/${cafe.id}?source=editorial`} className="flex min-h-14 flex-col justify-center gap-0.5 py-2 text-sm hover:underline focus-visible:underline">
+                      <span className="font-semibold text-[#1C1C1A]">{cafe.name}</span>
+                      <span className="text-xs text-[#5E5E5D]">
+                        <span lang="ko">{cafe.name_local}</span> · {cafe.neighborhood}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/discoveries" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+                Read the discovery notes and sources
+              </Link>
+            </section>
           )}
         </section>
 
