@@ -21,7 +21,7 @@ export default function MobileBottomNav({
   const pathname = usePathname();
   const router = useRouter();
 
-  const isHome = pathname === '/';
+  const isHome = pathname === '/places';
   const isArchive = pathname === '/archive';
 
   const handleMapClick = (e: React.MouseEvent) => {
@@ -29,8 +29,8 @@ export default function MobileBottomNav({
       e.preventDefault();
       onToggleMap();
     } else {
-      // If not on homepage, navigate to homepage map section
-      router.push('/#map-explore');
+      // If not on homepage, navigate to the Places map section
+      router.push('/places#map-explore');
     }
   };
 
@@ -38,7 +38,7 @@ export default function MobileBottomNav({
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FCF9F5]/95 backdrop-blur-xl border-t border-[#E6DFD3] px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_25px_rgba(0,0,0,0.08)] select-none">
       {/* 1. Home / Gazette */}
       <Link
-        href="/"
+        href="/places"
         className={`flex flex-col items-center justify-center gap-0.5 min-w-[56px] py-1 px-2 rounded-xl transition-all ${
           isHome && !isMapActive
             ? 'text-[#BF703A] font-bold'

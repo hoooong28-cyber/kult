@@ -2,21 +2,11 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'SEOUL EXPAT CAFES — Human-Curated Gazette & Local Guide',
-  description:
-    'Human-curated cafe recommendations for Seoul expats, remote workers, and residents. Filter by quiet spaces, power outlets, English menus, and kid-free zones.',
-  keywords: [
-    'Seoul Expat Cafes',
-    'Seoul Cafe Work',
-    'Seongsu Cafes',
-    'Yeonnam Cafes',
-    'Itaewon Expat Cafes',
-    'Seoul Remote Work Cafe',
-    'Seoul Quiet Cafe',
-  ],
+  title: 'KULT | New from Korea',
+  description: 'New releases from Korea and places worth knowing in Seoul.',
   openGraph: {
-    title: 'SEOUL EXPAT CAFES — Human-Curated Local Guide',
-    description: 'Find quiet cafes, laptop-friendly spots, and English-friendly brunch cafes in Seoul.',
+    title: 'KULT | New from Korea',
+    description: 'New releases from Korea and places worth knowing in Seoul.',
     type: 'website',
     locale: 'en_US',
   },
@@ -40,15 +30,15 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#fcf9f5] text-[#1c1c1a] flex flex-col antialiased selection:bg-[#1c1c1a] selection:text-[#fcf9f5]">
         <main className="flex-1">{children}</main>
 
-        <footer className="mt-16 border-t border-[#e2dec] bg-[#f4efe6] py-10 px-6 text-center text-xs text-[#5e5e5d]">
+        <footer className="mt-16 border-t border-[#e2dece] bg-[#f4efe6] py-10 px-6 text-center text-xs text-[#5e5e5d]">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <span className="font-serif font-bold text-[#1c1c1a] tracking-tight">SEOUL EXPAT CAFES</span>
+              <span className="font-serif font-bold text-[#1c1c1a] tracking-tight">KULT</span>
               <span>•</span>
-              <span className="font-mono text-[#747878] uppercase">Human-Curated Gazette</span>
+              <span className="font-mono text-[#747878] uppercase">New from Korea</span>
             </div>
             <p className="text-[#5e5e5d]">
-              Local curator picks across Seoul. Check each place’s verification status.
+              Goods, culture and places. Edited by KULT.
             </p>
           </div>
         </footer>

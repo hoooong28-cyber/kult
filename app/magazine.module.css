@@ -1,0 +1,45 @@
+.paper {
+  --paper: #eeece9;
+  --ink: #25232a;
+  --red: #993229;
+  --line: #a5a09c;
+  background: var(--paper);
+  color: var(--ink);
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+.issue { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.nav { display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2rem); flex-wrap: wrap; border-bottom: 1px solid var(--ink); padding-block: .45rem; }
+.nav a, .productLinks a, .read { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; }
+.nav a:nth-last-child(2) { margin-inline-start: auto; }
+.paper a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.nav a:hover, .row:hover strong, .copy h1 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.cover { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: 2rem; }
+.wordmark { display: block; width: fit-content; color: var(--red); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: clamp(4rem, 10vw, 8rem); line-height: .9; font-weight: 800; letter-spacing: -.07em; }
+.mobileWordmark { display: none; }
+.wordmark span { display: inline-block; transform: rotate(2.5deg); transform-origin: 50% 60%; }
+.issueLine { margin-top: clamp(1.5rem, 4vw, 3.2rem); border-bottom: 1px solid var(--line); padding-bottom: .65rem; display: flex; justify-content: space-between; gap: .5rem; }
+.issueLine span { color: var(--red); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.cover h1 { margin: .9rem 0 .8rem; font-size: clamp(2.15rem, 4vw, 4.1rem); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+.deck { font-size: clamp(1.075rem, 2vw, 1.35rem); line-height: 1.45; max-width: 35ch; }
+.read { margin-top: .55rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.image { border: 1px solid var(--ink); background: #e5e2df; display: block; aspect-ratio: 1; }
+.image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.credit { margin-block: .45rem; display: flex; justify-content: space-between; gap: .5rem; font-size: .875rem; }
+.credit a, .productLinks a { text-decoration: underline; text-underline-offset: .18em; }
+.productLinks { border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 0 1.35rem; padding-top: .2rem; }
+.index { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.index h2 { border-bottom: 1px solid var(--ink); margin: 0; padding-bottom: .5rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+.row { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .7rem; align-items: center; min-height: 50px; padding-block: .5rem; }
+.row span:first-child { text-transform: uppercase; font-size: .77rem; letter-spacing: .05em; font-weight: 700; }
+.row strong { line-height: 1.4; overflow-wrap: anywhere; }
+@media (max-width: 47.99rem) {
+  .issue { display: flex; flex-direction: column; }
+  .mobileWordmark { display: block; margin: 1.15rem 0 .65rem; }
+  .desktopWordmark { display: none; }
+  .nav { gap: clamp(.65rem, 3.8vw, 1.5rem); padding-block: .2rem; }
+  .cover { grid-template-columns: 1fr; gap: .8rem; margin-top: 1.2rem; }
+  .cover h1 { font-size: clamp(1.9rem, 8.7vw, 3rem); }
+  .wordmark { font-size: clamp(3.7rem, 15vw, 5.8rem); }
+  .issueLine { margin-top: 0; padding-bottom: .45rem; }
+  .row { grid-template-columns: 4rem minmax(0, 1fr) auto; }
+}
