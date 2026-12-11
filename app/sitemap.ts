@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  routes.push({ url: `${baseUrl}/places`, changeFrequency: 'weekly', priority: 0.9 });
+
   // Dynamic Cafe detail pages
   const cafes = await getMergedCafes();
   for (const cafe of cafes) {
