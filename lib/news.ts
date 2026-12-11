@@ -1,3 +1,15 @@
+export type NewsFigure = {
+  afterParagraph: number;
+  src: `/news/${string}`;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  credit: { label: string; href: string };
+  license?: { label: string; href: string };
+  related?: { label: string; href: string };
+};
+
 export type NewsArticle = {
   id: string;
   category: string;
@@ -7,6 +19,7 @@ export type NewsArticle = {
   paragraphs: string[];
   korean: { title: string; paragraphs: string[] };
   productNote: string;
+  figures?: NewsFigure[];
   links: { label: string; href: string }[];
   sources: { label: string; href: string }[];
 };
@@ -31,6 +44,29 @@ const news: NewsArticle[] = [{
       '12월 11일 국내 무신사 기준 둘리 티셔츠는 59,000원, 스티커 팩은 28,000원이다. 아래 링크는 국내 상품 페이지로, 남은 재고와 국가별 구매·배송 가능 여부는 확인되지 않았다.',
     ],
   },
+  figures: [
+    {
+      afterParagraph: 0,
+      src: '/news/bigbang-dooly/tee-guide.svg',
+      width: 900,
+      height: 540,
+      alt: 'The three T-shirt variants: Dooly the dinosaur, Douner the alien and Ddochi the ostrich.',
+      caption: 'Which character is on which tee? An original KULT guide, not a product photograph.',
+      credit: { label: 'MUSINSA’s official lineup', href: 'https://x.com/musinsaofficial/status/2131208420967755808' },
+      related: { label: 'See the official Dooly tee photos', href: 'https://www.musinsa.com/products/7992565' },
+    },
+    {
+      afterParagraph: 1,
+      src: '/news/bigbang-dooly/ssangmun.webp',
+      width: 1120,
+      height: 630,
+      alt: 'A blue and white Ssangmun Station name sign on Seoul Subway Line 4.',
+      caption: 'Ssangmun, the real Seoul neighborhood where the comic places Dooly and Douner. Station sign photographed in 2018.',
+      credit: { label: 'LERK / Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/File:Seoul-metro-413-Ssangmun-station-sign-20181126-110338.jpg' },
+      license: { label: 'CC BY-SA 4.0 · resized, no crop', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      related: { label: 'See the museum’s Time Cosmos exhibit guide', href: 'https://www.doolymuseum.or.kr/html/sub06/sub06_0602.php?bbsCode=b_gallery10_exh&idx=65&page=1&vType=view' },
+    },
+  ],
   productNote: 'Prices checked December 11, 2026 (KST) on MUSINSA Korea.',
   links: [
     { label: 'Dooly T-shirt · ₩59,000', href: 'https://www.musinsa.com/products/7992565' },
