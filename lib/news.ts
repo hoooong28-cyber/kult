@@ -44,13 +44,23 @@ const news: NewsArticle[] = [{
       '12월 11일 국내 무신사 기준 둘리 티셔츠는 59,000원, 스티커 팩은 28,000원이다. 아래 링크는 국내 상품 페이지로, 남은 재고와 국가별 구매·배송 가능 여부는 확인되지 않았다.',
     ],
   },
+  figures: [
+    {
+      afterParagraph: 0,
+      src: '/news/bigbang-dooly/musinsa-dooly-tee.jpg',
+      width: 1200,
+      height: 1440,
+      alt: 'Front and back of the white BIGBANG × DOOLY T-shirt, showing Dooly and the I LOVE V.I.P graphic.',
+      caption: 'The Dooly edition of the BIGBANG × DOOLY T-shirt, front and back.',
+      credit: { label: 'MUSINSA', href: 'https://www.musinsa.com/products/7992565' },
+    },
+  ],
   productNote: 'Prices checked December 11, 2026 (KST) on MUSINSA Korea.',
   links: [
     { label: 'Dooly T-shirt · ₩59,000', href: 'https://www.musinsa.com/products/7992565' },
     { label: 'Sticker pack · ₩28,000', href: 'https://www.musinsa.com/products/7992581' },
   ],
   sources: [
-    { label: 'Official product photos · MUSINSA', href: 'https://www.musinsa.com/products/7992565' },
     { label: 'MUSINSA’s launch announcement', href: 'https://x.com/musinsaofficial/status/2130595492145058175' },
     { label: 'Dooly Museum’s character guide', href: 'https://doolymuseum.or.kr/html/sub01/sub01_0104.php' },
   ],
