@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { getNews, publishedNews } from '@/lib/news';
 
@@ -37,7 +38,26 @@ export default async function NewsDetail({ params }: Props) {
           <p className="mt-4 text-lg leading-7 text-stone-700">{article.deck}</p>
         </header>
         <div className="space-y-5 text-base leading-7 sm:text-lg sm:leading-8">
-          {article.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          {article.paragraphs.map((p, index) => (
+            <Fragment key={p}>
+              <p>{p}</p>
+              {article.figures?.filter((figure) => figure.afterParagraph === index).map((figure) => (
+                <figure key={figure.src} className="my-8 space-y-3">
+                  {/* Same-origin, pre-sized artwork and photo; preserve the full frame. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height}
+                    loading={index === 0 ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full rounded-lg" />
+                  <figcaption className="space-y-1 text-sm leading-6 text-stone-700">
+                    <p>{figure.caption}</p>
+                    <p>Source: <a href={figure.credit.href} className="underline underline-offset-4">{figure.credit.label}</a>
+                      {figure.license && <> · <a href={figure.license.href} className="underline underline-offset-4">{figure.license.label}</a></>}
+                    </p>
+                    {figure.related && <a href={figure.related.href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{figure.related.label}</a>}
+                  </figcaption>
+                </figure>
+              ))}
+            </Fragment>
+          ))}
         </div>
         <section aria-labelledby="product-links" className="my-8 rounded-2xl border border-[#e6dfd3] p-5 sm:p-6">
           <h2 id="product-links" className="font-serif text-xl">Product notes</h2>
