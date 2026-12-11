@@ -11,4 +11,4 @@ Do not add research drafts to the public dataset. Confirm edition, dates, prices
 - Credit the provider and link the original source directly beneath every published image. Record the exact SKU or location, source and reuse permission or license. Attribution does not grant reuse permission. If no suitable original image is cleared, link to the official gallery and omit the image slot; never fill it with unrelated visuals.
 - Keep the subject intact and use full-fit for official posters with text. Check images and credits at desktop and mobile widths.
 
-BIGBANG × DOOLY links to MUSINSA’s exact product gallery. Ganadi, Ilso and Lowkey mockup items stay outside News pending editorial review; Lowkey’s existing place and stories remain.
+BIGBANG × DOOLY uses the official Dooly-edition T-shirt photo after the lineup paragraph, with a MUSINSA gallery link directly below. Ganadi, Ilso and Lowkey mockup items stay outside News pending editorial review; Lowkey’s existing place and stories remain.
