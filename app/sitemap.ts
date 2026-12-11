@@ -1,9 +1,10 @@
 import { stories } from '@/lib/stories';
+import { publishedNews } from '@/lib/news';
 import { MetadataRoute } from 'next';
 import { getMergedCafes, getAllCurators } from '@/lib/curators';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kult-magazine.vercel.app';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kult-eight-bice.vercel.app';
 
   // Core static pages
   const routes: MetadataRoute.Sitemap = [
@@ -44,5 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const story of stories) routes.push({url: `${baseUrl}/story/${story.id}`, changeFrequency: 'monthly', priority: 0.7});
+  routes.push({ url: `${baseUrl}/news`, changeFrequency: 'weekly', priority: 0.8 });
+  for (const article of publishedNews) routes.push({ url: `${baseUrl}/news/${article.id}`, lastModified: article.publishedAt, changeFrequency: 'monthly', priority: 0.7 });
   return routes;
 }

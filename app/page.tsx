@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Header from '@/components/Header';
 import CafeCard from '@/components/CafeCard';
 import StoryCards from '@/components/StoryCards';
+import NewsCards from '@/components/NewsCards';
 import { stories } from '@/lib/stories';
 import { gazetteArea, groupGazettePlaces } from '@/lib/gazetteAreas.mjs';
 import { track } from '@/lib/interactions';
@@ -168,6 +169,8 @@ export default function HomePage() {
         </section>
 
         {/* SECTION 1: LEAD EDITOR'S CHOICE FEATURE STORY */}
+        <NewsCards home />
+
         <section id="editor-story" className="space-y-8">
           <div className="flex items-end justify-between border-b-2 border-[#1C1C1A] pb-4">
             <div>
