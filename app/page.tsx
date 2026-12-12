@@ -1,79 +1,17 @@
 import Link from 'next/link';
 import LegacyGazetteLink from '@/components/LegacyGazetteLink';
-import { publishedNews } from '@/lib/news';
-import { stories } from '@/lib/stories';
-import styles from './magazine.module.css';
+import styles from './display.module.css';
 
-const nav = [
-  { label: 'Latest', href: '/news' },
-  { label: 'Places', href: '/places' },
-  { label: 'Map', href: '/places#map-explore' },
-  { label: 'Saved', href: '/archive' },
-];
-
+const story = '/news/bigbang-dooly';
+const assets = story + '/';
 export default function HomePage() {
-  const [lead, ...later] = publishedNews;
-  const image = lead?.figures?.[0];
-
-  return (
-    <div className={styles.paper}>
-      <LegacyGazetteLink />
-      <div className={styles.issue}>
-        <a href="/" className={`${styles.wordmark} ${styles.mobileWordmark}`} aria-label="KULT home">KUL<span>T</span></a>
-        <nav aria-label="KULT" className={styles.nav}>
-          {nav.map(({ label, href }) => <Link key={label} href={href}>{label}</Link>)}
-        </nav>
-        <section className={styles.cover} aria-labelledby="cover-headline">
-          <div className={styles.copy}>
-            <a href="/" className={`${styles.wordmark} ${styles.desktopWordmark}`} aria-label="KULT home">KUL<span>T</span></a>
-            <div className={styles.issueLine}>
-              <span>Cover story</span>
-              {lead && <time dateTime={lead.publishedAt}>{lead.publishedAt.replaceAll('-', '.')}</time>}
-            </div>
-            {lead ? <>
-              <h1 id="cover-headline"><Link href={`/news/${lead.id}`}>{lead.title}</Link></h1>
-              <p className={styles.deck}>{lead.deck}</p>
-              <Link className={styles.read} href={`/news/${lead.id}`}>Read the story <span aria-hidden="true">↗</span></Link>
-            </> : <>
-              <h1 id="cover-headline">New from Korea</h1>
-              <p className={styles.deck}>New releases from Korea and places worth knowing in Seoul.</p>
-            </>}
-          </div>
-
-          {lead && image && <div className={styles.plate}>
-            <figure>
-              <Link href={`/news/${lead.id}`} className={styles.image} aria-label={`Read: ${lead.title}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" decoding="async" />
-              </Link>
-              <figcaption className={styles.credit}>
-                <a href={image.credit.href}>Product image: {image.credit.label}</a>
-                <span>{lead.category}</span>
-              </figcaption>
-            </figure>
-            <ul aria-label="Product links" className={styles.productLinks}>
-              {lead.links.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}
-            </ul>
-          </div>}
-        </section>
-
-        {later.length > 0 && <section className={styles.index} aria-labelledby="latest">
-          <h2 id="latest">Latest from Korea</h2>
-          {later.slice(0, 4).map(article => <Link key={article.id} className={styles.row} href={`/news/${article.id}`}>
-            <span>{article.category}</span><strong>{article.title}</strong><span aria-hidden="true">↗</span>
-          </Link>)}
-          <Link href="/news" className={styles.read}>All news <span aria-hidden="true">↗</span></Link>
-        </section>}
-        <section className={styles.index} aria-labelledby="places-heading">
-          <h2 id="places-heading">Out in Seoul</h2>
-          <Link className={styles.row} href="/places">
-            <span>Places</span><strong>Explore Seoul by neighborhood</strong><span aria-hidden="true">↗</span>
-          </Link>
-          {stories.map(story => <Link key={story.id} className={styles.row} href={`/story/${story.id}`}>
-            <span>Stories</span><strong lang="ko">{story.title}</strong><span aria-hidden="true">↗</span>
-          </Link>)}
-        </section>
-      </div>
-    </div>
-  );
+  return <div className={styles.display}>
+    <LegacyGazetteLink />
+    <header><Link href="/" aria-label="KULT home"><b>⌜ KULT</b></Link><nav><Link href="/news">Latest</Link><Link href="/places">Seoul guide</Link><Link href="/places#map-explore">Map</Link><Link href="/archive">Saved</Link></nav></header>
+    <div className={styles.line}><span>ON DISPLAY / 01</span><time dateTime="2026-12-11">11 DEC 2026 / SEOUL</time></div>
+    <section className={styles.cover}><div><h1>A dinosaur<br/>takes the heart.</h1><small>BIGBANG × DOOLY</small><p>The anniversary collection, looked at closely.</p><Link href={story}>Read the feature</Link><em>Korean culture, up close.</em></div>
+    <figure><Link href={story}><img src={assets+'banner.webp'} alt="Front and back of the white Dooly anniversary tee" width="1200" height="1440"/></Link><figcaption>01 / THE TEE　 <a href="https://www.musinsa.com/products/7992565">MUSINSA</a><br/><a href="https://www.musinsa.com/products/7992565">View product · Korea</a></figcaption></figure>
+    <figure><Link href={story}><img src={assets+'time-cosmos-raglan.webp'} alt="Time Cosmos red raglan" width="1100" height="1100"/></Link><figcaption>02 / TIME COSMOS　 <a href="https://www.luck-d.com/products/75078">LUCK-D</a></figcaption></figure></section>
+    <section className={styles.guide}><div><small>STREET LEVEL</small><h2>Seoul, by neighborhood.</h2><Link href="/places">Open the Seoul guide</Link></div><div><Link href="/story/seongsu-work-and-coffee">01　 Seongsu Work and Coffee　 →</Link><Link href="/story/seoul-forest-coffee-pause">02　 Seoul Forest Coffee Pause　 →</Link></div></section>
+  </div>;
 }

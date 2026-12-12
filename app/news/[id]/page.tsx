@@ -52,6 +52,7 @@ export default async function NewsDetail({ params }: Props) {
                     <p>Source: <a href={figure.credit.href} className="underline underline-offset-4">{figure.credit.label}</a>
                       {figure.license && <> · <a href={figure.license.href} className="underline underline-offset-4">{figure.license.label}</a></>}
                     </p>
+                    {article.id === 'bigbang-dooly' && index === 0 && <p><a className="underline" href={figure.credit.href}>View product · MUSINSA Korea</a></p>}
                     {figure.related && <a href={figure.related.href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{figure.related.label}</a>}
                   </figcaption>
                 </figure>
