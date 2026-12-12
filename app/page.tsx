@@ -1,79 +1,44 @@
-import Link from 'next/link';
 import LegacyGazetteLink from '@/components/LegacyGazetteLink';
-import { publishedNews } from '@/lib/news';
-import { stories } from '@/lib/stories';
-import styles from './magazine.module.css';
+import styles from './display.module.css';
 
-const nav = [
-  { label: 'Latest', href: '/news' },
-  { label: 'Places', href: '/places' },
-  { label: 'Map', href: '/places#map-explore' },
-  { label: 'Saved', href: '/archive' },
-];
+const story = '/news/bigbang-dooly';
+const assets = story + '/';
+const backCheck = `(() => {
+  if (!new URLSearchParams(location.search).has('backcheck')) return;
+  function start() {
+    if (document.getElementById('backcheck-panel')) return;
+    const panel = document.createElement('output');
+    panel.id = 'backcheck-panel';
+    panel.style.cssText = 'position:fixed;bottom:4px;left:4px;background:#111;color:white;font:12px/1.5 monospace;padding:4px;pointer-events:none;z-index:2147483647';
+    document.body.append(panel);
+    let mode = '열림', taps = 0, clicks = 0, scrolls = 0, target = '–', tick = 0;
+    function show() {
+      panel.textContent = mode + ' · ' + tick + '초 | 터치 ' + taps + ' · 클릭 ' + clicks + ' · 스크롤 ' + scrolls + ' · ' + target;
+    }
+    window.addEventListener('pageshow', event => {
+      mode = event.persisted ? '메모리 복원' : performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? '뒤로가기 재로드' : '새 문서';
+      taps = clicks = scrolls = tick = 0; target = '–'; show();
+    });
+    window.addEventListener('pointerdown', event => {
+      taps++; target = event.target.closest?.('a') ? '링크' : event.target.tagName; show();
+    }, true);
+    window.addEventListener('click', () => { clicks++; show(); }, true);
+    window.addEventListener('scroll', () => { scrolls++; show(); }, {passive:true});
+    setInterval(() => { tick++; show(); }, 1000);
+    show();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true}); else start();
+})();`;
 
 export default function HomePage() {
-  const [lead, ...later] = publishedNews;
-  const image = lead?.figures?.[0];
-
-  return (
-    <div className={styles.paper}>
-      <LegacyGazetteLink />
-      <div className={styles.issue}>
-        <a href="/" className={`${styles.wordmark} ${styles.mobileWordmark}`} aria-label="KULT home">KUL<span>T</span></a>
-        <nav aria-label="KULT" className={styles.nav}>
-          {nav.map(({ label, href }) => <Link key={label} href={href}>{label}</Link>)}
-        </nav>
-        <section className={styles.cover} aria-labelledby="cover-headline">
-          <div className={styles.copy}>
-            <a href="/" className={`${styles.wordmark} ${styles.desktopWordmark}`} aria-label="KULT home">KUL<span>T</span></a>
-            <div className={styles.issueLine}>
-              <span>Cover story</span>
-              {lead && <time dateTime={lead.publishedAt}>{lead.publishedAt.replaceAll('-', '.')}</time>}
-            </div>
-            {lead ? <>
-              <h1 id="cover-headline"><Link href={`/news/${lead.id}`}>{lead.title}</Link></h1>
-              <p className={styles.deck}>{lead.deck}</p>
-              <Link className={styles.read} href={`/news/${lead.id}`}>Read the story <span aria-hidden="true">↗</span></Link>
-            </> : <>
-              <h1 id="cover-headline">New from Korea</h1>
-              <p className={styles.deck}>New releases from Korea and places worth knowing in Seoul.</p>
-            </>}
-          </div>
-
-          {lead && image && <div className={styles.plate}>
-            <figure>
-              <Link href={`/news/${lead.id}`} className={styles.image} aria-label={`Read: ${lead.title}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" decoding="async" />
-              </Link>
-              <figcaption className={styles.credit}>
-                <a href={image.credit.href}>Product image: {image.credit.label}</a>
-                <span>{lead.category}</span>
-              </figcaption>
-            </figure>
-            <ul aria-label="Product links" className={styles.productLinks}>
-              {lead.links.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}
-            </ul>
-          </div>}
-        </section>
-
-        {later.length > 0 && <section className={styles.index} aria-labelledby="latest">
-          <h2 id="latest">Latest from Korea</h2>
-          {later.slice(0, 4).map(article => <Link key={article.id} className={styles.row} href={`/news/${article.id}`}>
-            <span>{article.category}</span><strong>{article.title}</strong><span aria-hidden="true">↗</span>
-          </Link>)}
-          <Link href="/news" className={styles.read}>All news <span aria-hidden="true">↗</span></Link>
-        </section>}
-        <section className={styles.index} aria-labelledby="places-heading">
-          <h2 id="places-heading">Out in Seoul</h2>
-          <Link className={styles.row} href="/places">
-            <span>Places</span><strong>Explore Seoul by neighborhood</strong><span aria-hidden="true">↗</span>
-          </Link>
-          {stories.map(story => <Link key={story.id} className={styles.row} href={`/story/${story.id}`}>
-            <span>Stories</span><strong lang="ko">{story.title}</strong><span aria-hidden="true">↗</span>
-          </Link>)}
-        </section>
-      </div>
-    </div>
-  );
+  return <div className={styles.display}>
+    <LegacyGazetteLink />
+    <script dangerouslySetInnerHTML={{ __html: backCheck }} />
+    <header><a href="/" aria-label="KULT home"><b>⌜ KULT</b></a><nav><a href="/news">Latest</a><a href="/places">Seoul guide</a><a href="/places#map-explore">Map</a><a href="/archive">Saved</a></nav></header>
+    <div className={styles.line}><span>ON DISPLAY / 01</span><time dateTime="2026-12-11">11 DEC 2026 / SEOUL</time></div>
+    <section className={styles.cover}><div><h1><a href={story} style={{ textDecoration: 'none' }}>A dinosaur<br/>takes the heart.</a></h1><small>BIGBANG × DOOLY</small><p>The anniversary collection, looked at closely.</p><a href={story}>Read the feature</a><em>Korean culture, up close.</em></div>
+    <figure><a href={story}><img src={assets+'banner.webp'} alt="Front and back of the white Dooly anniversary tee" width="1200" height="1440"/></a><figcaption>01 / THE TEE　 <a href="https://www.musinsa.com/products/7992565">MUSINSA</a><br/><a href="https://www.musinsa.com/products/7992565">View product · Korea</a></figcaption></figure>
+    </section>
+    <section className={styles.guide}><div><small>STREET LEVEL</small><h2>Seoul, by neighborhood.</h2><a href="/places">Open the Seoul guide</a></div><div><a href="/story/seongsu-work-and-coffee">01　 Seongsu Work and Coffee　 →</a><a href="/story/seoul-forest-coffee-pause">02　 Seoul Forest Coffee Pause　 →</a></div></section>
+  </div>;
 }

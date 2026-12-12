@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { getNews, publishedNews } from '@/lib/news';
@@ -28,8 +27,8 @@ export default async function NewsDetail({ params }: Props) {
   return (
     <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-14">
       <nav aria-label="KULT" className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <Link href="/" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">KULT home</Link>
-        <Link href="/news" className="inline-flex min-h-11 items-center underline underline-offset-4">All news</Link>
+        <a href="/" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">KULT home</a>
+        <a href="/news" className="inline-flex min-h-11 items-center underline underline-offset-4">All news</a>
       </nav>
       <article>
         <header className="mb-8 border-b border-[#e6dfd3] pb-7">
@@ -52,6 +51,7 @@ export default async function NewsDetail({ params }: Props) {
                     <p>Source: <a href={figure.credit.href} className="underline underline-offset-4">{figure.credit.label}</a>
                       {figure.license && <> · <a href={figure.license.href} className="underline underline-offset-4">{figure.license.label}</a></>}
                     </p>
+                    {article.id === 'bigbang-dooly' && index === 0 && <p><a className="underline" href={figure.credit.href}>View product · MUSINSA Korea</a></p>}
                     {figure.related && <a href={figure.related.href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{figure.related.label}</a>}
                   </figcaption>
                 </figure>
