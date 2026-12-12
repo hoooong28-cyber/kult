@@ -43,3 +43,6 @@
   .issueLine { margin-top: 0; padding-bottom: .45rem; }
   .row { grid-template-columns: 4rem minmax(0, 1fr) auto; }
 }
+
+.typeCover { display: grid; align-content: center; gap: .5rem; padding: clamp(1.5rem, 4vw, 3rem); border-block: 1px solid var(--ink); color: var(--ink); background: #e5e2df; }
+.typeCover strong { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.045em; }

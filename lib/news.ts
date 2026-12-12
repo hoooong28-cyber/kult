@@ -19,6 +19,7 @@ export type NewsArticle = {
   paragraphs: string[];
   korean: { title: string; paragraphs: string[] };
   productNote: string;
+  coverLabel?: string;
   figures?: NewsFigure[];
   links: { label: string; href: string }[];
   sources: { label: string; href: string }[];
@@ -26,6 +27,39 @@ export type NewsArticle = {
 
 // Public articles only. Keep working drafts out of the frontend bundle and sitemap.
 const news: NewsArticle[] = [{
+  id: 'gentle-monster-intelligent-eyewear',
+  category: 'Design',
+  publishedAt: '2026-12-12',
+  title: 'Inside Gentle Monster’s yellow oval frames',
+  deck: 'The yellow frames are easy to spot. Trying them on and taking them home are two different things.',
+  coverLabel: 'GGS006 Y12',
+  paragraphs: [
+    'Look at the official product photos of the GGS006 Y12 and the eye goes straight to the yellow ovals around the brown mirrored lenses. Now follow the rim toward the hinge. The camera sits on the left side of the frame. The arms hold the speakers. To understand what these sunglasses do, it helps to look away from the lenses.',
+    'Gentle Monster designed the silhouette. Samsung fitted a camera, microphones and open-ear speakers into it. Google’s Gemini connects those parts in a way that makes sense on a Seoul street. Faced with a Korean menu, you can ask about the writing in front of you and hear the answer through the arms while you keep looking at the menu. The detail worth trying in person is the sound.',
+    'In Seoul, Gentle Monster lists two staff-guided Full Experience locations. HAUS NOWHERE SEOUL is at 433 Ttukseom-ro in Seongdong-gu. HAUS NOWHERE DOSAN is across the river at 50 Apgujeong-ro 46-gil in Gangnam-gu. Choose a location on the English booking page. The appointment sets aside time with a guide. Anyone hoping to leave with the yellow pair should check its availability separately.',
+    'The collection launched in Korea and the US on December 10, 2026. For this exact yellow model, the Korean listing is ₩700,000 and the US listing is $489. The Korean store labels the offer a second shipment. For a visitor with a flight to catch, the useful distinction is between a listed price, a pair available for pickup and a delivery date confirmed for an order.',
+    'Before buying for use abroad, check the account you will activate it with. Samsung requires age verification for users 18 and over and a Google account associated with an official sales market. Depending on the phone, a Samsung account in a supported market is also required. Check the model and operating system on the product page. It lists specific Galaxy, Pixel and iPhone combinations, and features can vary by device and country.',
+  ],
+  korean: {
+    title: '노란 안경테를 써보는 일과 가져가는 일',
+    paragraphs: [
+      'GGS006 Y12의 제품 사진에서 먼저 눈에 들어오는 건 갈색 미러 렌즈를 감싼 노란 타원이다. 안경다리 쪽으로 시선을 옮기면 이 협업의 역할 분담이 읽힌다. 젠틀몬스터가 정한 실루엣 안에 삼성이 카메라와 개방형 스피커를 넣었고, 구글 제미나이가 눈앞의 글에 대한 답을 소리로 들려준다.',
+      '성수의 하우스 노웨어 서울과 압구정의 하우스 노웨어 도산에서는 안내를 받으며 착용해 볼 수 있다. 예약으로 확보하는 건 체험 시간이다. 한국 공식가 70만 원인 노란 모델의 매장 재고와 수령일은 별도로 확인해야 한다. 해외에서 쓸 계획이라면 결제 전에 만 18세 이상 인증, 판매 국가에 연결된 계정, 휴대폰 호환 조건도 살펴보자.',
+    ],
+  },
+  productNote: 'Prices checked December 12, 2026. Use the listing for your market to see the official Y12 photos and current order terms. For a visit, use the separate Seoul demo calendar.',
+  links: [
+    { label: 'Korea · Y12 photos and purchase · ₩700,000', href: 'https://www.gentlemonster.com/kr/en/item/S11005617/ggs006y12' },
+    { label: 'US · Y12 photos and purchase · $489', href: 'https://www.gentlemonster.com/us/en/item/S11005617/ggs006y12' },
+    { label: 'Seoul · Book a guided demo', href: 'https://www.gentlemonster.com/kr/en/intelligent-eyewear/book-a-demo' },
+  ],
+  sources: [
+    { label: 'Google Korea · Launch and audio translation', href: 'https://blog.google/intl/ko-kr/products/android-play-hardware/google-intelligent-eyewear-on-shelf-kr/' },
+    { label: 'Google · The collections and Gemini', href: 'https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/' },
+    { label: 'Samsung Mobile Press · Hardware, age and activation requirements', href: 'https://api.samsungmobilepress.com/press-releases/samsung-intelligent-eyewear-december-release-smarter-way-see-world/' },
+    { label: 'Samsung Newsroom Korea · Official collection photos', href: 'https://news.samsung.com/kr/삼성전자-구글·젠틀몬스터·워비파커와-협업한-인' },
+  ],
+}, {
   id: 'bigbang-dooly',
   category: 'Goods',
   publishedAt: '2026-12-11',
