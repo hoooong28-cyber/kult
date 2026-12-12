@@ -40,8 +40,8 @@ export default function HomePage() {
             </>}
           </div>
 
-          {lead && image && <div className={styles.plate}>
-            <figure>
+          {lead && <div className={styles.plate}>
+            {image ? <figure>
               <Link href={`/news/${lead.id}`} className={styles.image} aria-label={`Read: ${lead.title}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" decoding="async" />
@@ -50,7 +50,10 @@ export default function HomePage() {
                 <a href={image.credit.href}>Product image: {image.credit.label}</a>
                 <span>{lead.category}</span>
               </figcaption>
-            </figure>
+            </figure> : lead.coverLabel && <Link href={`/news/${lead.id}`} className={styles.typeCover} aria-label={`Read: ${lead.title}`}>
+              <span>Gentle Monster</span>
+              <strong>{lead.coverLabel}</strong>
+            </Link>}
             <ul aria-label="Product links" className={styles.productLinks}>
               {lead.links.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}
             </ul>

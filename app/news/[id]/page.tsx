@@ -25,6 +25,16 @@ export default async function NewsDetail({ params }: Props) {
   const article = getNews((await params).id);
   if (!article) notFound();
 
+  const productNotes = (
+    <section aria-labelledby="product-links" className="my-8 rounded-2xl border border-[#e6dfd3] p-5 sm:p-6">
+          <h2 id="product-links" className="font-serif text-xl">Product notes</h2>
+          <p className="mt-2 text-sm text-stone-700">{article.productNote}</p>
+          <ul className="mt-3">{article.links.map(({ label, href }) => (
+            <li key={href}><a href={href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{label}</a></li>
+          ))}</ul>
+        </section>
+  );
+
   return (
     <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-14">
       <nav aria-label="KULT" className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -37,6 +47,7 @@ export default async function NewsDetail({ params }: Props) {
           <h1 className="mt-4 font-serif text-3xl leading-tight sm:text-5xl">{article.title}</h1>
           <p className="mt-4 text-lg leading-7 text-stone-700">{article.deck}</p>
         </header>
+        {!article.figures?.length && productNotes}
         <div className="space-y-5 text-base leading-7 sm:text-lg sm:leading-8">
           {article.paragraphs.map((p, index) => (
             <Fragment key={p}>
@@ -59,13 +70,7 @@ export default async function NewsDetail({ params }: Props) {
             </Fragment>
           ))}
         </div>
-        <section aria-labelledby="product-links" className="my-8 rounded-2xl border border-[#e6dfd3] p-5 sm:p-6">
-          <h2 id="product-links" className="font-serif text-xl">Product notes</h2>
-          <p className="mt-2 text-sm text-stone-700">{article.productNote}</p>
-          <ul className="mt-3">{article.links.map(({ label, href }) => (
-            <li key={href}><a href={href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{label}</a></li>
-          ))}</ul>
-        </section>
+        {article.figures?.length ? productNotes : null}
         <details lang="ko" className="my-8 border-y border-[#e6dfd3] py-3">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">한국어로 읽기</summary>
           <h2 className="mt-4 text-xl font-semibold">{article.korean.title}</h2>
