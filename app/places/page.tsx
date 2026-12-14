@@ -133,7 +133,7 @@ export default function PlacesPage() {
             <div className="aspect-[16/9] md:aspect-[21/9] w-full relative">
               <img
                 src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=80"
-                alt="Anthracite Seogyo Zen Courtyard"
+                alt="Illustrative café photograph"
                 className="w-full h-full object-cover object-center opacity-90 transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1A]/95 via-[#1C1C1A]/40 to-transparent"></div>
@@ -143,7 +143,7 @@ export default function PlacesPage() {
               <div className="max-w-2xl space-y-3">
                 <div className="flex items-center gap-3 text-[11px] tracking-[0.2em] uppercase font-semibold text-[#D98952]">
                   <span className="px-2 py-0.5 border border-[#D98952]/40 rounded">COVER STORY</span>
-                  <span>SPECIAL ISSUE · SEOUL 2026</span>
+                  <span>ILLUSTRATIVE PHOTO · STOCK IMAGE</span>
                 </div>
                 <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-tight text-[#FCF9F5] leading-[1.1]">
                   The Quiet Living &amp; Roastery Index
@@ -156,11 +156,11 @@ export default function PlacesPage() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 shrink-0">
                 <div className="text-right hidden lg:block border-r border-[#FCF9F5]/20 pr-6">
                   <div className="text-[11px] tracking-[0.16em] uppercase text-[#FCF9F5]/60">FEATURING</div>
-                  <div className="font-serif text-[#FCF9F5] text-lg">앤트러사이트 서교</div>
-                  <div className="text-[11px] text-[#D98952] font-mono">280 LUX · 40dB SILENCE</div>
+                  <div className="font-serif text-[#FCF9F5] text-lg">Seoul places guide</div>
+                  <div className="text-[11px] text-[#D98952] font-mono">Browse by neighborhood</div>
                 </div>
                 <a href="#editor-story" className="inline-flex items-center gap-3 bg-[#FCF9F5] text-[#1C1C1A] hover:bg-[#BF703A] hover:text-white px-6 py-3.5 rounded-full text-xs font-semibold tracking-[0.14em] uppercase transition-all shadow-md">
-                  <span>Read Full Cover Feature</span>
+                  <span>View editorial example</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -176,24 +176,24 @@ export default function PlacesPage() {
             <div>
               <span className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#BF703A]">SECTION 01 / EDITORIAL ESSAY</span>
               <h3 className="font-serif text-2xl md:text-3xl font-bold tracking-tight text-[#1C1C1A] mt-1">
-                Lead Curator's Choice
+                Editorial layout example
               </h3>
             </div>
-            <span className="text-xs font-mono text-[#5E5E5D] uppercase tracking-widest hidden sm:inline">VERIFIED REPORT · MAPO-GU</span>
+            <span className="text-xs font-mono text-[#5E5E5D] uppercase tracking-widest hidden sm:inline">ILLUSTRATIVE FEATURE</span>
           </div>
 
           <div className="bg-[#F7F3EC] border border-[#E6DFD3] rounded-2xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Story Column */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="px-2.5 py-1 bg-[#1C1C1A] text-[#FCF9F5] rounded text-[10px] font-mono tracking-widest uppercase">SPOT NO. 01</span>
-                <span className="text-[12px] tracking-[0.16em] uppercase font-semibold text-[#5E5E5D]">SEOGYO-DONG, MAPO</span>
+                <span className="px-2.5 py-1 bg-[#1C1C1A] text-[#FCF9F5] rounded text-[10px] font-mono tracking-widest uppercase">EXAMPLE</span>
+                <span className="text-[12px] tracking-[0.16em] uppercase font-semibold text-[#5E5E5D]">SAMPLE CAFÉ PROFILE</span>
                 <span className="w-1 h-1 rounded-full bg-[#D5CDC0]"></span>
-                <span className="text-[12px] font-mono text-[#BF703A] font-semibold">★ 98% TASTE MATCH</span>
+                <span className="text-[12px] font-mono text-[#BF703A] font-semibold">Illustrative details</span>
               </div>
 
               <h4 className="font-serif text-3xl md:text-4xl font-normal text-[#1C1C1A] leading-tight">
-                앤트러사이트 서교: <br/>
+                Sample café: <br/>
                 <span className="italic font-light text-[#5E5E5D]">Silence, Pine Garden &amp; Tactile Timber</span>
               </h4>
 
@@ -202,7 +202,7 @@ export default function PlacesPage() {
               </blockquote>
 
               <p className="text-sm md:text-base text-[#5E5E5D] leading-relaxed font-sans">
-                Originally a private villa built in the 1970s, Anthracite Seogyo reinterprets the Korean domestic garden into a multi-tiered sanctuary of absolute calm. Natural western sunlight filters through dense black pine branches, creating an ideal 280-lux illumination for reading, notebook journaling, and thoughtful discourse.
+                This fictional café profile illustrates an editorial layout. Browse the map below for listed Seoul places.
               </p>
 
               {/* Curator Badge & Verification */}
@@ -210,22 +210,22 @@ export default function PlacesPage() {
                 <div className="flex items-center gap-3">
                   <img
                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
-                    alt="Min-Ji Eleanor Song"
+                    alt="Sample curator"
                     className="w-11 h-11 rounded-full object-cover border border-[#E6DFD3]"
                   />
                   <div>
                     <div className="text-xs font-bold text-[#1C1C1A] flex items-center gap-1.5">
-                      Min-Ji Eleanor Song
-                      <span className="text-[10px] font-mono font-normal text-[#5E5E5D]">(@editor.seohyun)</span>
+                      Sample curator
+                      <span className="text-[10px] font-mono font-normal text-[#5E5E5D]">(illustration)</span>
                     </div>
-                    <div className="text-[11px] text-[#5E5E5D]">Senior Editorial Essayist · 48 Sanctuaries Catalogued</div>
+                    <div className="text-[11px] text-[#5E5E5D]">Illustrative profile</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <div className="bg-[#FCF9F5] border border-[#E6DFD3] px-3 py-1.5 rounded-lg flex items-center gap-2">
                     <Volume2 className="w-3.5 h-3.5 text-[#BF703A]" />
-                    <span className="text-xs font-mono font-semibold text-[#1C1C1A]">45 dB Quiet</span>
+                    <span className="text-xs font-mono font-semibold text-[#1C1C1A]">Sample sound note</span>
                   </div>
                   <div className="bg-[#FCF9F5] border border-[#E6DFD3] px-3 py-1.5 rounded-lg flex items-center gap-2">
                     <Sun className="w-3.5 h-3.5 text-[#BF703A]" />
@@ -241,11 +241,11 @@ export default function PlacesPage() {
               <div className="rounded-xl overflow-hidden border border-[#E6DFD3] shadow-sm aspect-[4/3] relative">
                 <img
                   src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80"
-                  alt="Anthracite Seogyo Garden View"
+                  alt="Illustrative photograph of coffee beans"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-3 left-3 bg-[#1C1C1A]/80 backdrop-blur-sm text-[#FCF9F5] px-3 py-1 rounded text-[10px] font-mono tracking-widest uppercase">
-                  FIG 01. 2F GARDEN OVERLOOK
+                  COFFEE BEANS · STOCK PHOTO
                 </div>
               </div>
 
@@ -269,12 +269,12 @@ export default function PlacesPage() {
         <section id="portfolios" className="space-y-8">
           <div className="flex items-end justify-between border-b-2 border-[#1C1C1A] pb-4">
             <div>
-              <span className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#BF703A]">SECTION 02 / CURATED COLLECTIONS</span>
+              <span className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#BF703A]">SECTION 02 / EDITORIAL THEMES</span>
               <h3 className="font-serif text-2xl md:text-3xl font-bold tracking-tight text-[#1C1C1A] mt-1">
-                Thematic Issue Portfolios
+                Ideas for your own saved places
               </h3>
             </div>
-            <span className="text-xs font-medium text-[#5E5E5D]">3 THEMATIC SPREADS</span>
+            <span className="text-xs font-medium text-[#5E5E5D]">ILLUSTRATIVE PHOTOS</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -284,14 +284,14 @@ export default function PlacesPage() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80"
-                    alt="Solo Writing Sanctuaries"
+                    alt="Illustrative café photograph"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-3 left-3 bg-[#1C1C1A]/85 backdrop-blur-sm text-[#FCF9F5] px-2.5 py-1 rounded text-[10px] font-mono tracking-widest uppercase">
-                    COLLECTION 01
+                    THEME 01
                   </div>
                   <div className="absolute top-3 right-3 bg-[#FCF9F5]/90 backdrop-blur-sm text-[#1C1C1A] px-2.5 py-1 rounded text-[10px] font-mono font-bold">
-                    14 SPACES
+                    STOCK PHOTO
                   </div>
                 </div>
                 <div className="p-6 space-y-3">
@@ -305,9 +305,9 @@ export default function PlacesPage() {
               </div>
 
               <div className="px-6 pb-6 pt-2 border-t border-[#E6DFD3] flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E5E5D]">CURATED BY @YOONA.ARCH</span>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E5E5D]">WRITING</span>
                 <Link href="/archive" className="text-xs font-bold text-[#1C1C1A] group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                  Explore Portfolio →
+                  Open my saved places →
                 </Link>
               </div>
             </article>
@@ -318,14 +318,14 @@ export default function PlacesPage() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80"
-                    alt="Seongsu Roastery Tour"
+                    alt="Illustrative photograph of coffee beans"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-3 left-3 bg-[#1C1C1A]/85 backdrop-blur-sm text-[#FCF9F5] px-2.5 py-1 rounded text-[10px] font-mono tracking-widest uppercase">
-                    COLLECTION 02
+                    THEME 02
                   </div>
                   <div className="absolute top-3 right-3 bg-[#FCF9F5]/90 backdrop-blur-sm text-[#1C1C1A] px-2.5 py-1 rounded text-[10px] font-mono font-bold">
-                    19 SPACES
+                    STOCK PHOTO
                   </div>
                 </div>
                 <div className="p-6 space-y-3">
@@ -339,9 +339,9 @@ export default function PlacesPage() {
               </div>
 
               <div className="px-6 pb-6 pt-2 border-t border-[#E6DFD3] flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E5E5D]">CURATED BY @DAVID.VANCE</span>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E5E5D]">COFFEE</span>
                 <Link href="/archive" className="text-xs font-bold text-[#1C1C1A] group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                  Explore Portfolio →
+                  Open my saved places →
                 </Link>
               </div>
             </article>
@@ -352,14 +352,14 @@ export default function PlacesPage() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80"
-                    alt="Rainy Day Hanok Courtyards"
+                    alt="Illustrative photograph of trees"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-3 left-3 bg-[#1C1C1A]/85 backdrop-blur-sm text-[#FCF9F5] px-2.5 py-1 rounded text-[10px] font-mono tracking-widest uppercase">
-                    COLLECTION 03
+                    THEME 03
                   </div>
                   <div className="absolute top-3 right-3 bg-[#FCF9F5]/90 backdrop-blur-sm text-[#1C1C1A] px-2.5 py-1 rounded text-[10px] font-mono font-bold">
-                    08 SPACES
+                    STOCK PHOTO
                   </div>
                 </div>
                 <div className="p-6 space-y-3">
@@ -373,9 +373,9 @@ export default function PlacesPage() {
               </div>
 
               <div className="px-6 pb-6 pt-2 border-t border-[#E6DFD3] flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E5E5D]">CURATED BY @SORA.CHOI</span>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E5E5D]">COURTYARDS</span>
                 <Link href="/archive" className="text-xs font-bold text-[#1C1C1A] group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                  Explore Portfolio →
+                  Open my saved places →
                 </Link>
               </div>
             </article>
@@ -545,9 +545,9 @@ export default function PlacesPage() {
           <div>
             <h5 className="text-[11px] font-mono uppercase tracking-widest text-[#1C1C1A] font-bold mb-3">GAZETTE INDEX</h5>
             <ul className="space-y-2">
-              <li><Link href="/archive" className="hover:text-[#1C1C1A] transition-colors">Vol. 14: Autumn Sanctuaries</Link></li>
-              <li><Link href="/archive" className="hover:text-[#1C1C1A] transition-colors">Vol. 13: The Coffee Cellars</Link></li>
-              <li><Link href="/archive" className="hover:text-[#1C1C1A] transition-colors">Vol. 12: Hanok Wind &amp; Tea</Link></li>
+              <li><Link href="/news" className="hover:text-[#1C1C1A] transition-colors">KULT news</Link></li>
+              <li><Link href="#map-explore" className="hover:text-[#1C1C1A] transition-colors">Seoul places directory</Link></li>
+              <li><Link href="/archive" className="hover:text-[#1C1C1A] transition-colors">My saved places</Link></li>
             </ul>
           </div>
 
