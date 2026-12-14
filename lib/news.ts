@@ -30,34 +30,96 @@ const news: NewsArticle[] = [{
   id: 'gentle-monster-intelligent-eyewear',
   category: 'Design',
   publishedAt: '2026-12-12',
-  title: 'Inside Gentle Monster’s yellow oval frames',
-  deck: 'The yellow frames are easy to spot. Trying them on and taking them home are two different things.',
-  coverLabel: 'GGS006 Y12',
+  title: "Gentle Monster Meets Google",
+  deck: "Built with Samsung: ordering a pair in Korea and getting prescription lenses fitted.",
+  coverLabel: "Intelligent Eyewear",
   paragraphs: [
-    'Look at the official product photos of the GGS006 Y12 and the eye goes straight to the yellow ovals around the brown mirrored lenses. Now follow the rim toward the hinge. The camera sits on the left side of the frame. The arms hold the speakers. To understand what these sunglasses do, it helps to look away from the lenses.',
-    'Gentle Monster designed the silhouette. Samsung fitted a camera, microphones and open-ear speakers into it. Google’s Gemini connects those parts in a way that makes sense on a Seoul street. Faced with a Korean menu, you can ask about the writing in front of you and hear the answer through the arms while you keep looking at the menu. The detail worth trying in person is the sound.',
-    'In Seoul, Gentle Monster lists two staff-guided Full Experience locations. HAUS NOWHERE SEOUL is at 433 Ttukseom-ro in Seongdong-gu. HAUS NOWHERE DOSAN is across the river at 50 Apgujeong-ro 46-gil in Gangnam-gu. Choose a location on the English booking page. The appointment sets aside time with a guide. Anyone hoping to leave with the yellow pair should check its availability separately.',
-    'The collection launched in Korea and the US on December 10, 2026. For this exact yellow model, the Korean listing is ₩700,000 and the US listing is $489. The Korean store labels the offer a second shipment. For a visitor with a flight to catch, the useful distinction is between a listed price, a pair available for pickup and a delivery date confirmed for an order.',
-    'Before buying for use abroad, check the account you will activate it with. Samsung requires age verification for users 18 and over and a Google account associated with an official sales market. Depending on the phone, a Samsung account in a supported market is also required. Check the model and operating system on the product page. It lists specific Galaxy, Pixel and iPhone combinations, and features can vary by device and country.',
+    "Gentle Monster launched its first AI eyewear collection in South Korea and the United States on December 10, pairing Samsung hardware with Google’s Gemini. The collaboration changes how a question begins. Wearers can ask about something in front of them without first taking a photo and sending it to an assistant.",
+    "Ask about an unfamiliar ingredient on a menu and the 12-megapixel camera supplies the written context while four microphones pick up the question. Gemini delivers its answer through open-ear speakers in the arms. The lenses have no display, leaving the wearer’s view clear. Gentle Monster fitted the system into two optical shapes and four sunglass shapes, offering sixteen combinations of frames and lenses.",
+    "Ray-Ban Meta had already put a camera and speakers into sunglasses. What is worth trying here is how readily a scene in front of you can become part of a conversation with Google’s assistant. Visual conversations with Gemini require a compatible paired phone. Samsung requires age verification for adults 18 and over and a Google account in an official sales market for activation. Google lists more than seventy languages for live translation, which requires the Google Translate app. Check your phone model, operating system and intended features on the product page before buying.",
+    "On November 16, The Korea Herald found all sixteen configurations marked sold out for preorder on the Korean store.",
+    "On December 14, the Korean store listed May 10–17 as the shipping window for the default options on these two models. Actual delivery dates may vary.",
+    "GGS002 01 · ₩650,000 · seventh shipment",
+    "GGS003 01(BR) · ₩680,000 · fifth shipment",
+    "Can you fit prescription lenses? Check the model first. The Korean store lists both GGS003 01(BR) and GGS003 01 as ineligible for lens replacement or fitting. The online light-adaptive option for GGS002 01 is non-prescription. Availability of that option does not establish whether prescription lenses can be fitted.",
+    "Cube, a certified optician, rules out lens replacement for flat-bar frames and currently fits single-vision lenses only at its practice. For eligible models, Gentle Monster recommends a Gentle Monster and ZEISS-certified optician after purchase. Damage caused by work at an uncertified shop is excluded from warranty coverage. Before ordering, send the exact model code to a certified optician and confirm your prescription, lead time and price.",
+    "In Seoul, visitors can book a guided fitting at HAUS NOWHERE SEOUL or HAUS NOWHERE DOSAN. A demo booking reserves a fitting only. Check the official Gentle Monster store separately for availability of the model you want to buy."
   ],
   korean: {
-    title: '노란 안경테를 써보는 일과 가져가는 일',
+    title: "젠틀몬스터와 구글이 만났다",
     paragraphs: [
-      'GGS006 Y12의 제품 사진에서 먼저 눈에 들어오는 건 갈색 미러 렌즈를 감싼 노란 타원이다. 안경다리 쪽으로 시선을 옮기면 이 협업의 역할 분담이 읽힌다. 젠틀몬스터가 정한 실루엣 안에 삼성이 카메라와 개방형 스피커를 넣었고, 구글 제미나이가 눈앞의 글에 대한 답을 소리로 들려준다.',
-      '성수의 하우스 노웨어 서울과 압구정의 하우스 노웨어 도산에서는 안내를 받으며 착용해 볼 수 있다. 예약으로 확보하는 건 체험 시간이다. 한국 공식가 70만 원인 노란 모델의 매장 재고와 수령일은 별도로 확인해야 한다. 해외에서 쓸 계획이라면 결제 전에 만 18세 이상 인증, 판매 국가에 연결된 계정, 휴대폰 호환 조건도 살펴보자.',
-    ],
+      "젠틀몬스터가 삼성의 하드웨어와 구글 제미나이를 담은 첫 AI 아이웨어 컬렉션을 12월 10일 한국과 미국에서 정식 출시했다. 세 회사가 안경으로 옮겨온 건 대화의 방식이다. 눈앞에 있는 것을 먼저 사진으로 찍어 보내는 과정 없이, 보고 있는 장면에 대해 바로 물을 수 있다.",
+      "메뉴판에서 낯선 재료의 뜻을 물으면, 안경테의 1,200만 화소 카메라가 글을 담고 마이크 네 개가 질문을 받아 제미나이에 전달한다. 답은 안경다리의 개방형 스피커로 들려온다. 렌즈에는 화면이 없어 시야를 가리는 자막도 없다. 젠틀몬스터는 이 기술을 옵티컬 두 형태와 선글라스 네 형태에 담았고 색과 렌즈 조합까지 16종을 선보였다.",
+      "카메라와 스피커를 단 선글라스는 레이밴 메타에도 있었다. 이번 제품에서 체험해볼 차이는 평소 구글에 말로 묻던 질문에 지금 보고 있는 장면을 곧바로 건넬 수 있다는 데 있다. 다만 안경만 사면 준비가 끝나는 건 아니다. 시각 정보를 활용한 제미나이 대화에는 호환 휴대전화와의 연결이 필요하다. 삼성은 활성화에 만 18세 이상 인증과 공식 판매 시장의 구글 계정을 요구한다. 구글이 안내한 실시간 번역은 70개 이상 언어를 지원하고 구글 번역 앱 설치가 필요하다. 구매 전에는 제품 페이지에서 내 기종과 운영체제, 쓰려는 기능의 지원 여부를 함께 확인할 만하다.",
+      "11월 16일 코리아헤럴드가 확인한 한국 공식몰에서는 16종 모두 사전예약 품절로 표시됐다.",
+      "12월 14일 확인한 한국 공식몰의 두 기본 옵션은 5월 10~17일 출고로 안내돼 있다. 실제 도착일은 달라질 수 있다.",
+      "GGS002 01 · 650,000원 · 7차 출고",
+      "GGS003 01(BR) · 680,000원 · 5차 출고",
+      "도수렌즈를 넣을 수 있을까? 모델마다 다르다. 한국 공식몰은 GGS003 01(BR)과 GGS003 01 모두 렌즈 교체와 피팅이 불가능하다고 안내한다. GGS002 01의 온라인 변색 옵션은 무도수이며, 이 옵션만으로 도수렌즈 교체 가능 여부를 판단할 수 없다.",
+      "인증 안경원 큐브는 플랫바 타입의 렌즈 교체가 불가능하고, 현재 해당 안경원에서는 단초점만 제작하며 누진렌즈는 지원하지 않는다고 안내한다. 교체 가능한 모델은 구매 후 젠틀몬스터·자이스 인증 안경원에서 작업하는 것을 권장한다. 비인증점 작업으로 생긴 손상은 보증에서 제외된다. 주문 전에 모델 코드를 인증 안경원에 보내 내 도수로 가능한지, 제작 기간과 비용은 얼마인지 확인하자.",
+      "국내에서는 하우스 노웨어 서울과 도산에서 예약 후 안경을 체험할 수 있다. 체험 예약은 구매 예약이 아니며, 모델별 재고는 젠틀몬스터 공식몰에서 별도로 확인해야 한다."
+    ]
   },
-  productNote: 'Prices checked December 12, 2026. Use the listing for your market to see the official Y12 photos and current order terms. For a visit, use the separate Seoul demo calendar.',
+  productNote: "Before you buy in Korea · Checked December 14, 2026. Confirm the shipping window for your exact option and ask a certified optician about your model before ordering prescription lenses.",
   links: [
-    { label: 'Korea · Y12 photos and purchase · ₩700,000', href: 'https://www.gentlemonster.com/kr/en/item/S11005617/ggs006y12' },
-    { label: 'US · Y12 photos and purchase · $489', href: 'https://www.gentlemonster.com/us/en/item/S11005617/ggs006y12' },
-    { label: 'Seoul · Book a guided demo', href: 'https://www.gentlemonster.com/kr/en/intelligent-eyewear/book-a-demo' },
+    {
+      label: "GGS002 01",
+      href: "https://www.gentlemonster.com/kr/en/item/S11005581/ggs00201"
+    },
+    {
+      label: "GGS003 01(BR)",
+      href: "https://www.gentlemonster.com/kr/en/item/S11005593/ggs00301-br"
+    },
+    {
+      label: "Official prescription guide",
+      href: "https://www.gentlemonster.com/kr/en/intelligent-eyewear/prescription"
+    },
+    {
+      label: "Certified optician directory",
+      href: "https://foundeye.com/intelligent-prescription/"
+    },
+    {
+      label: "GGS003 01(BR)",
+      href: "https://www.gentlemonster.com/kr/ko/item/S11005593/ggs00301-br"
+    },
+    {
+      label: "GGS003 01",
+      href: "https://www.gentlemonster.com/kr/ko/item/S11005590/ggs00301"
+    },
+    {
+      label: "Cube fitting guide",
+      href: "https://www.icube2012.com/guide/intelligent-eyewear"
+    },
+    {
+      label: "Book a Seoul demo",
+      href: "https://www.gentlemonster.com/kr/en/intelligent-eyewear/book-a-demo"
+    },
+    {
+      label: "Shop Korea",
+      href: "https://www.gentlemonster.com/kr/en/category/collections/intelligent-eyewear"
+    },
+    {
+      label: "Shop US",
+      href: "https://www.gentlemonster.com/us/en/category/collections/intelligent-eyewear"
+    }
   ],
   sources: [
-    { label: 'Google Korea · Launch and audio translation', href: 'https://blog.google/intl/ko-kr/products/android-play-hardware/google-intelligent-eyewear-on-shelf-kr/' },
-    { label: 'Google · The collections and Gemini', href: 'https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/' },
-    { label: 'Samsung Mobile Press · Hardware, age and activation requirements', href: 'https://api.samsungmobilepress.com/press-releases/samsung-intelligent-eyewear-december-release-smarter-way-see-world/' },
-    { label: 'Samsung Newsroom Korea · Official collection photos', href: 'https://news.samsung.com/kr/삼성전자-구글·젠틀몬스터·워비파커와-협업한-인' },
+    {
+      label: "Gentle Monster",
+      href: "https://www.gentlemonster.com/kr/en/intelligent-eyewear/overview"
+    },
+    {
+      label: "Samsung",
+      href: "https://api.samsungmobilepress.com/press-releases/samsung-intelligent-eyewear-december-release-smarter-way-see-world/"
+    },
+    {
+      label: "Google",
+      href: "https://blog.google/intl/ko-kr/products/android-play-hardware/google-intelligent-eyewear-on-shelf-kr/"
+    },
+    {
+      label: "The Korea Herald · 2026-11-16",
+      href: "https://www.koreaherald.com/article/10938540"
+    }
   ],
 }, {
   id: 'bigbang-dooly',
