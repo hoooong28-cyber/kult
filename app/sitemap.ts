@@ -1,16 +1,15 @@
 import { stories } from '@/lib/stories';
 import { publishedNews } from '@/lib/news';
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { siteUrl as baseUrl } from '@/lib/site-url';
 import { getMergedCafes, getAllCurators } from '@/lib/curators';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kult-eight-bice.vercel.app';
 
   // Core static pages
   const routes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: `${baseUrl}/`,
       changeFrequency: 'daily',
       priority: 1.0,
     },
