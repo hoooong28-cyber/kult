@@ -51,7 +51,6 @@ import {
 } from 'lucide-react';
 
 export default function ArchivePage() {
-  const [importedCount, setImportedCount] = useState(0);
   const [activeTab, setActiveTab] = useState<'collections' | 'posts' | 'twins'>('collections');
   const [isReportOpen, setIsReportOpen] = useState(false);
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
@@ -67,6 +66,9 @@ export default function ArchivePage() {
   const [hasBrowserProfile, setHasBrowserProfile] = useState(false);
   const [userPosts, setUserPosts] = useState<UserPost[]>([]);
 
+  const savedCafes = allCafes.filter((cafe) => savedIds.includes(cafe.id));
+  const savedCount = savedCafes.length + naverImportedPlaces.length;
+
   const loadNaverPlaces = () => {
     try {
       const raw = localStorage.getItem('kult_naver_imported_lists_v1');
@@ -75,7 +77,6 @@ export default function ArchivePage() {
         if (Array.isArray(lists)) {
           const unique = uniqueImportedPlaces(lists);
           setNaverImportedPlaces(unique);
-          setImportedCount(unique.length);
         }
       }
     } catch (e) {
@@ -284,7 +285,7 @@ export default function ArchivePage() {
             <div className="bg-stone-950/60 border border-stone-850 p-4 rounded-2xl text-center space-y-1">
               <span className="text-[10px] font-mono uppercase tracking-widest text-stone-400">ARCHIVED</span>
               <div className="font-serif text-2xl sm:text-3xl font-extrabold text-stone-100">
-                {savedIds.length + importedCount}
+                {savedCount}
                 <span className="text-xs font-sans font-normal text-stone-400 ml-1">곳</span>
               </div>
               <p className="text-[11px] text-stone-500">저장한 공간</p>
@@ -439,7 +440,7 @@ export default function ArchivePage() {
         </div>
 
         {/* 4. TAB 1: COLLECTIONS VIEW */}
-        <NaverImportPanel onCountChange={setImportedCount} onRequireAuth={() => setIsAuthOpen(true)} />
+        <NaverImportPanel onRequireAuth={() => setIsAuthOpen(true)} />
 
         {activeTab === 'collections' && (
           <div className="space-y-10">
@@ -451,7 +452,7 @@ export default function ArchivePage() {
                     MY SAVED SANCTUARIES
                   </span>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-100 mt-1">
-                    내가 저장해둔 공간 ({allCafes.filter((c) => savedIds.includes(c.id)).length + naverImportedPlaces.length}곳)
+                    내가 저장해둔 공간 ({savedCount}곳)
                   </h2>
                 </div>
 
@@ -464,11 +465,9 @@ export default function ArchivePage() {
                 </Link>
               </div>
 
-              {(allCafes.filter((c) => savedIds.includes(c.id)).length > 0 || naverImportedPlaces.length > 0) ? (
+              {savedCount > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {allCafes
-                    .filter((c) => savedIds.includes(c.id))
-                    .map((cafe) => (
+                  {savedCafes.map((cafe) => (
                       <div
                         key={cafe.id}
                         className="bg-stone-900 border border-stone-850 hover:border-amber-400/40 rounded-3xl p-6 space-y-4 shadow-xl transition-all flex flex-col justify-between group"
