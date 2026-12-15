@@ -5,12 +5,11 @@ import Link from 'next/link';
 import { Coffee, Bookmark, MessageSquarePlus, UserPlus, PlusCircle } from 'lucide-react';
 
 interface HeaderProps {
-  onOpenReport?: () => void;
   onOpenAuth?: () => void;
   onOpenCreatePost?: () => void;
 }
 
-export default function Header({ onOpenReport, onOpenAuth, onOpenCreatePost }: HeaderProps) {
+export default function Header({ onOpenAuth, onOpenCreatePost }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#fcf9f5]/95 backdrop-blur-md border-b border-[#e5e2de] px-3 sm:px-8 py-3 transition-all shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
@@ -63,14 +62,14 @@ export default function Header({ onOpenReport, onOpenAuth, onOpenCreatePost }: H
             <span>My Archive</span>
           </Link>
 
-          <button
-            onClick={onOpenReport}
+          <Link
+            href="/places#contribute"
             className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-[#ffffff] hover:bg-[#f6f3ef] text-[#1c1c1a] border border-[#c4c7c7] transition-colors shadow-xs"
           >
             <MessageSquarePlus className="w-3.5 h-3.5 text-[#bf703a]" />
-            <span className="hidden sm:inline">Suggest / Report</span>
-            <span className="sm:hidden text-[11px]">제보</span>
-          </button>
+            <span className="hidden sm:inline">Recommendation status</span>
+            <span className="sm:hidden text-[11px]">접수 안내</span>
+          </Link>
         </div>
       </div>
     </header>

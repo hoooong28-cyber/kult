@@ -9,7 +9,6 @@ import { stories } from '@/lib/stories';
 import { gazetteArea, groupGazettePlaces } from '@/lib/gazetteAreas.mjs';
 import { track } from '@/lib/interactions';
 import NaverMap from '@/components/map/NaverMap';
-import ReportModal from '@/components/ReportModal';
 import AuthModal from '@/components/AuthModal';
 import CreatePostModal from '@/components/CreatePostModal';
 import MobileBottomNav from '@/components/MobileBottomNav';
@@ -22,7 +21,6 @@ export default function PlacesPage() {
   const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('all');
   const [selectedCafeId, setSelectedCafeId] = useState<string | null>(null);
   const [showFullMap, setShowFullMap] = useState(false);
-  const [isReportOpen, setIsReportOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -97,7 +95,6 @@ export default function PlacesPage() {
   return (
     <div className="min-h-screen bg-[#FCF9F5] text-[#1C1C1A] flex flex-col font-sans selection:bg-[#BF703A] selection:text-white pb-28 md:pb-24">
       <Header
-        onOpenReport={() => setIsReportOpen(true)}
         onOpenAuth={() => setIsAuthOpen(true)}
         onOpenCreatePost={() => setIsCreatePostOpen(true)}
       />
@@ -500,35 +497,9 @@ export default function PlacesPage() {
 
         </section>
 
-        {/* SECTION 4: EDITORIAL CONTRIBUTOR CALLOUT BANNER */}
-        <section id="contribute" className="relative overflow-hidden rounded-2xl border-2 border-[#1C1C1A] bg-[#1C1C1A] text-[#FCF9F5] p-8 md:p-12">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[#BF703A]"></div>
-
-          <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 text-center md:text-left">
-              <div className="flex items-center justify-center md:justify-start gap-2 text-[11px] font-mono tracking-widest uppercase text-[#D98952] font-semibold">
-                <span>CALL FOR EDITORIAL CURATORS</span>
-                <span>·</span>
-                <span>ISSUE NO. 15 DISPATCH</span>
-              </div>
-              <h3 className="font-serif text-3xl md:text-4xl font-normal tracking-tight text-[#FCF9F5]">
-                Join KULT Editorial Staff — <br />
-                <span className="italic font-light text-[#D5CDC0]">Submit Your Curated Seoul Gazette</span>
-              </h3>
-              <p className="font-serif text-[#FCF9F5]/75 text-sm md:text-base font-light italic max-w-xl">
-                "We review recommendations from long-term nomad researchers, architects, and local designers. Submit an acoustic work sanctuary with verified decibels and outlet counts."
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
-              <button
-                onClick={() => setIsReportOpen(true)}
-                className="bg-[#BF703A] hover:bg-[#D98952] text-white font-semibold px-6 py-3.5 rounded-full text-xs tracking-wider uppercase transition-all shadow-md whitespace-nowrap"
-              >
-                Submit Recommendation
-              </button>
-            </div>
-          </div>
+        <section id="contribute" aria-labelledby="recommendation-status" className="scroll-mt-24 rounded-2xl bg-[#1C1C1A] p-8 text-[#FCF9F5] md:p-12">
+          <h3 id="recommendation-status" className="font-serif text-3xl">Place recommendations</h3>
+          <p className="mt-3">Place recommendations and corrections are currently closed.</p>
         </section>
       </main>
 
@@ -578,7 +549,6 @@ export default function PlacesPage() {
         </div>
       </footer>
 
-      <ReportModal isOpen={isReportOpen} onClose={() => setIsReportOpen(false)} />
       <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
       <CreatePostModal
         isOpen={isCreatePostOpen}
