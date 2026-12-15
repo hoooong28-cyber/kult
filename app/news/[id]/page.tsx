@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { getNews, publishedNews } from '@/lib/news';
+import { absoluteSiteUrl, siteUrl } from '@/lib/site-url';
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -14,16 +15,42 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getNews((await params).id);
   if (!article) return {};
+  const url = absoluteSiteUrl(`/news/${article.id}`);
+  const image = article.figures?.[0];
   return {
     title: `${article.title} | KULT`,
     description: article.deck,
-    openGraph: { title: article.title, description: article.deck, type: 'article' },
+    alternates: { canonical: url },
+    openGraph: {
+      title: article.title,
+      description: article.deck,
+      type: 'article',
+      url,
+      siteName: 'KULT',
+      publishedTime: article.publishedAt,
+      ...(image ? { images: [{ url: absoluteSiteUrl(image.src), width: image.width, height: image.height, alt: image.alt }] } : {}),
+    },
   };
 }
 
 export default async function NewsDetail({ params }: Props) {
   const article = getNews((await params).id);
   if (!article) notFound();
+
+  const url = absoluteSiteUrl(`/news/${article.id}`);
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    headline: article.title,
+    description: article.deck,
+    inLanguage: 'en',
+    datePublished: article.publishedAt,
+    publisher: { '@type': 'Organization', name: 'KULT', url: siteUrl },
+    ...(article.figures?.length ? { image: article.figures.map(({ src }) => absoluteSiteUrl(src)) } : {}),
+  };
+  // Replace literal "<" so editorial text cannot terminate the JSON-LD script.
+  const articleJson = JSON.stringify(articleSchema).replace(/</g, '\\u003c');
 
   const productNotes = (
     <section aria-labelledby="product-links" className="my-8 rounded-2xl border border-[#e6dfd3] p-5 sm:p-6">
@@ -42,6 +69,7 @@ export default async function NewsDetail({ params }: Props) {
         <Link href="/news" className="inline-flex min-h-11 items-center underline underline-offset-4">All news</Link>
       </nav>
       <article>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJson }} />
         <header className="mb-8 border-b border-[#e6dfd3] pb-7">
           <p className="text-xs font-bold uppercase tracking-[.12em] text-stone-700">KULT · {article.category} · <time dateTime={article.publishedAt}>{article.publishedAt}</time></p>
           <h1 className="mt-4 font-serif text-3xl leading-tight sm:text-5xl">{article.title}</h1>
