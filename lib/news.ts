@@ -31,16 +31,55 @@ const news: NewsArticle[] = [{
   category: 'Design',
   publishedAt: '2026-12-12',
   title: "Gentle Monster Meets Google",
-  deck: "Built with Samsung: ordering a pair in Korea and getting prescription lenses fitted.",
-  coverLabel: "Intelligent Eyewear",
+  deck: "Samsung built the hardware. Gemini answers in your ear. In Korea, even the lens color can change when your glasses ship.",
+  figures: [
+    {
+      afterParagraph: 0,
+      src: "/news/gentle-monster-intelligent-eyewear/collection.webp",
+      width: 1400,
+      height: 1050,
+      alt: "Optical frames and sunglasses on display at the New York preview",
+      caption: "Optical frames and sunglasses on display at the New York preview. Six silhouettes yield 16 frame and lens combinations.",
+      credit: { label: "Gentle Monster · Press kit", href: "https://www.dropbox.com/scl/fo/d6lm90wwyms40h92z5eez/AOGXfwB6esJsKLwHLACpp7s?dl=0&e=1&rlkey=gm31t1yw4txleg4x652rmsgar&st=7ta1iet1" },
+      related: { label: "Explore the collection in Korea", href: "https://www.gentlemonster.com/kr/en/category/collections/intelligent-eyewear" },
+    },
+    {
+      afterParagraph: 1,
+      src: "/news/gentle-monster-intelligent-eyewear/ggs004-detail.webp",
+      width: 1080,
+      height: 1350,
+      alt: "GGS004 01 up close",
+      caption: "GGS004 01 up close. The camera sits at the outer corner of the frame.",
+      credit: { label: "Gentle Monster · Press kit", href: "https://www.dropbox.com/scl/fo/d6lm90wwyms40h92z5eez/AOGXfwB6esJsKLwHLACpp7s?dl=0&e=1&rlkey=gm31t1yw4txleg4x652rmsgar&st=7ta1iet1" },
+    },
+    {
+      afterParagraph: 2,
+      src: "/news/gentle-monster-intelligent-eyewear/new-york.webp",
+      width: 1400,
+      height: 1050,
+      alt: "Suspended faces at 23 Wall Street, where Gentle Monster unveiled the full collection in November",
+      caption: "Suspended faces at 23 Wall Street, where Gentle Monster unveiled the full collection in November.",
+      credit: { label: "Gentle Monster · Press kit", href: "https://www.dropbox.com/scl/fo/d6lm90wwyms40h92z5eez/AOGXfwB6esJsKLwHLACpp7s?dl=0&e=1&rlkey=gm31t1yw4txleg4x652rmsgar&st=7ta1iet1" },
+    },
+    {
+      afterParagraph: 4,
+      src: "/news/gentle-monster-intelligent-eyewear/ggs003.webp",
+      width: 1080,
+      height: 1350,
+      alt: "GGS003 01 with black lenses",
+      caption: "GGS003 01 with black lenses. Both this pair and the brown-lens 01(BR) have fixed lenses and cannot be adjusted.",
+      credit: { label: "Gentle Monster · Press kit", href: "https://www.dropbox.com/scl/fo/d6lm90wwyms40h92z5eez/AOGXfwB6esJsKLwHLACpp7s?dl=0&e=1&rlkey=gm31t1yw4txleg4x652rmsgar&st=7ta1iet1" },
+    },
+  ],
   paragraphs: [
     "Gentle Monster launched its first AI eyewear collection in South Korea and the United States on December 10, pairing Samsung hardware with Google’s Gemini. The collaboration changes how a question begins. Wearers can ask about something in front of them without first taking a photo and sending it to an assistant.",
     "Ask about an unfamiliar ingredient on a menu and the 12-megapixel camera supplies the written context while four microphones pick up the question. Gemini delivers its answer through open-ear speakers in the arms. The lenses have no display, leaving the wearer’s view clear. Gentle Monster fitted the system into two optical shapes and four sunglass shapes, offering sixteen combinations of frames and lenses.",
     "Ray-Ban Meta had already put a camera and speakers into sunglasses. What is worth trying here is how readily a scene in front of you can become part of a conversation with Google’s assistant. Visual conversations with Gemini require a compatible paired phone. Samsung requires age verification for adults 18 and over and a Google account in an official sales market for activation. Google lists more than seventy languages for live translation, which requires the Google Translate app. Check your phone model, operating system and intended features on the product page before buying.",
     "On November 16, The Korea Herald found all sixteen configurations marked sold out for preorder on the Korean store.",
-    "On December 14, the Korean store listed May 10–17 as the shipping window for the default options on these two models. Actual delivery dates may vary.",
-    "GGS002 01 · ₩650,000 · seventh shipment",
-    "GGS003 01(BR) · ₩680,000 · fifth shipment",
+    "In Korea, the two GGS003 options cost the same, but the black lenses ship months ahead of the brown ones. The Korean store listed these dispatch windows on December 15, 2026. They apply to the options shown and do not guarantee arrival dates.",
+    "GGS003 01 · Black lenses · ₩680,000 · Batch 4 ships February 22–March 1",
+    "GGS003 01(BR) · Brown lenses · ₩680,000 · Batch 5 ships May 10–17",
+    "GGS002 01 · Clear lenses · ₩650,000 · Batch 7 ships May 10–17",
     "Can you fit prescription lenses? Check the model first. The Korean store lists both GGS003 01(BR) and GGS003 01 as ineligible for lens replacement or fitting. The online light-adaptive option for GGS002 01 is non-prescription. Availability of that option does not establish whether prescription lenses can be fitted.",
     "Cube, a certified optician, rules out lens replacement for flat-bar frames and currently fits single-vision lenses only at its practice. For eligible models, Gentle Monster recommends a Gentle Monster and ZEISS-certified optician after purchase. Damage caused by work at an uncertified shop is excluded from warranty coverage. Before ordering, send the exact model code to a certified optician and confirm your prescription, lead time and price.",
     "In Seoul, visitors can book a guided fitting at HAUS NOWHERE SEOUL or HAUS NOWHERE DOSAN. A demo booking reserves a fitting only. Check the official Gentle Monster store separately for availability of the model you want to buy."
@@ -52,23 +91,20 @@ const news: NewsArticle[] = [{
       "메뉴판에서 낯선 재료의 뜻을 물으면, 안경테의 1,200만 화소 카메라가 글을 담고 마이크 네 개가 질문을 받아 제미나이에 전달한다. 답은 안경다리의 개방형 스피커로 들려온다. 렌즈에는 화면이 없어 시야를 가리는 자막도 없다. 젠틀몬스터는 이 기술을 옵티컬 두 형태와 선글라스 네 형태에 담았고 색과 렌즈 조합까지 16종을 선보였다.",
       "카메라와 스피커를 단 선글라스는 레이밴 메타에도 있었다. 이번 제품에서 체험해볼 차이는 평소 구글에 말로 묻던 질문에 지금 보고 있는 장면을 곧바로 건넬 수 있다는 데 있다. 다만 안경만 사면 준비가 끝나는 건 아니다. 시각 정보를 활용한 제미나이 대화에는 호환 휴대전화와의 연결이 필요하다. 삼성은 활성화에 만 18세 이상 인증과 공식 판매 시장의 구글 계정을 요구한다. 구글이 안내한 실시간 번역은 70개 이상 언어를 지원하고 구글 번역 앱 설치가 필요하다. 구매 전에는 제품 페이지에서 내 기종과 운영체제, 쓰려는 기능의 지원 여부를 함께 확인할 만하다.",
       "11월 16일 코리아헤럴드가 확인한 한국 공식몰에서는 16종 모두 사전예약 품절로 표시됐다.",
-      "12월 14일 확인한 한국 공식몰의 두 기본 옵션은 5월 10~17일 출고로 안내돼 있다. 실제 도착일은 달라질 수 있다.",
-      "GGS002 01 · 650,000원 · 7차 출고",
-      "GGS003 01(BR) · 680,000원 · 5차 출고",
+      "한국 공식몰에서 GGS003은 렌즈 색에 따라 같은 가격에도 출고가 두 달 넘게 차이 난다. 12월 15일 확인한 아래 일정은 해당 옵션의 순차 출고 기간이다. 실제 도착일은 달라질 수 있다.",
+      "GGS003 01 · 블랙 렌즈 · 680,000원 · 4차 2월 22일~3월 1일 출고",
+      "GGS003 01(BR) · 브라운 렌즈 · 680,000원 · 5차 5월 10~17일 출고",
+      "GGS002 01 · 클리어 렌즈 · 650,000원 · 7차 5월 10~17일 출고",
       "도수렌즈를 넣을 수 있을까? 모델마다 다르다. 한국 공식몰은 GGS003 01(BR)과 GGS003 01 모두 렌즈 교체와 피팅이 불가능하다고 안내한다. GGS002 01의 온라인 변색 옵션은 무도수이며, 이 옵션만으로 도수렌즈 교체 가능 여부를 판단할 수 없다.",
       "인증 안경원 큐브는 플랫바 타입의 렌즈 교체가 불가능하고, 현재 해당 안경원에서는 단초점만 제작하며 누진렌즈는 지원하지 않는다고 안내한다. 교체 가능한 모델은 구매 후 젠틀몬스터·자이스 인증 안경원에서 작업하는 것을 권장한다. 비인증점 작업으로 생긴 손상은 보증에서 제외된다. 주문 전에 모델 코드를 인증 안경원에 보내 내 도수로 가능한지, 제작 기간과 비용은 얼마인지 확인하자.",
       "국내에서는 하우스 노웨어 서울과 도산에서 예약 후 안경을 체험할 수 있다. 체험 예약은 구매 예약이 아니며, 모델별 재고는 젠틀몬스터 공식몰에서 별도로 확인해야 한다."
     ]
   },
-  productNote: "Before you buy in Korea · Checked December 14, 2026. Confirm the shipping window for your exact option and ask a certified optician about your model before ordering prescription lenses.",
+  productNote: "Before you buy in Korea · Checked December 15, 2026. Confirm the shipping window for your exact option and ask a certified optician about your model before ordering prescription lenses.",
   links: [
     {
-      label: "GGS002 01",
+      label: "Korea · GGS002 01",
       href: "https://www.gentlemonster.com/kr/en/item/S11005581/ggs00201"
-    },
-    {
-      label: "GGS003 01(BR)",
-      href: "https://www.gentlemonster.com/kr/en/item/S11005593/ggs00301-br"
     },
     {
       label: "Official prescription guide",
@@ -79,11 +115,11 @@ const news: NewsArticle[] = [{
       href: "https://foundeye.com/intelligent-prescription/"
     },
     {
-      label: "GGS003 01(BR)",
+      label: "Korea · GGS003 01(BR)",
       href: "https://www.gentlemonster.com/kr/ko/item/S11005593/ggs00301-br"
     },
     {
-      label: "GGS003 01",
+      label: "Korea · GGS003 01",
       href: "https://www.gentlemonster.com/kr/ko/item/S11005590/ggs00301"
     },
     {
@@ -104,6 +140,7 @@ const news: NewsArticle[] = [{
     }
   ],
   sources: [
+    { label: "Gentle Monster · New York preview and collection", href: "https://en.prnasia.com/releases/global/gentle-monster-unveils-full-intelligent-eyewear-collection-with-immersive-new-york-public-preview-556800.shtml" },
     {
       label: "Gentle Monster",
       href: "https://www.gentlemonster.com/kr/en/intelligent-eyewear/overview"
