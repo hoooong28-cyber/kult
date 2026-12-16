@@ -456,7 +456,7 @@ export default function ArchivePage() {
                 </div>
 
                 <Link
-                  href="/"
+                  href="/places"
                   className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-850 border border-stone-800 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                 >
                   <Compass className="w-4 h-4 text-amber-400" />
@@ -588,7 +588,7 @@ export default function ArchivePage() {
                     </p>
                   </div>
                   <Link
-                    href="/"
+                    href="/places"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs shadow-md transition-colors"
                   >
                     <span>서울 가제트 공간 탐색하기</span>
