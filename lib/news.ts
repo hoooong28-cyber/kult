@@ -14,6 +14,7 @@ export type NewsArticle = {
   id: string;
   category: string;
   publishedAt: string;
+  updatedAt?: string;
   title: string;
   deck: string;
   paragraphs: string[];
@@ -30,6 +31,7 @@ const news: NewsArticle[] = [{
   id: 'gentle-monster-intelligent-eyewear',
   category: 'Design',
   publishedAt: '2026-12-12',
+  updatedAt: '2026-12-15',
   title: "Gentle Monster Meets Google",
   deck: "Samsung built the hardware. Gemini answers in your ear. In Korea, even the lens color can change when your glasses ship.",
   figures: [

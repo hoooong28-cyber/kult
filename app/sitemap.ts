@@ -47,6 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const story of stories) routes.push({url: `${baseUrl}/story/${story.id}`, changeFrequency: 'monthly', priority: 0.7});
   routes.push({ url: `${baseUrl}/news`, changeFrequency: 'weekly', priority: 0.8 });
-  for (const article of publishedNews) routes.push({ url: `${baseUrl}/news/${article.id}`, lastModified: article.publishedAt, changeFrequency: 'monthly', priority: 0.7 });
+  for (const article of publishedNews) routes.push({ url: `${baseUrl}/news/${article.id}`, lastModified: article.updatedAt ?? article.publishedAt, changeFrequency: 'monthly', priority: 0.7 });
   return routes;
 }
