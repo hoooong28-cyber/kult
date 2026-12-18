@@ -56,8 +56,11 @@ export default async function NewsDetail({ params }: Props) {
     <section aria-labelledby="product-links" className="my-8 rounded-2xl border border-[#e6dfd3] p-5 sm:p-6">
           <h2 id="product-links" className="font-serif text-xl">Product notes</h2>
           <p className="mt-2 text-sm text-stone-700">{article.productNote}</p>
-          <ul className="mt-3">{article.links.map(({ label, href }) => (
-            <li key={href}><a href={href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{label}</a></li>
+          <ul className="mt-3">{article.links.map(({ label, href, note }) => (
+            <li key={href}>
+              <a href={href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{label}</a>
+              {note && <p className="mb-3 text-sm leading-6 text-stone-700">{note}</p>}
+            </li>
           ))}</ul>
         </section>
   );
@@ -79,6 +82,9 @@ export default async function NewsDetail({ params }: Props) {
         <div className="space-y-5 text-base leading-7 sm:text-lg sm:leading-8">
           {article.paragraphs.map((p, index) => (
             <Fragment key={p}>
+              {article.headings?.[index] && (
+                <h2 className="pt-4 font-serif text-2xl leading-tight">{article.headings[index]}</h2>
+              )}
               <p>{p}</p>
               {article.figures?.filter((figure) => figure.afterParagraph === index).map((figure) => (
                 <figure key={figure.src} className="my-8 space-y-3">
