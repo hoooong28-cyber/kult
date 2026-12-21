@@ -12,7 +12,9 @@ const nav = [
 ];
 
 export default function HomePage() {
-  const [lead, ...later] = publishedNews;
+  // Keep the latest illustrated story on the cover; new columns without cleared images still enter Latest.
+  const lead = publishedNews.find(article => article.figures?.length) ?? publishedNews[0];
+  const later = publishedNews.filter(article => article.id !== lead?.id);
   const image = lead?.figures?.[0];
 
   return (
