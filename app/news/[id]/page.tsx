@@ -75,10 +75,11 @@ export default async function NewsDetail({ params }: Props) {
           <h1 className="mt-4 font-serif text-3xl leading-tight sm:text-5xl">{article.title}</h1>
           <p className="mt-4 text-lg leading-7 text-stone-700">{article.deck}</p>
         </header>
-        {!article.figures?.length && productNotes}
+        {!article.figures?.length && !article.sectionHeadings && productNotes}
         <div className="space-y-5 text-base leading-7 sm:text-lg sm:leading-8">
           {article.paragraphs.map((p, index) => (
             <Fragment key={p}>
+              {article.sectionHeadings?.en[index] && <h2 className="mt-8 font-serif text-xl leading-snug sm:text-2xl">{article.sectionHeadings.en[index]}</h2>}
               <p>{p}</p>
               {article.figures?.filter((figure) => figure.afterParagraph === index).map((figure) => (
                 <figure key={figure.src} className="my-8 space-y-3">
@@ -98,11 +99,16 @@ export default async function NewsDetail({ params }: Props) {
             </Fragment>
           ))}
         </div>
-        {article.figures?.length ? productNotes : null}
+        {article.figures?.length || article.sectionHeadings ? productNotes : null}
         <details lang="ko" className="my-8 border-y border-[#e6dfd3] py-3">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">한국어로 읽기</summary>
           <h2 className="mt-4 text-xl font-semibold">{article.korean.title}</h2>
-          <div className="my-4 space-y-4 leading-7">{article.korean.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+          <div className="my-4 space-y-4 leading-7">{article.korean.paragraphs.map((p, index) => (
+            <Fragment key={p}>
+              {article.sectionHeadings?.ko[index] && <h3 className="mt-7 font-semibold">{article.sectionHeadings.ko[index]}</h3>}
+              <p>{p}</p>
+            </Fragment>
+          ))}</div>
         </details>
         <section aria-labelledby="news-sources">
           <h2 id="news-sources" className="font-serif text-xl">Sources</h2>

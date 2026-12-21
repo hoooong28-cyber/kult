@@ -18,6 +18,7 @@ export type NewsArticle = {
   deck: string;
   paragraphs: string[];
   korean: { title: string; paragraphs: string[] };
+  sectionHeadings?: { en: Record<number, string>; ko: Record<number, string> };
   productNote: string;
   coverLabel?: string;
   figures?: NewsFigure[];
@@ -217,7 +218,225 @@ const news: NewsArticle[] = [{
     { label: 'Dooly Museum’s Time Cosmos exhibit', href: 'https://www.doolymuseum.or.kr/html/sub06/sub06_0602.php?bbsCode=b_gallery10_exh&idx=65&page=1&vType=view' },
     { label: 'Dooly Museum’s character guide', href: 'https://doolymuseum.or.kr/html/sub01/sub01_0104.php' },
   ],
-}];
+},
+{
+  "id": "hbo-harry-potter-korea",
+  "category": "Screen & City",
+  "publishedAt": "2026-12-21",
+  "title": "HBO’s Harry Potter Premieres December 25",
+  "deck": "Harry Potter collaborations in Korea, from Musinsa Standard to Osulloc, plus exhibitions and pop-ups in Seoul, Jeju and Busan.",
+  "paragraphs": [
+    "If there’s a commotion in a Hogwarts corridor this time, it might be Peeves. Left out of the films, the mischievous poltergeist appears on HBO’s cast list, played by Peter Serafinowicz. With eight episodes devoted to the first book, there’s time for a detour on the way to class.",
+    "In Korea, the first two episodes arrive together on Coupang Play on December 25 at 5 p.m. KST. The exhibition, forest experience and collections below have their own dates and are separate from the series.",
+    "The exhibition opened December 17 at The Seouliteum, on G (B2) of Galleria Foret, about two minutes from Seoul Forest Station Exit 4. It runs through June 20, 2027, daily 10 a.m.–7 p.m. (last admission 6 p.m.). Pick up reserved tickets at the venue and allow for a wait: entry is capped by the hour. NOL lists a ₩35,000 Premium Random Keyring option; that is not a general starting price.",
+    "On Jeju, the Forbidden Forest experience opened December 17 at Lunafall in Seogwipo. It’s an outdoor night walk inspired by the films, not another branch of the Seoul exhibition. In Busan, the Mahou Dokoro pop-up runs through January 7, 2027 at Fandom Space, B1 of Lotte Department Store’s Busan Main Branch. Same-day queue registration may close early.",
+    "The Ravenclaw hoodie is a deep Wisdom Blue with the house crest tucked beside the zipper. Slytherin green appears on a badge you can move from jacket to jacket. The December 17 drop listed the zip-up at ₩79,900 and the badge at ₩12,900; see the Korean product pages for current availability.",
+    "Open Osulloc’s Hogwarts Castle Collection and a map unfolds. Nine compartments hold six tea blends (36 bags), including Harry’s fig-and-chocolate black tea, alongside matcha and hojicha biscuits and a Sorting Hat keyring. The separate 30-bag Hogwarts Tea Variation is for anyone who wants just the tea. Neither is the pink Birthday Tea Box on Kakao Gift, which takes its cue from Hagrid’s cake."
+  ],
+  "sectionHeadings": {
+    "en": {
+      "1": "Coupang Play: Two episodes on Christmas Day",
+      "2": "Seongsu: The Hogwarts exhibition next to Seoul Forest",
+      "3": "Jeju and Busan: A night walk and a pop-up",
+      "4": "Musinsa Standard × Harry Potter: Ravenclaw and Slytherin",
+      "5": "Osulloc × Harry Potter: A map that opens into tea"
+    },
+    "ko": {
+      "1": "쿠팡플레이: 크리스마스에 1·2화 동시 공개",
+      "2": "성수: 서울숲 옆 호그와트 특별전",
+      "3": "제주와 부산: 밤에 걷는 숲과 마호도코로 팝업",
+      "4": "무신사 스탠다드 × 해리포터: 래번클로 집업과 슬리데린 배지",
+      "5": "오설록 × 해리포터: 지도를 펼치면 나오는 차"
+    }
+  },
+  "korean": {
+    "title": "HBO 해리포터 드라마, 12월 25일 공개",
+    "paragraphs": [
+      "호그와트 복도에서 누군가 소란을 피운다면, 이번엔 피브스일지도 모른다. 영화에는 나오지 않았던 장난꾸러기 폴터가이스트를 피터 세러피너위치가 연기한다. 첫 소설 한 권을 여덟 편으로 풀어낸다니, 교실로 가는 길에도 제법 오래 머물 수 있겠다.",
+      "한국에서는 12월 25일 오후 5시 쿠팡플레이에서 1·2화가 동시에 공개된다. 아래 전시와 체험, 상품은 드라마와 별개로 각자의 일정에 맞춰 운영된다.",
+      "12월 17일 문을 연 특별전은 서울숲역 4번 출구에서 걸어서 약 2분, 갤러리아포레 G층(지하 2층) 더서울라이티움에서 2027년 6월 20일까지 열린다. 매일 오전 10시~오후 7시, 입장 마감은 오후 6시다. 티켓은 현장에서 수령하며, 시간당 입장 인원이 제한돼 예매해도 기다릴 수 있다. NOL의 35,000원은 ‘프리미엄 랜덤 키링’ 옵션 가격이다.",
+      "제주 서귀포 루나폴의 ‘금지된 숲 체험’은 12월 17일 시작됐다. 성수 전시와 달리 영화에서 영감을 받은 숲길을 밤에 걷는 야외 체험이다. 부산 마호도코로 팝업은 롯데백화점 부산본점 지하 1층 팬덤스페이스에서 2027년 1월 7일까지 열린다. 현장 대기 등록은 일찍 마감될 수 있다.",
+      "래번클로의 짙은 파란색 후드 집업은 지퍼 옆 왼쪽 가슴에 기숙사 문장을 작게 달았다. 슬리데린 배지라면 아침마다 다른 옷에 옮겨 달 수 있다. 12월 17일 발매 기준 집업 79,900원, 배지 12,900원으로 표시됐고, 현재 재고는 상품 페이지에서 확인할 수 있다.",
+      "호그와트 성 어드벤처 컬렉션은 상자를 열면 지도가 펼쳐지고 아홉 칸이 드러난다. 해리의 무화과·초콜릿 홍차를 비롯한 차 6종(36입), 말차·호지차 비스킷, 소팅햇 키링이 들어 있다. 차만 원한다면 별도 구성인 호그와트 티 베리에이션 30이 있다. 둘 다 해그리드의 케이크를 닮은 카카오 선물하기 분홍색 버스데이 티 박스와는 다른 상품이다."
+    ]
+  },
+  "productNote": "The Korean stream, venue tickets and product listings are separate. Confirm stock, ticket conditions and delivery directly before buying; international checkout and arrival by Christmas are not verified.",
+  "links": [
+    {
+      "label": "Watch the official Korean trailer",
+      "href": "https://www.youtube.com/watch?v=9lu3luUnlIg"
+    },
+    {
+      "label": "Seongsu exhibition · NOL tickets",
+      "href": "https://nol.yanolja.com/ticket/products/26017764"
+    },
+    {
+      "label": "Jeju Forbidden Forest · Fever",
+      "href": "https://feverup.com/m/771082/en"
+    },
+    {
+      "label": "Busan Mahou Dokoro · event details",
+      "href": "https://www.popcondplay.com/ip/news/view/731"
+    },
+    {
+      "label": "Ravenclaw zip-up · MUSINSA official gallery",
+      "href": "https://www.musinsa.com/products/7668136"
+    },
+    {
+      "label": "Slytherin badge · MUSINSA official gallery",
+      "href": "https://www.musinsa.com/products/7740232"
+    },
+    {
+      "label": "Hogwarts Castle Collection · Osulloc official gallery",
+      "href": "https://www.osulloc.com/kr/ko/shop/item/teashop/22292"
+    },
+    {
+      "label": "Hogwarts Tea Variation 30 · Osulloc",
+      "href": "https://www.osulloc.com/kr/ko/shop/item/teashop/22303"
+    }
+  ],
+  "sources": [
+    {
+      "label": "HBO · global premiere and episode count",
+      "href": "https://press.wbd.com/us/media-release/hbo-original-series-harry-potter-and-philosophers-stone-debut-around-world-christmas"
+    },
+    {
+      "label": "HBO · trailer and cast",
+      "href": "https://press.wbd.com/us/media-release/hbo-unveils-official-trailer-harry-potter-and-philosophers-stone"
+    },
+    {
+      "label": "The Seouliteum · exhibition and hours",
+      "href": "https://www.seouliteum.com/136"
+    },
+    {
+      "label": "Amorepacific · official Osulloc campaign",
+      "href": "https://www.apgroup.com/int/ko/news/2026-12-01-2.html"
+    },
+    {
+      "label": "Coupang Play · Korean trailer and local release",
+      "href": "https://www.youtube.com/watch?v=9lu3luUnlIg"
+    }
+  ]
+},
+{
+  "id": "illit-oimu-lucky-bok",
+  "category": "Design",
+  "publishedAt": "2026-12-21",
+  "title": "ILLIT × OIMU Turns a Norigae into a Bag Charm",
+  "deck": "A 26.5 cm ornament carries the theme of Lucky Girl Syndrome into Korean craft.",
+  "paragraphs": [
+    "Three centimeters wide and 26.5 centimeters long: ILLIT and Seoul design studio OIMU made their norigae keyring unusually long for a bag charm. The proportions keep a trace of the ornament traditionally hung from hanbok; the clasp changes where you wear it.",
+    "OIMU looks for new uses for familiar materials. It previously made a six-ring planner pouch from nobang, a lightweight fabric used as hanbok lining. For Lucky 福 Syndrome, the group’s song about luck takes another physical form: a sheep appears in the New Year illustration of the five members, and nobang returns as bookmarks and coasters. In the Bok Candle, the yellow strokes form the character 福 (good fortune).",
+    "The group and studio connected through the Today’s Tradition collaboration program. The Korean Craft & Design Foundation showed the collection at Seoul’s Craft Trend Fair at COEX from December 17 to 20. That showcase has ended; the official shops handle sales and delivery separately."
+  ],
+  "sectionHeadings": {
+    "en": {
+      "1": "From Lucky Girl Syndrome to 福",
+      "2": "How the two met"
+    },
+    "ko": {
+      "1": "‘Lucky Girl Syndrome’에서 ‘복’으로",
+      "2": "두 팀이 만난 곳"
+    }
+  },
+  "korean": {
+    "title": "아일릿 × 오이뮤, 노리개를 가방에 달다",
+    "paragraphs": [
+      "가로 3cm, 길이 26.5cm. 아일릿과 서울 디자인 스튜디오 오이뮤가 만든 노리개 키링은 폭보다 길이가 눈에 띈다. 한복에 달던 장식의 길쭉한 비례를 남기고, 고리를 달아 매일 드는 가방으로 옮겼다.",
+      "오이뮤는 오래된 소재에 새 쓰임을 찾아준다. 한복 안감에 쓰이는 가벼운 천 노방을 6공 다이어리에 끼워 영수증을 모으는 주머니로 만든 적이 있다. 이번 ‘Lucky 福 Syndrome’에서는 아일릿의 노래 속 행운이 가방에 달고 다니는 복이 됐다. 새해를 맞는 다섯 멤버의 그림엔 양이 나왔고, 노방은 책갈피와 코스터가 됐다. 복 캔들의 노란 획은 정면에서 보면 ‘福’으로 읽힌다.",
+      "아일릿과 오이뮤는 ‘오늘전통협업’으로 만났다. 한국공예·디자인문화진흥원은 12월 17일부터 20일까지 코엑스 공예트렌드페어에서 협업을 소개했다. 전시는 끝났고, 판매와 배송은 공식 샵에서 별도로 확인해야 한다."
+    ]
+  },
+  "productNote": "Weverse announced a December 15 launch. The U.S. shop listed the norigae keyring at $26 before tax, with shipping scheduled to begin January 13, 2027. Japan’s official shop listed early-February dispatch and domestic delivery only. Check your region for stock and restrictions.",
+  "links": [
+    {
+      "label": "Norigae keyring · Weverse official gallery",
+      "href": "https://shop.weverse.io/en/shop/USD/artists/120/sales/76375"
+    },
+    {
+      "label": "Bok candle · Weverse official gallery",
+      "href": "https://shop.weverse.io/en/shop/KRW/artists/120/sales/76380"
+    },
+    {
+      "label": "Japan · official collection and dispatch information",
+      "href": "https://illit-official.jp/news/abdc17825798"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Weverse Global · launch and region notes",
+      "href": "https://shop.weverse.io/ko/shop/KRW/artists/120/notices/15361"
+    },
+    {
+      "label": "Weverse U.S. · launch and ship date",
+      "href": "https://shop.weverse.io/en/shop/USD/artists/120/notices/15352"
+    },
+    {
+      "label": "KCDF · collaboration announcement",
+      "href": "https://www.kcdf.or.kr/brd/board/324/L/menu/293?bbIdx=9280&brdCodeValue=&brdType=R&thisPage=1"
+    },
+    {
+      "label": "Craft Trend Fair · KCDF pavilion",
+      "href": "https://www.crafttrendfair.co.kr/programs/kcdf/"
+    }
+  ]
+},
+{
+  "id": "nike-tekken-king",
+  "category": "Sneakers",
+  "publishedAt": "2026-12-21",
+  "title": "Nike × Tekken 3: King’s Air Max 1 Low Poly",
+  "deck": "The Korean drop puts an early 3D fighting-game look on a ₩199,000 Air Max 1, alongside Tekken 3 and Tekken 8 apparel.",
+  "paragraphs": [
+    "The jaguar-masked wrestler King looks different across generations of Tekken. For the Air Max 1 Low Poly, Nike chose the blockier look of Tekken 3, the 1997 game, rather than smoothing those edges away. It’s worth looking at the shoe from below: the outsole carries a paw-print detail.",
+    "The same collection follows another version of King into Tekken 8. The Korean SNKRS lineup lists two tees at ₩65,000 each and a jacket at ₩185,000. The Air Max 1 Low Poly ‘King’, product code IW1290-001, was listed at ₩199,000. It is not the separate Atmos-exclusive King PE.",
+    "A December 12 Tekken 8 tournament at TUNE in Seongsu preceded the December 18 general release. The bracket was billed for 32 players, a way to bring the collaboration back to the game that gave King his moves."
+  ],
+  "sectionHeadings": {
+    "en": {
+      "1": "Tekken 3 on foot, Tekken 8 on a tee",
+      "2": "From a fighting-game bracket to the Korean drop"
+    },
+    "ko": {
+      "1": "철권 3는 신발로, 철권 8은 티셔츠로",
+      "2": "성수의 철권 대회에서 한국 발매까지"
+    }
+  },
+  "korean": {
+    "title": "나이키 × 철권 3: 킹의 에어맥스 1 로우 폴리",
+    "paragraphs": [
+      "재규어 가면을 쓴 프로레슬러 킹의 모습은 철권 시리즈마다 조금씩 달라졌다. 나이키가 에어맥스 1 로우 폴리에 가져온 건 1997년 〈철권 3〉 특유의 각진 그래픽이다. 옆모습만 보고 지나치기엔 아깝다. 밑창에는 발바닥 모양이 들어갔다.",
+      "컬렉션은 〈철권 8〉의 킹까지 이어진다. 한국 SNKRS에는 티셔츠 두 종이 각 65,000원, 재킷이 185,000원으로 올라왔다. 에어맥스 1 로우 폴리 ‘킹’의 품번은 IW1290-001, 표시가는 199,000원이다. 아트모스 한정 ‘킹 PE’와는 다른 신발이다.",
+      "12월 18일 일반 발매에 앞서 12월 12일 서울 성수 튠에서 〈철권 8〉 대회가 열렸다. 32강 규모로 안내된 대회는 킹을 신발에서만 보는 대신, 그 동작이 나온 게임으로 돌아갈 기회였다."
+    ]
+  },
+  "productNote": "Korean retail prices are from Nike SNKRS at launch and do not confirm stock. Release formats varied by territory; use your regional SNKRS page to check current options.",
+  "links": [
+    {
+      "label": "Air Max 1 Low Poly ‘King’ · SNKRS Korea official gallery",
+      "href": "https://www.nike.com/kr/launch/t/nike-tekken-air-max-1-low-poly-king-kr"
+    },
+    {
+      "label": "King apparel · SNKRS Korea official gallery",
+      "href": "https://www.nike.com/kr/launch/t/nike-tekken-king-collection"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Nike Korea · release details",
+      "href": "https://www.nike.com/kr/launch/t/nike-tekken-king-collection-launch-details-kr"
+    },
+    {
+      "label": "Nike · international release details",
+      "href": "https://www.nike.com/launch/t/nike-tekken-king-collection-launch-details"
+    },
+    {
+      "label": "TUNE · Tekken 8 event",
+      "href": "https://tune.kr/tekken8"
+    }
+  ]
+}
+];
 
 export const publishedNews = [...news].sort((a,b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id));
 export const getNews = (id: string) => publishedNews.find(article => article.id === id);
