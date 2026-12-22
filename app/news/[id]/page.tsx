@@ -74,6 +74,9 @@ export default async function NewsDetail({ params }: Props) {
           <p className="text-xs font-bold uppercase tracking-[.12em] text-stone-700">KULT · {article.category} · <time dateTime={article.publishedAt}>{article.publishedAt}</time></p>
           <h1 className="mt-4 font-serif text-3xl leading-tight sm:text-5xl">{article.title}</h1>
           <p className="mt-4 text-lg leading-7 text-stone-700">{article.deck}</p>
+          <a href="#korean-edition" lang="ko" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+            한국어 본문으로 이동
+          </a>
         </header>
         {!article.figures?.length && !article.sectionHeadings && productNotes}
         <div className="space-y-5 text-base leading-7 sm:text-lg sm:leading-8">
@@ -102,7 +105,7 @@ export default async function NewsDetail({ params }: Props) {
         {article.figures?.length || article.sectionHeadings ? productNotes : null}
         <details lang="ko" className="my-8 border-y border-[#e6dfd3] py-3">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">한국어로 읽기</summary>
-          <h2 className="mt-4 text-xl font-semibold">{article.korean.title}</h2>
+          <h2 id="korean-edition" className="mt-4 text-xl font-semibold">{article.korean.title}</h2>
           <div className="my-4 space-y-4 leading-7">{article.korean.paragraphs.map((p, index) => (
             <Fragment key={p}>
               {article.sectionHeadings?.ko[index] && <h3 className="mt-7 font-semibold">{article.sectionHeadings.ko[index]}</h3>}
