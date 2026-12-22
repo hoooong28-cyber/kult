@@ -47,6 +47,7 @@ export default async function NewsDetail({ params }: Props) {
     inLanguage: 'en',
     datePublished: article.publishedAt,
     publisher: { '@type': 'Organization', name: 'KULT', url: siteUrl },
+    ...(article.author ? { author: { '@type': 'Organization', name: article.author, url: siteUrl } } : {}),
     ...(article.figures?.length ? { image: article.figures.map(({ src }) => absoluteSiteUrl(src)) } : {}),
   };
   // Replace literal "<" so editorial text cannot terminate the JSON-LD script.
