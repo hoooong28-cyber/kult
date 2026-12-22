@@ -13,6 +13,7 @@ export type NewsFigure = {
 export type NewsArticle = {
   id: string;
   category: string;
+  author?: string;
   publishedAt: string;
   title: string;
   deck: string;
@@ -433,6 +434,152 @@ const news: NewsArticle[] = [{
     {
       "label": "TUNE · Tekken 8 event",
       "href": "https://tune.kr/tekken8"
+    }
+  ]
+},
+{
+  "id": "bamboo-porcelain-seoul",
+  "category": "Design",
+  "publishedAt": "2026-12-22",
+  "title": "When Bamboo Became Porcelain in Seoul",
+  "deck": "Five objects in the National Museum of Korea’s free bamboo exhibition reveal how Joseon ceramicists turned a plant into pattern, texture and everyday design. See them through January 31.",
+  "author": "KULT",
+  "paragraphs": [
+    "An old jar fragment found in Gwancheol-dong, a neighborhood in central Seoul, carries a tiny grove of blue bamboo and plum blossoms. The artist adapted the stems to the widening shoulder of the vessel. Centuries later, the fragment is part of a sixteen-object exhibition at the National Museum of Korea in Yongsan, on view until January 31, 2027.",
+    "Bamboo stays green in winter. In Joseon culture, it also stood for integrity and steadfastness. That made it a meaningful subject for a ceramicist, but the museum’s selection is just as interesting as a study in how one motif changes with the object it inhabits.",
+    "A seventeenth-century flattened porcelain flask trades the blue of earlier ceramics for iron-brown brushwork. Compare the isolated leaves on its round face with the dense pattern of the earlier jar. The vessel has become a surface for a painting rather than merely the carrier of a repeated motif.",
+    "A brush holder decorated in blue gives bamboo a different scale. Its vertical form suits the stems, and the decoration leaves room for the white surface. A second brush holder, modeled as a segment of bamboo rather than simply decorated with it, makes the plant part of the object itself.",
+    "The second holder's raised decoration is quiet enough that the shape does much of the work. Look for the ring around its middle: it marks a joint in the imagined stalk and divides the surface visually.",
+    "The idea moves from the desk to the table with this blue-and-white bottle. A small branch-like opening rises from its stepped body. The most compelling part of the exhibition is this progression from a plant painted on porcelain to a plant that determines the silhouette of porcelain.",
+    "Find the show in the permanent galleries, on the third floor in the Buncheong and White Porcelain Gallery. Unlike ticketed special exhibitions, this one is free and does not require a separate reservation. It is an easy stop if you are already planning to visit the museum in Yongsan. Start with the jar fragment, then look for the vessels where the bamboo is no longer only a picture."
+  ],
+  "korean": {
+    "title": "대나무가 조선백자의 형태가 되기까지",
+    "paragraphs": [
+      "서울 관철동에서 발견된 항아리 조각에는 푸른 대나무와 매화가 촘촘하게 그려져 있다. 국립중앙박물관은 이 조각을 포함한 16점의 도자를 2027년 1월 31일까지 선보인다.",
+      "사철 푸른 대나무는 조선에서 지조와 절개를 상징했다. 이번 전시에서는 하나의 소재가 도자기마다 어떻게 달라지는지 살펴볼 수 있다.",
+      "17세기 철화 편병은 청화 대신 갈색 철화 안료로 대나무를 그렸다. 항아리 조각의 빼곡한 문양과 대비되는 잎의 구성이 흥미롭다.",
+      "청화 필통은 세로로 뻗은 가지를 백자 표면에 담았다. 다른 필통에서는 대나무 마디 자체가 물건의 형태가 된다.",
+      "가운데 마디가 도드라진 필통은 그림이 아닌 입체적인 형태를 통해 대나무를 표현한다.",
+      "대나무 모양의 병까지 보면 문양이었던 대나무가 물건의 실루엣을 만드는 과정을 확인할 수 있다.",
+      "국립중앙박물관 상설전시관 3층 분청사기·백자실에서 별도 예약 없이 무료로 관람할 수 있다."
+    ]
+  },
+  "sectionHeadings": {
+    "en": {
+      "2": "From blue to iron brown",
+      "3": "From painted stem to sculpted joint",
+      "5": "When the plant shapes the vessel",
+      "6": "Visit in Seoul"
+    },
+    "ko": {
+      "2": "청화와 철화",
+      "3": "그림에서 형태로",
+      "5": "병의 형태가 된 대나무",
+      "6": "관람 안내"
+    }
+  },
+  "productNote": "National Museum of Korea (국립중앙박물관), 137 Seobinggo-ro, Yongsan-gu, Seoul. Free, no separate reservation; through January 31, 2027. Museum opening: 9:30–17:30 Mon/Tue/Thu/Fri/Sun, 9:30–21:00 Wed/Sat; last admission 30 minutes before closing. Closed January 1. Checked December 22, 2026.",
+  "links": [
+    {
+      "label": "Official exhibition and object list (Korean)",
+      "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0202010000.do?exhiSpThemId=3588283&listType=list&menuId=specialGallery&schM=view"
+    },
+    {
+      "label": "Visitor hours and directions (English)",
+      "href": "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+    }
+  ],
+  "sources": [
+    {
+      "label": "National Museum of Korea · Bamboo exhibition and 16-object checklist",
+      "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0202010000.do?exhiSpThemId=3588283&listType=list&menuId=specialGallery&schM=view"
+    },
+    {
+      "label": "National Museum of Korea · Visitor information",
+      "href": "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+    }
+  ],
+  "figures": [
+    {
+      "afterParagraph": 0,
+      "src": "/news/bamboo-porcelain-seoul/16759.webp",
+      "width": 950,
+      "height": 633,
+      "alt": "Blue and white porcelain jar fragment with overlapping bamboo and plum branches",
+      "caption": "Jar fragment, late 15th to early 16th century (Sinsu 3225).",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=16759&schM=view"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 2,
+      "src": "/news/bamboo-porcelain-seoul/136026.webp",
+      "width": 633,
+      "height": 950,
+      "alt": "Flattened white porcelain flask painted with brown bamboo leaves",
+      "caption": "Iron-painted bamboo flask, 17th century (Dongwon 211).",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=136026&schM=view"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 3,
+      "src": "/news/bamboo-porcelain-seoul/193213.webp",
+      "width": 633,
+      "height": 950,
+      "alt": "Cylindrical white porcelain brush holder with blue bamboo and plum painting",
+      "caption": "Brush holder painted with bamboo and plum (Dongwon 194).",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=193213&schM=view"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 4,
+      "src": "/news/bamboo-porcelain-seoul/106398.webp",
+      "width": 713,
+      "height": 950,
+      "alt": "White porcelain brush holder modeled with bamboo joints and raised decoration",
+      "caption": "Brush holder shaped as bamboo (Dongwon 192).",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=106398&schM=view"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 5,
+      "src": "/news/bamboo-porcelain-seoul/160641.webp",
+      "width": 633,
+      "height": 950,
+      "alt": "Blue and white bamboo-shaped porcelain bottle with raised blue leaves and a narrow spout",
+      "caption": "Bamboo-shaped porcelain bottle (Bongwan 10807).",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=160641&schM=view"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
     }
   ]
 }
