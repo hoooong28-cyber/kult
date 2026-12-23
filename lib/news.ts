@@ -582,6 +582,146 @@ const news: NewsArticle[] = [{
       }
     }
   ]
+},
+{
+  "id": "yi-insang-seoul",
+  "category": "Culture",
+  "author": "KULT",
+  "publishedAt": "2026-12-23",
+  "title": "Yi Insang: Three Landscapes, One Winter in Seoul",
+  "deck": "A snow-covered pine painting is on view through December 28 at the National Museum of Korea. Two more works take its place in a rotating exhibition through March 14.",
+  "paragraphs": [
+    "Snow in Yi Insang’s painting is not a white brushstroke. It is the paper left visible against thin washes of ink. Two pine trees rise above angular rocks, one straight and one bending across the other. At Seoul’s National Museum of Korea, this eighteenth-century hanging scroll is on view only until December 28, 2026, before the next landscape takes its place.",
+    "Yi Insang (1710–1760) was both a calligrapher and a painter. His approach belongs to muninhwa, Korea’s literati painting tradition, in which the character of a subject matters more than an exact likeness. Look at the almost dry lines of the branches: the marks are sparse, yet the weight of each tree remains legible.",
+    "On December 29, Trees and Rocks (1738) replaces Pine Trees in Snow. Here the branches are set against rock formations rather than falling snow. The museum identifies the tree and stone as recurring symbols of endurance in Yi’s work. The shift from pale expanses to dark clustered marks makes the same subjects feel entirely different.",
+    "From January 29, the featured painting is Guryongyeon (1752). Yi had visited Mount Geumgang in 1737; fifteen years later he painted the waterfall from recollection. The distant water is described with remarkably little ink. Instead of filling in the landscape, he leaves the vertical movement to the visitor’s eye.",
+    "That is the point of seeing the three works as a sequence rather than expecting them to hang together. A pine, a rock, and a waterfall are all familiar objects. In Yi’s hands, each becomes a different exercise in how little a painting needs to say.",
+    "The exhibition Rediscovering Yi Insang runs through March 14, 2027, in part of Calligraphy and Painting Gallery 1 (Room 202-1) on the second floor of the permanent museum. The three featured landscapes rotate: Pine Trees in Snow through December 28; Trees and Rocks, December 29–January 28; Guryongyeon, January 29–March 14. The museum is closed January 1. Check its calendar before traveling."
+  ],
+  "korean": {
+    "title": "이인상, 서울에서 만나는 겨울의 세 풍경",
+    "paragraphs": [
+      "이인상이 그린 눈은 흰 물감이 아니다. 옅게 먹을 입힌 종이 위에 칠하지 않은 자리가 눈이 된다. 바위 위로 곧게 선 소나무와 크게 휘어진 소나무 한 그루가 교차한다. 국립중앙박물관에서 이 작품을 만날 수 있는 기간은 2026년 12월 28일까지다.",
+      "이인상(1710–1760)은 글씨와 그림을 모두 남긴 문인화가다. 문인화는 대상을 닮게 그리는 것보다 그 본질을 드러내는 데 중점을 둔다. 잔가지의 마른 듯한 필선은 소나무의 무게를 간결하게 전달한다.",
+      "12월 29일에는 1738년에 그린 <수석도>로 작품이 바뀐다. 눈 대신 나무 옆 바위의 형태와 짙은 먹의 흔적이 눈에 들어온다. 박물관은 나무와 바위를 변함없는 정신을 나타내는 소재로 설명한다.",
+      "1월 29일부터는 1752년작 <구룡연>을 만날 수 있다. 이인상은 1737년 금강산을 다녀온 기억을 15년이 지나 그림에 담았다. 폭포의 형태를 상세히 재현하기보다 옅은 먹과 여백에 그 움직임을 맡겼다.",
+      "세 작품은 동시에 걸리지 않는다. 소나무, 바위, 폭포라는 친숙한 소재를 각기 다른 필선과 여백으로 풀어냈다는 점에서 교체 일정에 맞춰 보는 재미가 있다.",
+      "전시는 2027년 3월 14일까지 국립중앙박물관 상설전시관 2층 서화1실(202-1호) 일부에서 진행된다. <설송도>는 12월 28일까지, <수석도>는 12월 29일부터 1월 28일까지, <구룡연>은 1월 29일부터 3월 14일까지 전시된다. 1월 1일은 휴관이다."
+    ]
+  },
+  "sectionHeadings": {
+    "en": {
+      "1": "A painter who wrote with ink",
+      "2": "December 29: trees and rocks",
+      "3": "January 29: a waterfall remembered",
+      "5": "Plan your visit"
+    },
+    "ko": {
+      "1": "붓으로 글을 쓰듯",
+      "2": "12월 29일, 나무와 바위",
+      "3": "1월 29일, 기억으로 그린 폭포",
+      "5": "관람 안내"
+    }
+  },
+  "productNote": "National Museum of Korea (국립중앙박물관), 137 Seobinggo-ro, Yongsan-gu, Seoul. Permanent galleries are free; paid special exhibitions are separate. Take Line 4 or the Gyeongui–Jungang Line to Ichon Station. Exit 2 is about 150 m from the museum toward Yongsan Family Park; the underground Museum Nadeulgil is also available. Museum hours: 09:30–17:30 Mon/Tue/Thu/Fri/Sun, 09:30–21:00 Wed/Sat, last entry 30 minutes before closing. Check the official holiday calendar. Details checked December 23, 2026.",
+  "links": [
+    {
+      "label": "Exhibition details (English)",
+      "href": "https://www.museum.go.kr/ENG/contents/E0202020000.do?exhiSpThemId=3888807&listType=list&menuId=current&schM=view"
+    },
+    {
+      "label": "Rotating works and dates (Korean)",
+      "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0202010000.do?exhiSpThemId=3888807&listType=list&menuId=current&schM=view"
+    },
+    {
+      "label": "Museum opening hours",
+      "href": "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+    },
+    {
+      "label": "Subway directions",
+      "href": "https://www.museum.go.kr/ENG/contents/E0105010000.do"
+    }
+  ],
+  "sources": [
+    {
+      "label": "National Museum of Korea · Exhibition announcement and rotation dates",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0701040000.do?arcId=24125&catCustomType=post&schM=view"
+    },
+    {
+      "label": "National Museum of Korea · Works and gallery checklist",
+      "href": "https://vcm.museum.go.kr/MUSEUM/contents/M0202010000.do?exhiSpThemId=3888807&listType=list&menuId=current&schM=view"
+    },
+    {
+      "label": "National Museum of Korea · Exhibition overview (English)",
+      "href": "https://www.museum.go.kr/ENG/contents/E0202020000.do?exhiSpThemId=3888807&listType=list&menuId=current&schM=view"
+    }
+  ],
+  "figures": [
+    {
+      "afterParagraph": 0,
+      "src": "/news/yi-insang-seoul/1423.webp",
+      "width": 476,
+      "height": 1200,
+      "alt": "Mounted ink scroll depicting two snow-covered pine trees and angular rocks",
+      "caption": "Pine Trees in Snow (Seolsongdo), eighteenth century, ink on paper (Deoksu 5539). On view through December 28.",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1423&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 1,
+      "src": "/news/yi-insang-seoul/5929.webp",
+      "width": 960,
+      "height": 1200,
+      "alt": "Museum collection photograph of Yi Insang in a white robe and dark cap",
+      "caption": "Portrait of Yi Insang, unidentified artist, eighteenth century (Dongwon 2719). Museum archival photograph.",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=5929&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 2,
+      "src": "/news/yi-insang-seoul/4420.webp",
+      "width": 617,
+      "height": 1200,
+      "alt": "Ink painting of a pine and dark clustered rocks on a light paper ground",
+      "caption": "Trees and Rocks (Suseokdo), 1738 (Deoksu 2424). Featured December 29–January 28.",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4420&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 3,
+      "src": "/news/yi-insang-seoul/1084.webp",
+      "width": 593,
+      "height": 1200,
+      "alt": "Pale ink landscape depicting a waterfall between rocky cliffs",
+      "caption": "Guryongyeon, 1752 (Deoksu 1936). Featured January 29–March 14.",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1084&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1 · attribution",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    }
+  ]
 }
 ];
 
