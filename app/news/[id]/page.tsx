@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Fragment } from 'react';
+import NewsShareButton from '@/components/NewsShareButton';
 import { notFound } from 'next/navigation';
 import { getNews, publishedNews } from '@/lib/news';
 import { absoluteSiteUrl, siteUrl } from '@/lib/site-url';
@@ -75,6 +76,7 @@ export default async function NewsDetail({ params }: Props) {
           <p className="text-xs font-bold uppercase tracking-[.12em] text-stone-700">KULT · {article.category} · <time dateTime={article.publishedAt}>{article.publishedAt}</time></p>
           <h1 className="mt-4 font-serif text-3xl leading-tight sm:text-5xl">{article.title}</h1>
           <p className="mt-4 text-lg leading-7 text-stone-700">{article.deck}</p>
+          <NewsShareButton title={article.title} url={url} />
         </header>
         {!article.figures?.length && !article.sectionHeadings && productNotes}
         <div className="space-y-5 text-base leading-7 sm:text-lg sm:leading-8">
