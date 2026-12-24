@@ -108,6 +108,19 @@ export default async function NewsDetail({ params }: Props) {
             <Fragment key={p}>
               {article.sectionHeadings?.ko[index] && <h3 className="mt-7 font-semibold">{article.sectionHeadings.ko[index]}</h3>}
               <p>{p}</p>
+              {article.korean.figures?.filter((figure) => figure.afterParagraph === index).map((figure) => (
+                <figure key={figure.src} className="my-8 space-y-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height}
+                    loading="lazy" decoding="async" className="block h-auto w-full rounded-lg" />
+                  <figcaption className="space-y-1 text-sm leading-6 text-stone-700">
+                    <p>{figure.caption}</p>
+                    <p>출처: <a href={figure.credit.href} className="underline underline-offset-4">{figure.credit.label}</a>
+                      {figure.license && <> · <a href={figure.license.href} className="underline underline-offset-4">{figure.license.label}</a></>}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
             </Fragment>
           ))}</div>
         </details>
