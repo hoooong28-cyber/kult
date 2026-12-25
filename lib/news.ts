@@ -825,6 +825,219 @@ const news: NewsArticle[] = [{
       "href": "https://english.seoul.go.kr/copyright-policy/"
     }
   ]
+},
+{
+  "id": "korea-year-of-the-sheep-2027",
+  "category": "Culture",
+  "author": "KULT",
+  "publishedAt": "2026-12-25",
+  "title": "Korea’s Year of the Sheep: From Bronze Guardians to Plush Merch",
+  "deck": "Ganadi and MUZIK TIGER are getting ready for 2027. A Seoul exhibition offers a different way to look at the animal behind their new designs.",
+  "coverLabel": "2027 · THE YEAR OF THE SHEEP",
+  "paragraphs": [
+    "In Korea, a tiger is dressing as a sheep for the New Year, and the white dog Ganadi will follow with a sheep-shaped pouch. Neither is a surprise once you know the calendar: Korea is getting ready for Jeongmi (정미년), the Year of the Sheep in the traditional sexagenary cycle. But look at a little bronze guardian from Unified Silla and the warm, woolly mascot becomes something entirely different.",
+    "The sheep is the eighth animal of the twelve-branch zodiac. Animal signs once marked directions and hours as well as years. In the Gyeongju National Museum’s collection, a bronze sheep figure with folded arms stands on a small base. A group of nine clay figures, which also includes the sheep, wears everyday-looking robes. These figures belong to a much older visual language of guardians, not cute pets.",
+    "A set of stone reliefs from Gyeongju, probably used at the base of a pagoda, includes the sheep alongside several other zodiac animals. Their worn surfaces show how the idea of a guardian could be carried from a small object to architectural decoration. The museum notes that the historical category yang (羊) included goat-like animals as well as sheep; Korea’s old images do not always resemble the rounded woolly animal of a modern keyring.",
+    "The contrast is the subject of the National Folk Museum of Korea’s winter exhibition, open in Seoul through March 1, 2027. Its 104 objects explore imagined animals, sheep in everyday life, and material cultures around the world. The museum lists a sheep guardian painting, a work featuring the immortal Huang Chuping by Kim Hong-do, a winter jacket lined with wool and wool carpets. Our photographs here come from separate national museum collections to illustrate the historical motif; they are not photographs of that exhibition’s installation.",
+    "The same seasonal symbol now makes a rather different sort of design brief. MUZIK TIGER has turned its tiger Ddung-rang (뚱랑이) into a sheep for a knitting-themed shop in Hongdae, open until January 24. At the KT&G Sangsangmadang Design Square, red yarn and knitting are the theme of the space and new-year goods. Ganadi’s separate Kakao release is scheduled for December 29 at 10 a.m. KST, with a ₩13,000 drawstring pouch, ₩18,800 decorative object and ₩16,300 book cover. These are two independent brands, not a collaboration. Product availability and overseas delivery have not been confirmed.",
+    "Why use a sheep costume on a tiger or a dog instead of inventing a completely new animal? One interpretation is that a familiar face gives the seasonal theme an immediate identity while the texture, costume and useful objects make it new. The old bronze guardian and today’s character pouch are separated by centuries, but both make an intangible hope for the New Year into something visible."
+  ],
+  "korean": {
+    "title": "2027 양의 해, 청동 수호신에서 캐릭터 굿즈까지",
+    "paragraphs": [
+      "한국에서는 호랑이가 새해를 맞아 양으로 변신했다. 하얀 강아지 가나디도 양 모양 복조리 파우치를 선보일 예정이다. 2027년 정미년을 앞두고 생긴 변화다. 그런데 통일신라 시대의 작은 청동 양상을 들여다보면, 우리가 떠올리는 몽글몽글한 양의 모습과는 사뭇 다르다.",
+      "양은 십이지에서 여덟 번째 동물이다. 십이지는 해뿐만 아니라 시간과 방향을 나타내는 데에도 쓰였다. 국립경주박물관의 청동 양상은 작은 받침에 서서 팔짱을 끼고 있다. 양을 포함한 아홉 점의 소조 십이지상도 평복을 입은 사람의 모습이다. 귀여운 동물보다 수호신의 시각 언어에 가깝다.",
+      "경주의 십이지신상 둘레돌은 석탑 기단부에 쓰인 것으로 추정된다. 풍화된 석재에는 양을 비롯한 여러 동물상이 남아 있다. 작은 조각에서 건축의 장식까지 십이지의 상징을 옮겨 왔던 셈이다. 박물관의 설명에 따르면 옛 한자 양(羊)은 면양뿐 아니라 산양처럼 염소를 닮은 동물도 포괄했다. 오래된 그림과 조각의 양이 오늘날 키링의 복슬복슬한 양과 다른 이유를 보여준다.",
+      "서울 국립민속박물관에서는 2027년 3월 1일까지 특별전 《함께해, 양! -멀고도 가까운 양 이야기-》가 열린다. 104점의 자료로 상상 속의 양, 생활에 들어온 양, 세계의 양 문화를 살핀다. 십이지신도, 김홍도가 그린 신선 황초평, 양털을 댄 겨울 저고리와 양모 카펫 등이 전시 자료에 언급된다. 본문 사진은 역사적 모티브를 설명하기 위한 별도 국립박물관 소장품 사진으로, 해당 전시장 설치 모습은 아니다.",
+      "현대의 캐릭터 산업에서는 이 상징을 또 다른 방식으로 풀어낸다. 무직타이거는 뚱랑이를 양으로 변신시켜 홍대 KT&G 상상마당 디자인스퀘어에서 1월 24일까지 뜨개공방 팝업을 연다. 빨간 실과 뜨개질이 공간과 신년 굿즈를 연결한다. 가나디는 별도로 12월 29일 오전 10시 카카오에서 복조리 파우치(13,000원), 데코 오브제(18,800원), 북커버(16,300원)를 출시할 예정이다. 두 브랜드의 협업은 아니며 재고와 해외 배송은 확인되지 않았다.",
+      "호랑이나 강아지를 새 캐릭터로 바꾸기보다 익숙한 얼굴에 양의 모습을 입힌 점이 흥미롭다. 익숙한 IP가 명확한 정체성을 유지하면서 계절의 상징을 새로 보여줄 수 있기 때문이다. 수백 년 전 양의 수호신과 오늘날 양 모양 파우치 사이에는 큰 차이가 있지만, 새해에 바라는 마음을 눈에 보이는 물건에 담는다는 공통점도 있다."
+    ],
+    "figures": [
+      {
+        "afterParagraph": 0,
+        "src": "/news/korea-year-of-the-sheep-2027/bronze.webp",
+        "width": 669,
+        "height": 515,
+        "alt": "뿔과 팔짱을 낀 사람 몸이 결합된 청동 십이지 양상",
+        "caption": "통일신라 청동십이지상 양(경주 7534). 뿔이 있는 양의 머리와 사람의 몸이 결합했다.",
+        "credit": {
+          "label": "국립경주박물관",
+          "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=11&dvs_code=&mng_no=315&mode=V"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=11&dvs_code=&mng_no=315&mode=V"
+        }
+      },
+      {
+        "afterParagraph": 1,
+        "src": "/news/korea-year-of-the-sheep-2027/clay.webp",
+        "width": 669,
+        "height": 516,
+        "alt": "긴 옷을 입은 초록빛의 소조 십이지상 아홉 점",
+        "caption": "화곡리 출토 소조십이지상(경주 4489). 양상을 포함한 아홉 점이 남아 있다.",
+        "credit": {
+          "label": "국립경주박물관",
+          "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=17&dvs_code=&mng_no=242&mode=V"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=17&dvs_code=&mng_no=242&mode=V"
+        }
+      },
+      {
+        "afterParagraph": 2,
+        "src": "/news/korea-year-of-the-sheep-2027/stone.webp",
+        "width": 669,
+        "height": 515,
+        "alt": "야외에 세워진 십이지신상 둘레돌 다섯 점",
+        "caption": "양을 포함한 십이지신상 둘레돌 다섯 점(경주 236). 석탑 기단부에 쓰인 것으로 추정된다.",
+        "credit": {
+          "label": "국립경주박물관",
+          "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0402.html?dvs_code=c020113&mng_no=321&mode=V"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0402.html?dvs_code=c020113&mng_no=321&mode=V"
+        }
+      },
+      {
+        "afterParagraph": 3,
+        "src": "/news/korea-year-of-the-sheep-2027/painting.webp",
+        "width": 610,
+        "height": 1400,
+        "alt": "뿔 달린 짐승과 함께 걷는 신선을 그린 조선시대 비단 그림",
+        "caption": "김홍도의 신선도(덕수 1009) 중 한 폭. 뿔 달린 동물이 인물 곁을 따른다.",
+        "credit": {
+          "label": "국립중앙박물관",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=5802&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=5802&schM=view&searchId=search"
+        }
+      }
+    ]
+  },
+  "sectionHeadings": {
+    "en": {
+      "1": "Before the fluffy mascot",
+      "3": "A winter exhibition in Seoul",
+      "4": "From the calendar to the character shop"
+    },
+    "ko": {
+      "1": "복슬복슬한 마스코트 이전에",
+      "3": "서울에서 만나는 양의 이야기",
+      "4": "달력 속 상징이 굿즈로"
+    }
+  },
+  "productNote": "National Folk Museum of Korea, Special Exhibition Gallery 2 · Dec 8, 2026–Mar 1, 2027. Museum admission is free; check the official visitor information for seasonal hours and holiday closures. MUZIK TIGER’s separate Hongdae pop-up runs Dec 22–Jan 24, free entry, 11 a.m.–9 p.m. Ganadi’s online release is scheduled for Dec 29, 10 a.m. KST. Checked Dec 25, 2026.",
+  "figures": [
+    {
+      "afterParagraph": 0,
+      "src": "/news/korea-year-of-the-sheep-2027/bronze.webp",
+      "width": 669,
+      "height": 515,
+      "alt": "Bronze zodiac sheep with curved horns and folded arms",
+      "caption": "Unified Silla bronze zodiac sheep, Gyeongju 7534. The horns are unmistakable, but this guardian has a human body.",
+      "credit": {
+        "label": "Gyeongju National Museum",
+        "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=11&dvs_code=&mng_no=315&mode=V"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=11&dvs_code=&mng_no=315&mode=V"
+      }
+    },
+    {
+      "afterParagraph": 1,
+      "src": "/news/korea-year-of-the-sheep-2027/clay.webp",
+      "width": 669,
+      "height": 516,
+      "alt": "Nine greenish clay zodiac figures wearing long robes",
+      "caption": "Clay zodiac figures, Gyeongju 4489, from Hwagok-ri. Nine survive, including the sheep.",
+      "credit": {
+        "label": "Gyeongju National Museum",
+        "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=17&dvs_code=&mng_no=242&mode=V"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=17&dvs_code=&mng_no=242&mode=V"
+      }
+    },
+    {
+      "afterParagraph": 2,
+      "src": "/news/korea-year-of-the-sheep-2027/stone.webp",
+      "width": 669,
+      "height": 515,
+      "alt": "Five weathered stone zodiac reliefs set upright outdoors",
+      "caption": "Five surviving zodiac reliefs, including the sheep, Gyeongju 236; likely part of a stone pagoda base.",
+      "credit": {
+        "label": "Gyeongju National Museum",
+        "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0402.html?dvs_code=c020113&mng_no=321&mode=V"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0402.html?dvs_code=c020113&mng_no=321&mode=V"
+      }
+    },
+    {
+      "afterParagraph": 3,
+      "src": "/news/korea-year-of-the-sheep-2027/painting.webp",
+      "width": 610,
+      "height": 1400,
+      "alt": "Joseon silk painting of an immortal walking with a horned goat-like animal",
+      "caption": "A panel of Kim Hong-do’s Immortals, Deoksu 1009. The horned animal stands beside the traveler.",
+      "credit": {
+        "label": "National Museum of Korea",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=5802&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=5802&schM=view&searchId=search"
+      }
+    }
+  ],
+  "links": [
+    {
+      "label": "National Folk Museum · visitor information",
+      "href": "https://nfm.go.kr/home/subIndex/1239.do"
+    },
+    {
+      "label": "MUZIK TIGER · Hongdae pop-up programme",
+      "href": "https://sangsangmadang.com/display/detail/3228"
+    },
+    {
+      "label": "Ganadi · Kakao New Year goods preview",
+      "href": "https://e.kakao.com/goods/20?t_obj=ongoing_goods_detail"
+    }
+  ],
+  "sources": [
+    {
+      "label": "National Folk Museum · exhibition and object list",
+      "href": "https://www.nfm.go.kr/user/planexhibition/home/20/selectPlanExhibitionNView.do?planExhibitionIdx=1643"
+    },
+    {
+      "label": "Gyeongju National Museum · historical sheep exhibition, 2015",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0601000000.do?arcId=10552&catCustomType=united&catId=128&cp=27&schM=view"
+    },
+    {
+      "label": "Gyeongju National Museum · bronze, clay and stone collections (KOGL Type 1)",
+      "href": "https://gyeongju.museum.go.kr/kor/html/sub04/0406.html?GotoPage=11&dvs_code=&mng_no=315&mode=V"
+    },
+    {
+      "label": "National Museum of Korea · Immortals collection (KOGL Type 1)",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=5802&schM=view&searchId=search"
+    },
+    {
+      "label": "KT&G Sangsangmadang · current MUZIK TIGER exhibition",
+      "href": "https://sangsangmadang.com/display/detail/3228"
+    },
+    {
+      "label": "Kakao Emoticon Shop · Ganadi New Year release",
+      "href": "https://e.kakao.com/goods/20?t_obj=ongoing_goods_detail"
+    }
+  ]
 }
 ];
 
