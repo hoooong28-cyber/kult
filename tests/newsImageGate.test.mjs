@@ -40,3 +40,30 @@ test('missing files, SVG and bad credits or body placements fail', async () => {
   assert.match(result,/HTTPS source credit/);
   assert.match(result,/placement outside/);
 });
+
+test('explicit Korean edition cannot silently omit photos', async () => {
+  const a = clone();
+  a.korean.figures = [];
+  const result = await errors(a);
+  assert.match(result, /\[ko\]: at least 3/);
+  assert.doesNotMatch(result, /\[en\]/);
+});
+test('Korean figure file, source and placement are independently checked', async () => {
+  const a = clone();
+  a.korean.figures = structuredClone(a.figures);
+  a.korean.figures[0].src = '/news/gentle-monster-intelligent-eyewear/missing.webp';
+  a.korean.figures[1].credit.href = 'javascript:alert(1)';
+  a.korean.figures[2].afterParagraph = 100;
+  const result = await errors(a);
+  assert.match(result, /\[ko\].*missing or unreadable/);
+  assert.match(result, /\[ko\].*HTTPS source credit/);
+  assert.match(result, /\[ko\].*placement outside/);
+  assert.doesNotMatch(result, /\[en\]/);
+});
+test('same images across languages are allowed; duplicate within Korean is not', async () => {
+  const a = clone();
+  a.korean.figures = structuredClone(a.figures);
+  assert.equal(await errors(a), '');
+  a.korean.figures.push({...a.korean.figures[0]});
+  assert.match(await errors(a), /\[ko\].*duplicate photo content/);
+});

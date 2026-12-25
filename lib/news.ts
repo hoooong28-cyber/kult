@@ -18,7 +18,7 @@ export type NewsArticle = {
   title: string;
   deck: string;
   paragraphs: string[];
-  korean: { title: string; paragraphs: string[] };
+  korean: { title: string; paragraphs: string[]; figures?: NewsFigure[] };
   sectionHeadings?: { en: Record<number, string>; ko: Record<number, string> };
   productNote: string;
   coverLabel?: string;
@@ -621,6 +621,208 @@ const news: NewsArticle[] = [{
         "label": "KOGL Type 1 · attribution",
         "href": "https://www.kogl.or.kr/info/licenseType1.do"
       }
+    }
+  ]
+},
+{
+  "id": "seoul-on-ice-hechi",
+  "category": "Places",
+  "author": "KULT",
+  "publishedAt": "2026-12-24",
+  "title": "Seoul on Ice: A ₩1,000 Christmas with Hechi",
+  "deck": "A pink character shop, a rotating strawberry market and skating until 1 a.m. on Christmas Eve make Seoul Plaza a winter stop even without skates.",
+  "paragraphs": [
+    "The most unexpected colour at Seoul Plaza this Christmas is pink. In official photographs of this season’s rink, a giant pink Hechi stands inside a shop beside the ice, surrounded by plush goods and accessories. Seoul’s familiar public skating ground is trying something closer to a seasonal retail experience: a space where visitors can take home a small piece of the city.",
+    "The city calls the new rink identity SEOUL ON ICE. Its mascot appears throughout the pink-and-turquoise site, and a first-time Hechi shop brings together roughly 60 items across Hechi and the Soul Friends. The collection is not limited to one commemorative object: the shelves show bags, plush products and boxed figures.",
+    "Hechi is a modern interpretation of the mythical guardian figure associated with Seoul. Here it gives an outdoor leisure venue a recognizable character without making skating a prerequisite. The shop, café and market can all be visited without a skating ticket.",
+    "At the Strawberry Ice Market, the fruit is an attraction in its own right. Seoul’s December 16 guide specifies Wanju’s Seolhyang strawberries, jam and gelato through December 25; Gongju’s Vita Berry strawberries, cupcakes and fondue follow December 26–January 2. At 11 a.m. to 9 p.m., the market offers a reason to come back even when the skating session is sold out.",
+    "Next door, Seoul Moonlight Yuja Latte and Snow White Chocolate sit alongside Korean winter staples such as steamed buns and fish cake with broth-soaked rice cakes. A city-specific drink, a regional ingredient and a character souvenir give three different ways of experiencing the same plaza.",
+    "Tonight, December 24, the rink is scheduled to stay open until 1 a.m. on Christmas morning. Snow bubbles are planned for December 24 and 25; the December 31 countdown will link Seoul Plaza with Bosingak, Gwanghwamun and DDP. Check the operator’s notices before visiting because outdoor conditions can affect opening.",
+    "Skating costs ₩1,000 for one hour, including skates, a helmet and knee pads. The season runs until February 9, 2027. Seoul’s city guide lists 300 advance and 300 walk-up places per session; the latter are not a guarantee of availability. From City Hall Station, use Exit 5. For a winter evening in the city centre, a pair of skates is only one way to join in."
+  ],
+  "korean": {
+    "title": "서울 온 아이스, 천 원으로 만나는 해치의 크리스마스",
+    "paragraphs": [
+      "올해 크리스마스 서울광장에서 가장 눈에 띄는 색은 분홍색이다. 서울시가 공개한 사진 속에는 빙판 옆 매장에 커다란 해치가 서 있고, 그 주변을 봉제 인형과 소품들이 채운다. 도심의 익숙한 스케이트장이 이번에는 서울의 일부를 집으로 가져갈 수 있는 겨울 상점처럼 변했다.",
+      "서울시는 올해 스케이트장에 ‘SEOUL ON ICE’라는 이름을 붙였다. 분홍색과 청록색으로 꾸민 공간 곳곳에 해치가 등장한다. 처음 마련된 굿즈숍에는 해치와 소울프렌즈 상품 약 60종이 들어섰다. 사진 속에는 가방, 인형, 박스에 담긴 피규어가 나란히 보인다.",
+      "해치는 서울을 상징하는 수호 동물을 현대적으로 재해석한 캐릭터다. 이번에는 도심의 여가 공간을 하나의 브랜드처럼 연결하는 역할을 한다. 스케이트 이용권을 사지 않아도 굿즈숍, 카페, 딸기 마켓을 둘러볼 수 있다.",
+      "딸기 아이스마켓에서는 산지 자체가 콘텐츠가 된다. 서울시의 12월 16일 안내에 따르면 25일까지 완주 설향 딸기와 잼, 젤라토를, 26일부터 1월 2일까지는 공주 비타베리와 딸기 컵케이크, 퐁듀를 만날 수 있다. 운영 시간은 오전 11시부터 오후 9시까지다.",
+      "옆 매점과 카페에서는 호빵, 어묵과 물떡에 더해 서울 달빛 유자라떼와 스노우 화이트 초코를 선보인다. 한정 음료, 지역 식재료, 캐릭터 소품이 각기 다른 방식으로 광장의 겨울을 기억하게 한다.",
+      "오늘 12월 24일 스케이트장은 성탄절 오전 1시까지 운영 예정이다. 24일과 25일에는 스노우 버블이, 31일에는 보신각·광화문·DDP와 연결한 카운트다운이 예정돼 있다. 야외 시설이므로 방문 전 공식 운영 공지를 확인하자.",
+      "스케이트 이용료는 1시간 1,000원으로 신발과 헬멧, 무릎 보호대 대여를 포함한다. 2027년 2월 9일까지 운영한다. 서울시는 회차당 온라인 300명, 현장 300명분을 안내했지만 현장 잔여분은 달라진다. 시청역 5번 출구로 향하면 된다. 도심에서 겨울 저녁을 즐기는 데 스케이트는 필수 조건이 아니다."
+    ],
+    "figures": [
+      {
+        "afterParagraph": 0,
+        "src": "/news/seoul-on-ice-hechi/04.webp",
+        "width": 1200,
+        "height": 900,
+        "alt": "서울광장 해치와 소울프렌즈 분홍색 매장 내부",
+        "caption": "커다란 해치 조형물을 중심으로 캐릭터 상품이 진열되어 있다.",
+        "credit": {
+          "label": "Seoul Metropolitan Government · 2026",
+          "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img04.jpg"
+        },
+        "license": {
+          "label": "KOGL Type 1 · City News",
+          "href": "https://english.seoul.go.kr/copyright-policy/"
+        }
+      },
+      {
+        "afterParagraph": 1,
+        "src": "/news/seoul-on-ice-hechi/06.webp",
+        "width": 1200,
+        "height": 900,
+        "alt": "해치와 소울프렌즈 봉제 상품, 가방과 피규어 진열대",
+        "caption": "캐릭터를 담은 생활 소품과 피규어를 함께 만날 수 있다.",
+        "credit": {
+          "label": "Seoul Metropolitan Government · 2026",
+          "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img06.jpg"
+        },
+        "license": {
+          "label": "KOGL Type 1 · City News",
+          "href": "https://english.seoul.go.kr/copyright-policy/"
+        }
+      },
+      {
+        "afterParagraph": 3,
+        "src": "/news/seoul-on-ice-hechi/09.webp",
+        "width": 1200,
+        "height": 900,
+        "alt": "서울 로컬 마켓의 딸기를 든 해치 디스플레이",
+        "caption": "딸기 아이스마켓의 해치 캐릭터 장식.",
+        "credit": {
+          "label": "Seoul Metropolitan Government · 2026",
+          "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img09.jpg"
+        },
+        "license": {
+          "label": "KOGL Type 1 · City News",
+          "href": "https://english.seoul.go.kr/copyright-policy/"
+        }
+      },
+      {
+        "afterParagraph": 4,
+        "src": "/news/seoul-on-ice-hechi/01.webp",
+        "width": 1200,
+        "height": 900,
+        "alt": "크리스마스 장식이 있는 분홍색과 파란색 매점 입구",
+        "caption": "스케이트장 옆 삼공분식 역시 분홍색과 파란색을 활용했다.",
+        "credit": {
+          "label": "Seoul Metropolitan Government · 2026",
+          "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img01.jpg"
+        },
+        "license": {
+          "label": "KOGL Type 1 · City News",
+          "href": "https://english.seoul.go.kr/copyright-policy/"
+        }
+      }
+    ]
+  },
+  "sectionHeadings": {
+    "en": {
+      "1": "Hechi gets its own shop",
+      "3": "The strawberry season moves from region to region",
+      "5": "Christmas Eve until 1 a.m."
+    },
+    "ko": {
+      "1": "해치가 자신의 상점을 갖다",
+      "3": "산지에 따라 바뀌는 겨울 딸기",
+      "5": "성탄절 새벽 1시까지"
+    }
+  },
+  "productNote": "Seoul Plaza, outside Seoul City Hall · Dec 18, 2026–Feb 9, 2027. General skating sessions ₩1,000; shopping and food stalls do not require a skating ticket. Weather, opening hours and stock may change. Checked December 24, 2026.",
+  "figures": [
+    {
+      "afterParagraph": 0,
+      "src": "/news/seoul-on-ice-hechi/04.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Inside the pink Hechi and Soul Friends shop at Seoul Plaza",
+      "caption": "A full-size Hechi figure anchors the pink shop, surrounded by shelves of character goods.",
+      "credit": {
+        "label": "Seoul Metropolitan Government · 2026",
+        "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img04.jpg"
+      },
+      "license": {
+        "label": "KOGL Type 1 · City News",
+        "href": "https://english.seoul.go.kr/copyright-policy/"
+      }
+    },
+    {
+      "afterParagraph": 1,
+      "src": "/news/seoul-on-ice-hechi/06.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Shelves of Hechi and Soul Friends plush goods, bags and boxed figures",
+      "caption": "The shop pairs everyday accessories with the city mascot, instead of a single souvenir design.",
+      "credit": {
+        "label": "Seoul Metropolitan Government · 2026",
+        "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img06.jpg"
+      },
+      "license": {
+        "label": "KOGL Type 1 · City News",
+        "href": "https://english.seoul.go.kr/copyright-policy/"
+      }
+    },
+    {
+      "afterParagraph": 3,
+      "src": "/news/seoul-on-ice-hechi/09.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Hechi holding a strawberry in a display at Seoul Local Market",
+      "caption": "A strawberry display carries the same mascot into the seasonal market.",
+      "credit": {
+        "label": "Seoul Metropolitan Government · 2026",
+        "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img09.jpg"
+      },
+      "license": {
+        "label": "KOGL Type 1 · City News",
+        "href": "https://english.seoul.go.kr/copyright-policy/"
+      }
+    },
+    {
+      "afterParagraph": 4,
+      "src": "/news/seoul-on-ice-hechi/01.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Pink and blue snack bar at Seoul Plaza, with a Christmas garland at the entrance",
+      "caption": "Samgong Bunsik, the rink-side snack bar, uses the pink and blue palette seen across the plaza.",
+      "credit": {
+        "label": "Seoul Metropolitan Government · 2026",
+        "href": "https://english.seoul.go.kr/wp-content/uploads/2026/12/seoul-ice-rink-img01.jpg"
+      },
+      "license": {
+        "label": "KOGL Type 1 · City News",
+        "href": "https://english.seoul.go.kr/copyright-policy/"
+      }
+    }
+  ],
+  "links": [
+    {
+      "label": "Official rink schedule and ticket information",
+      "href": "https://seoulskate.kr/"
+    },
+    {
+      "label": "Seoul Winter Festival programme",
+      "href": "https://english.seoul.go.kr/2026-seoul-winter-festival/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Seoul Metropolitan Government · Christmas programme and official photos",
+      "href": "https://english.seoul.go.kr/seoul-plaza-ice-skating-rink-opens-december-18-bringing-a-white-christmas-and-new-years-celebrations-to-the-ice/"
+    },
+    {
+      "label": "Seoul city guide · schedule, strawberries and admission",
+      "href": "https://mediahub.seoul.go.kr/archives/2020384"
+    },
+    {
+      "label": "Seoul Metropolitan Government · rink redesign and city branding",
+      "href": "https://english.seoul.go.kr/skate-past-midnight-at-seoul-plaza-ice-skating-rink-to-open-on-december-18/"
+    },
+    {
+      "label": "Seoul Metropolitan Government · City News image reuse policy",
+      "href": "https://english.seoul.go.kr/copyright-policy/"
     }
   ]
 }

@@ -33,32 +33,39 @@ export async function validateNewsImages(articles, publicDir = join(root, 'publi
       exceptions.push(id);
       continue;
     }
-    const hashes = new Set(), paths = new Set();
-    if (figures.length < 3) errors.push(`${id}: at least 3 distinct body photos required`);
-    for (const [index, fig] of figures.entries()) {
-      const prefix = `${id}: figure ${index + 1}`;
-      // Only article-local raster assets; cover-only references and SVG graphics don't count.
-      const slugOk = /^[a-z0-9-]+$/.test(id);
-      const srcOk = slugOk && typeof fig.src === 'string' &&
-        fig.src.startsWith(`/news/${id}/`) &&
-        /^[a-zA-Z0-9_-]+\.(?:webp|jpe?g|png)$/i.test(fig.src.slice(`/news/${id}/`.length));
-      if (!srcOk) { errors.push(`${prefix}: expected an article-local raster photo`); continue; }
-      if (paths.has(fig.src)) errors.push(`${prefix}: duplicate photo path`);
-      paths.add(fig.src);
-      if (!Number.isInteger(fig.afterParagraph) || fig.afterParagraph < 0 || fig.afterParagraph >= paragraphs.length ||
-          fig.afterParagraph >= (article.korean?.paragraphs?.length ?? 0))
-        errors.push(`${prefix}: placement outside the English or Korean body`);
-      if (!Number.isInteger(fig.width) || !Number.isInteger(fig.height) || fig.width <= 0 || fig.height <= 0)
-        errors.push(`${prefix}: invalid photo dimensions`);
-      if (!nonempty(fig.alt) || !nonempty(fig.caption) || !nonempty(fig.credit?.label) || !isHttps(fig.credit?.href))
-        errors.push(`${prefix}: missing alt, caption or HTTPS source credit`);
-      try {
-        const bytes = await readFile(join(publicDir, fig.src.slice(1)));
-        if (!matchesRasterHeader(fig.src, bytes)) errors.push(`${prefix}: invalid raster header`);
-        const hash = digest(bytes);
-        if (hashes.has(hash)) errors.push(`${prefix}: duplicate photo content`);
-        hashes.add(hash);
-      } catch { errors.push(`${prefix}: local photo missing or unreadable`); }
+    // Match the actual two reading modes. Shared assets may appear once in
+    // each language, but each rendered edition must independently pass.
+    const editions = [
+      ['en', figures, paragraphs],
+      ['ko', article.korean?.figures ?? figures, article.korean?.paragraphs ?? []],
+    ];
+    for (const [locale, editionFigures, editionParagraphs] of editions) {
+      const hashes = new Set(), paths = new Set();
+      if (editionFigures.length < 3) errors.push(`${id} [${locale}]: at least 3 distinct body photos required`);
+      for (const [index, fig] of editionFigures.entries()) {
+        const prefix = `${id} [${locale}]: figure ${index + 1}`;
+        // Only article-local raster assets; cover-only references and SVG graphics don't count.
+        const slugOk = /^[a-z0-9-]+$/.test(id);
+        const srcOk = slugOk && typeof fig.src === 'string' &&
+          fig.src.startsWith(`/news/${id}/`) &&
+          /^[a-zA-Z0-9_-]+\.(?:webp|jpe?g|png)$/i.test(fig.src.slice(`/news/${id}/`.length));
+        if (!srcOk) { errors.push(`${prefix}: expected an article-local raster photo`); continue; }
+        if (paths.has(fig.src)) errors.push(`${prefix}: duplicate photo path`);
+        paths.add(fig.src);
+        if (!Number.isInteger(fig.afterParagraph) || fig.afterParagraph < 0 || fig.afterParagraph >= editionParagraphs.length)
+          errors.push(`${prefix}: placement outside the ${locale} body`);
+        if (!Number.isInteger(fig.width) || !Number.isInteger(fig.height) || fig.width <= 0 || fig.height <= 0)
+          errors.push(`${prefix}: invalid photo dimensions`);
+        if (!nonempty(fig.alt) || !nonempty(fig.caption) || !nonempty(fig.credit?.label) || !isHttps(fig.credit?.href))
+          errors.push(`${prefix}: missing alt, caption or HTTPS source credit`);
+        try {
+          const bytes = await readFile(join(publicDir, fig.src.slice(1)));
+          if (!matchesRasterHeader(fig.src, bytes)) errors.push(`${prefix}: invalid raster header`);
+          const hash = digest(bytes);
+          if (hashes.has(hash)) errors.push(`${prefix}: duplicate photo content`);
+          hashes.add(hash);
+        } catch { errors.push(`${prefix}: local photo missing or unreadable`); }
+      }
     }
   }
   return { errors, exceptions };
