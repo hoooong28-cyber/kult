@@ -108,7 +108,7 @@ export default async function NewsDetail({ params }: Props) {
             <Fragment key={p}>
               {article.sectionHeadings?.ko[index] && <h3 className="mt-7 font-semibold">{article.sectionHeadings.ko[index]}</h3>}
               <p>{p}</p>
-              {article.korean.figures?.filter((figure) => figure.afterParagraph === index).map((figure) => (
+              {(article.korean.figures ?? article.figures)?.filter((figure) => figure.afterParagraph === index).map((figure) => (
                 <figure key={figure.src} className="my-8 space-y-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height}
