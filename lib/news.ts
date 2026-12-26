@@ -1038,6 +1038,193 @@ const news: NewsArticle[] = [{
       "href": "https://e.kakao.com/goods/20?t_obj=ongoing_goods_detail"
     }
   ]
+},
+{
+  "id": "seoul-new-year-bell-2027",
+  "category": "Culture",
+  "author": "KULT",
+  "publishedAt": "2026-12-26",
+  "title": "Seoul’s New Year Bell: 33 Rings",
+  "deck": "Why Bosingak rings 33 times on December 31, where to see the original 1468 bell, and what to know about Seoul’s 2027 countdown.",
+  "paragraphs": [
+    "The bell that once sounded across old Seoul is not the bell you will hear on New Year’s Eve. The fifteenth-century bronze original now rests in the gardens of the National Museum of Korea in Yongsan. A different bell hangs at Bosingak in Jongno, where Seoul will welcome 2027 with 33 strikes at midnight.",
+    "The old bell was cast in 1468 for Wongaksa, a temple on the site of today’s Tapgol Park. By 1619 it had been moved to Bosingak. In an era before everyone carried a clock, it marked the rhythm of the walled capital: 33 strokes at dawn signalled the opening of the gates and 28 at night announced their closing.",
+    "Look closely at the bronze: raised horizontal bands frame the field of inscriptions, and two dragon heads form a loop at the crown. It measures 318 centimetres high and 228 centimetres across the mouth, according to the museum catalogue. The details make it easier to understand the scale of what was once a city-wide time signal.",
+    "After centuries of use, the old bell developed cracks. It was retired and is now displayed outdoors at the National Museum of Korea. The city had a new bell cast with public contributions; it arrived at Bosingak in August 1985 and first sounded the following day, on Liberation Day. Seeing the original and hearing its successor are two distinct experiences.",
+    "Seoul’s December 31 event is scheduled from 11:15 pm until 12:25 am on January 1 around Bosingak (54 Jong-ro). The city lists performances, a countdown, the ceremonial 33 strikes and a media-art show. The number carries an old morning ritual into the first minutes of a new year, rather than merely counting to midnight.",
+    "The practical detail is transport. The city plans to bypass Jonggak Station from 11 pm until the event ends, subject to crowd conditions. It directs departing visitors towards Anguk, Jongno 3-ga, Euljiro 1-ga or Gwanghwamun stations; selected Seoul subway lines are scheduled to run until 2 am. Check the official transport updates and your specific last train before leaving.",
+    "If you are visiting Seoul for New Year, the historic bell at the museum is worth seeing on another day. The contrast between a silent bronze object and a living ritual is the point: the city has changed its instrument, but kept the number that once opened its gates."
+  ],
+  "korean": {
+    "title": "보신각, 서울의 새해를 여는 33번의 종소리",
+    "paragraphs": [
+      "서울의 옛 도성에 울려 퍼졌던 종과 올해 제야의 종 행사에서 울릴 종은 서로 다르다. 15세기에 만들어진 보신각의 옛 종은 용산 국립중앙박물관 야외에 자리하고 있다. 종로 보신각에는 새 종이 걸려 있고, 서울은 이 종을 33번 울리며 2027년을 맞는다.",
+      "옛 보신각 종은 1468년, 지금의 탑골공원 자리에 있던 원각사를 위해 만들어졌다. 1619년 보신각으로 옮겨진 뒤에는 도성의 시간을 알렸다. 누구나 시계를 갖고 다니지 않던 시대, 새벽 33번의 종소리는 성문을 열고 저녁 28번은 성문을 닫는 신호였다.",
+      "종을 가까이 보면 몸체를 둘러싼 굵은 띠와 그 사이에 새겨진 글씨, 꼭대기의 두 용머리가 눈에 들어온다. 박물관 기록에 따르면 높이는 318cm, 입지름은 228cm다. 도성 전체에 시간을 알렸던 종의 크기가 실감나는 디테일이다.",
+      "오랜 세월이 흐르면서 옛 종에 균열이 발생해 더 이상 울릴 수 없게 됐다. 지금은 국립중앙박물관 야외 전시에서 만날 수 있다. 국민 성금으로 새롭게 주조한 종은 1985년 8월 보신각에 걸렸고, 이튿날 광복절에 첫 타종을 했다. 옛 종을 보는 것과 그 후속 종의 소리를 듣는 것은 서로 다른 경험이다.",
+      "올해 제야의 종 타종행사는 12월 31일 오후 11시 15분부터 1월 1일 오전 0시 25분까지 보신각 일대(종로 54)에서 열릴 예정이다. 공연과 카운트다운, 33회 타종, 미디어아트가 이어진다. 과거 새벽 도성의 문을 열던 숫자가 새해의 시작을 알리는 숫자로 남았다.",
+      "방문 전에는 교통을 확인하자. 서울시는 혼잡 상황에 따라 오후 11시부터 행사 종료까지 종각역 무정차 통과 및 출입구 통제를 안내하고 있다. 귀가할 때는 안국역, 종로3가역, 을지로입구역, 광화문역을 이용하도록 권고한다. 일부 지하철 노선은 새벽 2시까지 연장 운행 예정이지만 방문 전 실시간 교통 정보와 역별 막차를 확인해야 한다.",
+      "연말 서울을 방문한다면 다른 날 국립중앙박물관의 옛 종까지 함께 만나보는 것을 추천한다. 더 이상 울리지 않는 오래된 종과 여전히 이어지는 새해 의식. 도시의 종은 달라졌지만, 성문을 열던 숫자는 남았다."
+    ],
+    "figures": [
+      {
+        "afterParagraph": 0,
+        "src": "/news/seoul-new-year-bell-2027/old-bell.webp",
+        "width": 751,
+        "height": 1000,
+        "alt": "단청 지붕 아래에 놓인 옛 보신각 동종",
+        "caption": "1468년에 주조된 옛 보신각 종. 국립중앙박물관 소장품이며 현재 제야의 종 행사에 쓰이는 종이 아니다.",
+        "credit": {
+          "label": "국립중앙박물관 · 신수18240",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4325&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형 (출처표시)",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 2,
+        "src": "/news/seoul-new-year-bell-2027/inscription.webp",
+        "width": 1000,
+        "height": 751,
+        "alt": "옛 보신각 종의 글씨와 굵은 띠를 가까이 담은 사진",
+        "caption": "옛 보신각 종 몸체의 글씨와 띠. 동일 유물의 별도 디테일 사진.",
+        "credit": {
+          "label": "국립중앙박물관 · 신수18240",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4325&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형 (출처표시)",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 3,
+        "src": "/news/seoul-new-year-bell-2027/museum-pavilion.webp",
+        "width": 1000,
+        "height": 750,
+        "alt": "용산 국립중앙박물관 야외에 있는 옛 보신각 종의 전시 누각",
+        "caption": "용산 국립중앙박물관의 옛 종 야외 전시 누각. 12월 31일 행사는 이곳이 아닌 종로 보신각 일대에서 열린다.",
+        "credit": {
+          "label": "국립중앙박물관 · 신수18240",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4325&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형 (출처표시)",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      }
+    ]
+  },
+  "sectionHeadings": {
+    "en": {
+      "1": "01 / The city’s clock",
+      "3": "02 / Two different bells",
+      "4": "03 / December 31 in Jongno"
+    },
+    "ko": {
+      "1": "01 / 도성의 시계",
+      "3": "02 / 두 개의 보신각 종",
+      "4": "03 / 12월 31일, 종로"
+    }
+  },
+  "productNote": "New Year’s Eve · Bosingak, 54 Jong-ro, Jongno-gu, Seoul · Dec 31, 2026 23:15–Jan 1, 2027 00:25 KST. Transport plan subject to change. The museum’s historic bell is a separate attraction.",
+  "coverLabel": "SEOUL / NEW YEAR",
+  "figures": [
+    {
+      "afterParagraph": 0,
+      "src": "/news/seoul-new-year-bell-2027/old-bell.webp",
+      "width": 751,
+      "height": 1000,
+      "alt": "The historic bronze Bosingak bell beneath a painted pavilion roof",
+      "caption": "The original bell, cast in 1468, is preserved at the National Museum of Korea. It is not the bell used at the midnight ceremony.",
+      "credit": {
+        "label": "National Museum of Korea · Sinsu 18240",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4325&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1 (Attribution)",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 2,
+      "src": "/news/seoul-new-year-bell-2027/inscription.webp",
+      "width": 1000,
+      "height": 751,
+      "alt": "Close-up of incised inscriptions and raised bands on the old bronze bell",
+      "caption": "A close view of the bronze inscriptions and raised horizontal bands. The frame is a separate museum catalogue photograph of the same historic object.",
+      "credit": {
+        "label": "National Museum of Korea · Sinsu 18240",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4325&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1 (Attribution)",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 3,
+      "src": "/news/seoul-new-year-bell-2027/museum-pavilion.webp",
+      "width": 1000,
+      "height": 750,
+      "alt": "Outdoor pavilion housing the historic bell at the National Museum of Korea in Yongsan",
+      "caption": "The museum’s outdoor pavilion in Yongsan, where the retired bell is displayed. The December 31 ceremony takes place at Bosingak in Jongno, not here.",
+      "credit": {
+        "label": "National Museum of Korea · Sinsu 18240",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4325&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1 (Attribution)",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    }
+  ],
+  "links": [
+    {
+      "label": "New Year’s Eve · official event and transport",
+      "href": "https://www.seoul.go.kr/story/bell/mobile.html"
+    },
+    {
+      "label": "Seoul Winter Festival · English guide",
+      "href": "https://english.seoul.go.kr/2026-seoul-winter-festival/"
+    },
+    {
+      "label": "Bosingak Pavilion · Visit Seoul",
+      "href": "https://english.visitseoul.net/PalaceArea/Bosingak-Pavilion-Bell-Ringing-Ceremony/ENP001904"
+    },
+    {
+      "label": "Original bell · National Museum outdoor exhibit",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0201110000.do?outdoorId=870&schM=view"
+    }
+  ],
+  "sources": [
+    {
+      "label": "National Museum of Korea · collection record and photographs (KOGL Type 1)",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4325&schM=view&searchId=search"
+    },
+    {
+      "label": "National Museum of Korea · outdoor exhibit",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0201110000.do?outdoorId=870&schM=view"
+    },
+    {
+      "label": "Seoul Culture Portal · Bosingak history and replacement bell",
+      "href": "https://culture.seoul.go.kr/culture/main/contents.do?menuNo=200147"
+    },
+    {
+      "label": "Seoul Metropolitan Government · 2026 bell-ringing programme and transport",
+      "href": "https://www.seoul.go.kr/story/bell/mobile.html"
+    },
+    {
+      "label": "Seoul Winter Festival · English programme",
+      "href": "https://english.seoul.go.kr/2026-seoul-winter-festival/"
+    },
+    {
+      "label": "Visit Seoul · Bosingak Pavilion address",
+      "href": "https://english.visitseoul.net/PalaceArea/Bosingak-Pavilion-Bell-Ringing-Ceremony/ENP001904"
+    }
+  ]
 }
 ];
 
