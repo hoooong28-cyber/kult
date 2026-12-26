@@ -130,6 +130,9 @@ export default async function NewsDetail({ params }: Props) {
             <li key={href}><a className="inline-flex min-h-11 items-center text-sm underline underline-offset-4" href={href}>{label}</a></li>
           ))}</ul>
         </section>
+        <footer className="mt-8">
+          <a href="/news" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All news</a>
+        </footer>
       </article>
     </div>
   );
