@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { publishedNews } from '@/lib/news';
 
 export default function NewsCards({ home = false }: { home?: boolean }) {
+  const CardHeading = home ? 'h3' : 'h2';
   const articles = home ? publishedNews.slice(0, 3) : publishedNews;
   if (!articles.length) return null;
 
@@ -22,7 +23,7 @@ export default function NewsCards({ home = false }: { home?: boolean }) {
               <p className="text-xs font-bold uppercase tracking-[.12em] text-stone-700">
                 {article.category} · <time dateTime={article.publishedAt}>{article.publishedAt}</time>
               </p>
-              <h3 className="mt-3 font-serif text-xl leading-snug sm:text-2xl">{article.title}</h3>
+              <CardHeading className="mt-3 font-serif text-xl leading-snug sm:text-2xl">{article.title}</CardHeading>
               <p className="mt-3 text-sm leading-6 text-stone-700">{article.deck}</p>
               <p className="mt-4 text-sm font-semibold underline underline-offset-4">Read the story <span aria-hidden="true">→</span></p>
             </Link>
