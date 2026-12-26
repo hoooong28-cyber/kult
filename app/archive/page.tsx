@@ -3,7 +3,6 @@
 import { MapLink } from '@/components/Interaction';
 import React, { useState, useEffect } from 'react';
 import Header from '@/components/Header';
-import ReportModal from '@/components/ReportModal';
 import CreatePostModal from '@/components/CreatePostModal';
 import AuthModal from '@/components/AuthModal';
 import NaverImportPanel from '@/components/NaverImportPanel';
@@ -53,7 +52,6 @@ import {
 export default function ArchivePage() {
   const [importedCount, setImportedCount] = useState(0);
   const [activeTab, setActiveTab] = useState<'collections' | 'posts' | 'twins'>('collections');
-  const [isReportOpen, setIsReportOpen] = useState(false);
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
@@ -172,7 +170,7 @@ export default function ArchivePage() {
 
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100 flex flex-col font-sans selection:bg-amber-400 selection:text-stone-950 pb-28 md:pb-12">
-      <Header onOpenReport={() => setIsReportOpen(true)} onOpenAuth={() => setIsAuthOpen(true)} onOpenCreatePost={() => setIsCreatePostOpen(true)} />
+      <Header onOpenAuth={() => setIsAuthOpen(true)} onOpenCreatePost={() => setIsCreatePostOpen(true)} />
 
       {/* 1. ISSUE SUB-MASTHEAD BAR */}
       <div className="border-b border-stone-850 bg-stone-900/60 px-4 sm:px-8 py-2.5 backdrop-blur-sm">
@@ -964,7 +962,6 @@ export default function ArchivePage() {
       </main>
 
       {/* MODALS */}
-      <ReportModal isOpen={isReportOpen} onClose={() => setIsReportOpen(false)} />
       <CreatePostModal isOpen={isCreatePostOpen} onClose={() => setIsCreatePostOpen(false)} cafes={allCafes} />
       <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
 
