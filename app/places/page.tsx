@@ -6,7 +6,7 @@ import CafeCard from '@/components/CafeCard';
 import StoryCards from '@/components/StoryCards';
 import NewsCards from '@/components/NewsCards';
 import { stories } from '@/lib/stories';
-import { gazetteArea, groupGazettePlaces } from '@/lib/gazetteAreas.mjs';
+import { gazetteArea, groupGazettePlaces, matchesGazetteSearch } from '@/lib/gazetteAreas.mjs';
 import { track } from '@/lib/interactions';
 import NaverMap from '@/components/map/NaverMap';
 import ReportModal from '@/components/ReportModal';
@@ -43,8 +43,7 @@ export default function PlacesPage() {
       && (filters.noise_level !== 'quiet' || ['quiet', 'unknown'].includes(cafe.tags.noise_level))
       && (!filters.outlet_availability || [filters.outlet_availability, 'unknown'].includes(cafe.tags.outlet_availability))
       && (!filters.english_menu || cafe.tags.english_menu !== false)
-      && (!q || [cafe.name, cafe.name_local, cafe.address, cafe.neighborhood, cafe.notes, gazetteArea(cafe.neighborhood).label]
-        .some(value => value.toLowerCase().includes(q))));
+      && (!q || matchesGazetteSearch(cafe, q)));
   }, [allCafes, selectedNeighborhood, filters]);
   const showAreaIndex = selectedNeighborhood === 'all' && !filters.search_query?.trim();
   const visibleGroups = React.useMemo(() => groupGazettePlaces(filteredCafes), [filteredCafes]);
