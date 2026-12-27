@@ -1225,6 +1225,209 @@ const news: NewsArticle[] = [{
       "href": "https://english.visitseoul.net/PalaceArea/Bosingak-Pavilion-Bell-Ringing-Ceremony/ENP001904"
     }
   ]
+},
+{
+  "id": "seoul-room-of-quiet-contemplation",
+  "category": "Culture",
+  "author": "KULT",
+  "publishedAt": "2026-12-27",
+  "title": "Seoul’s Room of Quiet Contemplation After Dark",
+  "deck": "See two pensive bodhisattvas at the National Museum of Korea on a free Wednesday or Saturday evening visit. Start with the crowns.",
+  "paragraphs": [
+    "The National Museum of Korea gives two bronze figures a room of their own. Both sit with the right leg resting across the left knee, fingertips just brushing a cheek. In the dim light of Seoul’s Room of Quiet Contemplation, the quickest way to tell them apart is to look up at their crowns.",
+    "The two gilt bronzes date to the late sixth and early seventh centuries, during Korea’s Three Kingdoms period. On one, a little sun sits in the curve of a crescent moon. Below it, long ribbons cross the body and trail down past the knee.",
+    "The surprise is how little metal it took to hold all that detail. The museum puts the thickness of this hollow casting at just two to four millimetres.",
+    "On the other figure, three low curves trace the top of the head. The shoulders are bare. Follow the long, smooth line of the arm down to the lap and the bronze suddenly bunches up like cloth.",
+    "Look where the fabric drops over the seat. One fold curls back on itself, then another hangs straight down. Move your eyes between the two statues and the busiest part of the sculpture has shifted from the crown to the knees.",
+    "On Wednesday, December 30, the museum stays open until 9 p.m., with last admission at 8:30 p.m. The permanent galleries are free. From the main hall, head up to the second floor and follow the signs for 사유의 방 near the donated collections.",
+    "The museum at 137 Seobinggo-ro, Yongsan-gu, Seoul opens at 9:30 a.m. Regular closing time is 5:30 p.m., or 9 p.m. on Wednesdays and Saturdays. Last admission is 30 minutes before closing. The museum is closed on January 1, 2027."
+  ],
+  "korean": {
+    "title": "국립중앙박물관 사유의 방, 수요일 밤에 보는 두 반가사유상",
+    "paragraphs": [
+      "국립중앙박물관은 반가사유상 두 점을 위해 전시실 하나를 내줬다. 오른쪽 다리를 왼쪽 무릎에 걸치고 손끝을 뺨에 살짝 댄 자세까지 똑같다. 어둑한 사유의 방에서 두 불상을 구별하려면 머리 위의 관부터 보면 된다.",
+      "두 금동 반가사유상은 삼국시대인 6세기 후반과 7세기 전반에 만들어졌다. 한쪽은 초승달 안에 작은 해를 얹은 관을 썼다. 가슴 앞에서 엇갈린 옷자락이 무릎 아래까지 길게 흘러내린다.",
+      "이 많은 장식을 떠낸 청동의 두께가 의외다. 국립중앙박물관에 따르면 속을 비워 주조한 이 반가사유상의 두께는 2~4㎜에 불과하다.",
+      "다른 한 점은 관 위로 낮은 봉우리 세 개가 솟아 있다. 어깨는 훤히 드러나 있다. 매끈한 팔을 따라 무릎까지 내려오면 그제야 청동이 천처럼 구겨진다.",
+      "의자 아래로 늘어진 옷자락을 보면 한 겹은 안으로 말리고 그 옆의 한 겹은 곧게 떨어진다. 두 점을 번갈아 보면 가장 눈이 바쁜 곳이 머리 위에서 무릎 아래로 옮겨 간다.",
+      "12월 30일 수요일은 밤 9시까지 문을 연다. 입장 마감은 저녁 8시 30분. 상설전시관은 무료다. 으뜸홀에서 2층으로 올라가 기증관 쪽 사유의 방 표지를 따라가면 된다.",
+      "서울 용산구 서빙고로 137. 오전 9시 30분에 문을 열고 수·토요일은 밤 9시, 나머지 요일은 오후 5시 30분에 닫는다. 입장은 폐관 30분 전까지다. 2027년 1월 1일은 휴관한다."
+    ],
+    "figures": [
+      {
+        "afterParagraph": 0,
+        "src": "/news/seoul-room-of-quiet-contemplation/4358-1.webp",
+        "width": 900,
+        "height": 1199,
+        "alt": "높은 관을 쓰고 옷자락이 교차하는 금동 반가사유상",
+        "caption": "치켜든 손 아래로 옷자락이 엇갈린다.",
+        "credit": {
+          "label": "국립중앙박물관 · 본관2789",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4358&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 1,
+        "src": "/news/seoul-room-of-quiet-contemplation/4358-3.webp",
+        "width": 900,
+        "height": 1199,
+        "alt": "고개 숙인 반가사유상의 일월식보관",
+        "caption": "해와 초승달을 함께 새긴 일월식보관.",
+        "credit": {
+          "label": "국립중앙박물관 · 본관2789",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4358&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 3,
+        "src": "/news/seoul-room-of-quiet-contemplation/1256-1.webp",
+        "width": 900,
+        "height": 1199,
+        "alt": "봉우리 셋이 솟은 관을 쓰고 오른발을 왼쪽 무릎에 얹은 보살",
+        "caption": "낮은 관과 목걸이를 두른 두 번째 반가사유상.",
+        "credit": {
+          "label": "국립중앙박물관 · 덕수3312",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1256&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 4,
+        "src": "/news/seoul-room-of-quiet-contemplation/1256-4.webp",
+        "width": 900,
+        "height": 1199,
+        "alt": "의자 가장자리 아래로 겹겹이 늘어진 청동 옷주름",
+        "caption": "아래로 내린 다리 옆으로 옷주름이 겹친다.",
+        "credit": {
+          "label": "국립중앙박물관 · 덕수3312",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1256&schM=view&searchId=search"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      }
+    ]
+  },
+  "sectionHeadings": {
+    "en": {
+      "1": "01 / A sun inside a crescent",
+      "3": "02 / Bronze that folds like cloth",
+      "5": "03 / Evening hours in Yongsan"
+    },
+    "ko": {
+      "1": "01 / 초승달에 얹은 해",
+      "3": "02 / 천처럼 접힌 청동",
+      "5": "03 / 용산에서 야간 관람하기"
+    }
+  },
+  "productNote": "Permanent collection · 2F · Free admission · Visitor information checked December 27, 2026.",
+  "coverLabel": "SEOUL / MUSEUM",
+  "figures": [
+    {
+      "afterParagraph": 0,
+      "src": "/news/seoul-room-of-quiet-contemplation/4358-1.webp",
+      "width": 900,
+      "height": 1199,
+      "alt": "Seated bronze bodhisattva with a high crown and crossed drapery",
+      "caption": "Ribbons cross below the raised hand.",
+      "credit": {
+        "label": "National Museum of Korea · 본관2789",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4358&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 1,
+      "src": "/news/seoul-room-of-quiet-contemplation/4358-3.webp",
+      "width": 900,
+      "height": 1199,
+      "alt": "Close view of the elaborate crown above the bowed head",
+      "caption": "A sun and crescent give this crown its name, ilwolsik bogwan.",
+      "credit": {
+        "label": "National Museum of Korea · 본관2789",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4358&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 3,
+      "src": "/news/seoul-room-of-quiet-contemplation/1256-1.webp",
+      "width": 900,
+      "height": 1199,
+      "alt": "Gilt figure wearing a three-peaked crown, right ankle on left knee",
+      "caption": "The second figure wears a low crown and a necklace.",
+      "credit": {
+        "label": "National Museum of Korea · 덕수3312",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1256&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 4,
+      "src": "/news/seoul-room-of-quiet-contemplation/1256-4.webp",
+      "width": 900,
+      "height": 1199,
+      "alt": "Folds of a bronze skirt spilling over the edge of the seat",
+      "caption": "The skirt folds over the seat beside the hanging leg.",
+      "credit": {
+        "label": "National Museum of Korea · 덕수3312",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1256&schM=view&searchId=search"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    }
+  ],
+  "links": [
+    {
+      "label": "National Museum of Korea · Room of Quiet Contemplation",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0201070100.do?showHallId=631120&showroomCode=DM0075"
+    },
+    {
+      "label": "Museum hours, admission and closures",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do"
+    }
+  ],
+  "sources": [
+    {
+      "label": "National Museum of Korea · 본관2789",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=4358&schM=view&searchId=search"
+    },
+    {
+      "label": "National Museum of Korea · 덕수3312",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1256&schM=view&searchId=search"
+    },
+    {
+      "label": "National Museum of Korea · Room of Quiet Contemplation",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0201070100.do?showHallId=631120&showroomCode=DM0075"
+    },
+    {
+      "label": "Museum hours, admission and closures",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do"
+    }
+  ]
 }
 ];
 
