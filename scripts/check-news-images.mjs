@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import ts from 'typescript';
+import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -27,6 +28,9 @@ function matchesRasterHeader(src, b) {
 
 export async function validateNewsImages(articles, publicDir = join(root, 'public')) {
   const errors = [], exceptions = [];
+  // Decode each unique file once across both editions. Header checks alone
+  // accept truncated files that can show blank images in the browser.
+  const decodeResults = new Map();
   for (const article of articles) {
     const { id, figures = [], paragraphs = [] } = article;
     if (legacy.get(id) === digest(JSON.stringify(article))) {
@@ -62,6 +66,16 @@ export async function validateNewsImages(articles, publicDir = join(root, 'publi
           const bytes = await readFile(join(publicDir, fig.src.slice(1)));
           if (!matchesRasterHeader(fig.src, bytes)) errors.push(`${prefix}: invalid raster header`);
           const hash = digest(bytes);
+          if (!decodeResults.has(hash)) {
+            try {
+              // stats requires a complete pixel decode, not just metadata/header parsing.
+              await sharp(bytes, { failOn: 'warning' }).stats();
+              decodeResults.set(hash, true);
+            } catch {
+              decodeResults.set(hash, false);
+            }
+          }
+          if (!decodeResults.get(hash)) errors.push(`${prefix}: photo cannot be fully decoded`);
           if (hashes.has(hash)) errors.push(`${prefix}: duplicate photo content`);
           hashes.add(hash);
         } catch { errors.push(`${prefix}: local photo missing or unreadable`); }

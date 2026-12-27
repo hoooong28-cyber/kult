@@ -1,5 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, cp, writeFile, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { loadPublishedNews, validateNewsImages } from '../scripts/check-news-images.mjs';
 
 const articles = await loadPublishedNews();
@@ -66,4 +69,25 @@ test('same images across languages are allowed; duplicate within Korean is not',
   assert.equal(await errors(a), '');
   a.korean.figures.push({...a.korean.figures[0]});
   assert.match(await errors(a), /\[ko\].*duplicate photo content/);
+});
+
+
+test('a valid-looking raster header with corrupt or truncated pixels fails each edition', async () => {
+  const a = clone();
+  const dir = await mkdtemp(join(tmpdir(), 'kult-photo-decode-'));
+  try {
+    const articleDir = join(dir, 'news', a.id);
+    await mkdir(articleDir, { recursive: true });
+    await cp(new URL('../public/news/' + a.id, import.meta.url), articleDir, { recursive: true });
+    // This passes the old PNG signature check; there is no actual image data.
+    await writeFile(join(articleDir, 'truncated.png'), Buffer.from([137,80,78,71,13,10,26,10]));
+    a.figures[0].src = `/news/${a.id}/truncated.png`;
+    a.korean.figures = structuredClone(a.figures);
+    const result = (await validateNewsImages([a], dir)).errors.join('\n');
+    assert.match(result, /\[en\].*photo cannot be fully decoded/);
+    assert.match(result, /\[ko\].*photo cannot be fully decoded/);
+    assert.doesNotMatch(result, /invalid raster header|missing or unreadable/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
