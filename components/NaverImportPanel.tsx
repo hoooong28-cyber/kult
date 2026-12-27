@@ -9,10 +9,8 @@ import { getCurrentUser } from '@/lib/userStore';
 const STORAGE_KEY = 'kult_naver_imported_lists_v1';
 
 export default function NaverImportPanel({
-  onCountChange,
   onRequireAuth,
 }: {
-  onCountChange: (count: number) => void;
   onRequireAuth?: () => void;
 }) {
   const [url, setUrl] = useState('');
@@ -37,7 +35,6 @@ export default function NaverImportPanel({
   }, []);
 
   const places = useMemo(() => uniqueImportedPlaces(lists), [lists]);
-  useEffect(() => { onCountChange(places.length); }, [places.length, onCountChange]);
   const visible = places.filter(p => `${p.name} ${p.address} ${p.category}`.toLowerCase().includes(query.toLowerCase()));
 
   async function loadList(link: string) {
