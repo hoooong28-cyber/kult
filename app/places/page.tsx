@@ -76,7 +76,7 @@ export default function PlacesPage() {
       setShowFullMap(true);
       setTimeout(() => {
         const el = document.getElementById(window.location.hash.slice(1)) ?? document.getElementById('map-explore');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) el.scrollIntoView({ block: 'start' });
       }, 300);
     }
   }, []);
@@ -86,7 +86,7 @@ export default function PlacesPage() {
     setShowFullMap(true);
     setTimeout(() => {
       const el = document.getElementById('map-explore');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) el.scrollIntoView({ block: 'start' });
     }, 100);
   };
 
