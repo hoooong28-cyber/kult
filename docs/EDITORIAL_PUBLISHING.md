@@ -14,3 +14,8 @@ Do not add research drafts to the public dataset. Confirm edition, dates, prices
 Editorial pacing: Lead on a detail the reader can see, not an announcement recap. Pair each editorial beat with an image that reveals something new: the main design, a piece that changes the reading, or a small detail worth zooming in on. A short item can have one image; a collection story usually needs two or three distinct images, not a fixed quota. Captions tell readers what to look at. Keep release time, price, and purchase links in a separate reader-service section. Reference patterns: [POPEYE’s Tommy Hilfiger × FRGMT feature](https://popeyemagazine.jp/post-297998/) builds around a recognizable motif; [Hypebeast’s AAPE FW26 feature](https://hypebeast.com/2026/9/lngshot-aape-fall-winter-2026-collection-info) credits the campaign gallery and ends with buying information.
 
 BIGBANG × DOOLY uses the official Dooly shirt photo, plus the exact Time Cosmos raglan and sticker pack product shots with their gallery credits. Ganadi, Ilso and Lowkey mockup items stay outside News pending editorial review; Lowkey’s existing place and stories remain.
+
+Reader navigation (Dec 22 review): article headers link directly to the Korean
+heading inside the existing native disclosure. Mobile acceptance: tapping the
+link reveals the Korean heading, and opening the article without the fragment
+still shows English first. This does not change article URLs or canonical tags.
