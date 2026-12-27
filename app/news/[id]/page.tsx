@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName: 'KULT',
       publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt,
       ...(image ? { images: [{ url: absoluteSiteUrl(image.src), width: image.width, height: image.height, alt: image.alt }] } : {}),
     },
   };
@@ -46,6 +47,7 @@ export default async function NewsDetail({ params }: Props) {
     description: article.deck,
     inLanguage: 'en',
     datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
     publisher: { '@type': 'Organization', name: 'KULT', url: siteUrl },
     ...(article.author ? { author: { '@type': 'Organization', name: article.author, url: siteUrl } } : {}),
     ...(article.figures?.length ? { image: article.figures.map(({ src }) => absoluteSiteUrl(src)) } : {}),
@@ -72,7 +74,16 @@ export default async function NewsDetail({ params }: Props) {
       <article>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJson }} />
         <header className="mb-8 border-b border-[#e6dfd3] pb-7">
-          <p className="text-xs font-bold uppercase tracking-[.12em] text-stone-700">KULT · {article.category} · <time dateTime={article.publishedAt}>{article.publishedAt}</time></p>
+          <p className="text-xs font-bold uppercase tracking-[.12em] text-stone-700">
+            KULT · {article.category}
+            {!article.updatedAt && <> · <time dateTime={article.publishedAt}>{article.publishedAt}</time></>}
+          </p>
+          {article.updatedAt && (
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-stone-700">
+              <span>Published <time dateTime={article.publishedAt}>{article.publishedAt}</time></span>
+              <span>Updated <time dateTime={article.updatedAt}>{article.updatedAt}</time></span>
+            </p>
+          )}
           <h1 className="mt-4 font-serif text-3xl leading-tight sm:text-5xl">{article.title}</h1>
           <p className="mt-4 text-lg leading-7 text-stone-700">{article.deck}</p>
         </header>
