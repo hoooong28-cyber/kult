@@ -129,6 +129,7 @@ async function waitForRetry(ms: number, signal: AbortSignal): Promise<void> {
 }
 
 async function readBookmarkPage(endpoint: URL, request: typeof fetch, signal: AbortSignal): Promise<unknown> {
+  let requestUrl = endpoint.href;
   let lastError = new ImportError('네이버 응답을 읽을 수 없습니다. 잠시 후 다시 시도해주세요.');
   for (let attempt = 0; attempt <= MAX_PAGE_RETRIES && !signal.aborted; attempt++) {
     if (attempt > 0) {
@@ -137,10 +138,15 @@ async function readBookmarkPage(endpoint: URL, request: typeof fetch, signal: Ab
     }
     const attemptSignal = AbortSignal.any([signal, AbortSignal.timeout(12000)]);
     try {
-      const response = await request(endpoint.href, { signal: attemptSignal, redirect: 'error', cache: 'no-store', headers: { Accept: 'application/json' } });
+      const response = await request(requestUrl, { signal: attemptSignal, redirect: 'error', cache: 'no-store', headers: { Accept: 'application/json' } });
       if (!response.ok) {
         await response.body?.cancel();
         if (response.status < 500) throw new ImportError('네이버 목록을 불러오지 못했습니다. 공개 범위와 링크를 확인한 뒤 다시 시도해주세요.');
+        // The importer can use the bookmark fields when the upstream's optional
+        // place details are unavailable. Keep the same folder and page offset.
+        const bookmarksOnly = new URL(endpoint);
+        bookmarksOnly.searchParams.set('placeInfo', 'false');
+        requestUrl = bookmarksOnly.href;
         lastError = new ImportError('네이버가 목록을 보내지 못했습니다. 잠시 후 다시 시도해주세요.');
         continue;
       }
