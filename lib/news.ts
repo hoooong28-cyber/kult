@@ -1225,6 +1225,196 @@ const news: NewsArticle[] = [{
       "href": "https://english.visitseoul.net/PalaceArea/Bosingak-Pavilion-Bell-Ringing-Ceremony/ENP001904"
     }
   ]
+},
+{
+  "id": "goryeo-celadon-rabbit-incense-burner",
+  "author": "KULT",
+  "category": "Design",
+  "publishedAt": "2026-12-28",
+  "title": "Three Rabbits Hold Up This Goryeo Celadon Incense Burner",
+  "deck": "A closer look at a Korean incense burner, from its pierced lid to the tiny animals underneath. Turn it around in the National Museum of Korea’s 3D viewer.",
+  "paragraphs": [
+    "Three rabbits hold up this Goryeo celadon incense burner. In the National Museum of Korea’s frontal photograph, just one looks straight at you. To find the other two, follow the edge of the base.",
+    "First, take the lid off. In the museum’s photograph of the open burner, a flower appears where the sphere used to sit. Rows of petals curl up around a bowl just deep enough to hide the incense from view.",
+    "Put the lid back on and the path of the smoke comes into focus. A chain of circles wraps around the sphere. The potter cut right through the clay between them, giving the smoke dozens of ways out.",
+    "The rabbits perform a different trick. From the side, the platform looks almost as if it floats. Look down at either corner and a little head comes into view, tucked under the rim. The sculpted animals are the feet of the vessel.",
+    "Open the museum’s 3D model and turn the base slowly until the third rabbit comes around. Then open the third collection photograph for a view of the underside. From that angle you can see how far apart the potter set the three feet."
+  ],
+  "figures": [
+    {
+      "afterParagraph": 0,
+      "src": "/news/goryeo-celadon-rabbit-incense-burner/burner.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Pale green incense burner with a round lid and a rabbit facing forward",
+      "caption": "The whole burner stands just 15.3 cm tall.",
+      "credit": {
+        "label": "National Museum of Korea · 덕수2990 · 7",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 1,
+      "src": "/news/goryeo-celadon-rabbit-incense-burner/open.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "The pierced lid beside a bowl wrapped in overlapping petals",
+      "caption": "Incense burned in the bowl on the right.",
+      "credit": {
+        "label": "National Museum of Korea · 덕수2990 · 1",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 2,
+      "src": "/news/goryeo-celadon-rabbit-incense-burner/lid.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Interlocking circles pierced through the spherical celadon lid",
+      "caption": "Smoke escaped through the spaces between the rings.",
+      "credit": {
+        "label": "National Museum of Korea · 덕수2990 · 6",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    },
+    {
+      "afterParagraph": 3,
+      "src": "/news/goryeo-celadon-rabbit-incense-burner/rabbits.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "Two small rabbits visible beneath the flared base",
+      "caption": "Two rabbits share this view. The third is on the far side.",
+      "credit": {
+        "label": "National Museum of Korea · 덕수2990 · 4",
+        "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+      },
+      "license": {
+        "label": "KOGL Type 1",
+        "href": "https://www.kogl.or.kr/info/licenseType1.do"
+      }
+    }
+  ],
+  "korean": {
+    "title": "고려청자 향로 아래, 토끼 세 마리",
+    "paragraphs": [
+      "이 고려청자 향로를 받치고 있는 건 토끼 세 마리다. 국립중앙박물관의 정면 사진에서 눈이 마주치는 건 딱 한 마리. 나머지 두 마리를 찾으려면 받침 가장자리를 따라가야 한다.",
+      "먼저 뚜껑을 벗긴 사진을 보자. 동그란 공이 있던 자리에 꽃 한 송이가 남았다. 겹겹이 말려 올라간 꽃잎 안쪽에 향을 피우는 그릇이 숨어 있다.",
+      "뚜껑을 다시 얹어 보면 연기가 어디로 흘렀을지 짐작이 간다. 둥근 뚜껑을 감싼 고리와 고리 사이로 흙을 도려냈다. 무늬를 새기면서 연기가 빠져나갈 길도 수십 갈래 낸 셈이다.",
+      "받침을 옆에서 보면 살짝 공중에 떠 있는 듯하다. 양 끝을 내려다보면 가장자리 밑으로 작은 머리가 하나씩 보인다. 토끼가 그대로 그릇의 발이 됐다.",
+      "국립중앙박물관 3D 자료에서 받침을 천천히 돌리면 세 번째 토끼가 나타난다. 소장품 사진 세 번째 컷에서 향로 밑면을 보면 세 발이 얼마나 떨어져 있는지도 한눈에 들어온다."
+    ],
+    "figures": [
+      {
+        "afterParagraph": 0,
+        "src": "/news/goryeo-celadon-rabbit-incense-burner/burner.webp",
+        "width": 1200,
+        "height": 900,
+        "alt": "둥근 뚜껑 아래 정면을 향한 토끼가 보이는 청자 향로",
+        "caption": "뚜껑까지 높이 15.3cm.",
+        "credit": {
+          "label": "국립중앙박물관 · 덕수2990 · 7",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 1,
+        "src": "/news/goryeo-celadon-rabbit-incense-burner/open.webp",
+        "width": 1200,
+        "height": 800,
+        "alt": "왼쪽에 분리한 뚜껑과 오른쪽에 꽃잎이 겹친 몸통",
+        "caption": "오른쪽 꽃잎 안쪽에 향을 피웠다.",
+        "credit": {
+          "label": "국립중앙박물관 · 덕수2990 · 1",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 2,
+        "src": "/news/goryeo-celadon-rabbit-incense-burner/lid.webp",
+        "width": 1200,
+        "height": 800,
+        "alt": "고리가 이어지는 무늬를 뚫어 만든 둥근 청자 뚜껑",
+        "caption": "고리 사이 빈 곳으로 향 연기가 빠져나갔다.",
+        "credit": {
+          "label": "국립중앙박물관 · 덕수2990 · 6",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      },
+      {
+        "afterParagraph": 3,
+        "src": "/news/goryeo-celadon-rabbit-incense-burner/rabbits.webp",
+        "width": 1200,
+        "height": 800,
+        "alt": "받침 양 끝에서 향로를 떠받치는 토끼 두 마리",
+        "caption": "이쪽에서 두 마리가 보인다. 남은 한 마리는 반대편에 있다.",
+        "credit": {
+          "label": "국립중앙박물관 · 덕수2990 · 4",
+          "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+        },
+        "license": {
+          "label": "공공누리 제1유형",
+          "href": "https://www.kogl.or.kr/info/licenseType1.do"
+        }
+      }
+    ]
+  },
+  "sectionHeadings": {
+    "en": {
+      "1": "The bowl inside the flower",
+      "2": "Where the smoke goes",
+      "3": "Find the third rabbit"
+    },
+    "ko": {
+      "1": "꽃잎 안에 숨은 그릇",
+      "2": "연기가 나가는 길",
+      "3": "세 번째 토끼 찾기"
+    }
+  },
+  "productNote": "Online collection · National Museum of Korea · Deoksu 2990 · Checked December 28, 2026.",
+  "links": [
+    {
+      "label": "Explore the burner in 3D · 3D로 보기",
+      "href": "https://www.museum.go.kr/uploadfile/relic3D/duk002990/duk002990.html"
+    },
+    {
+      "label": "Collection photographs · 소장품 사진",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+    }
+  ],
+  "sources": [
+    {
+      "label": "National Museum of Korea · Deoksu 2990",
+      "href": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=1227&schM=view&searchId=treasure"
+    },
+    {
+      "label": "National Museum of Korea · Children’s Museum activity",
+      "href": "https://modu.museum.go.kr/explore/paper/20401"
+    }
+  ]
 }
 ];
 
