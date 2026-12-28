@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, cp, writeFile, rm } from 'node:fs/promises';
@@ -90,4 +91,32 @@ test('a valid-looking raster header with corrupt or truncated pixels fails each 
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test('each edition must declare the displayed dimensions, including EXIF rotation', async t => {
+  const a = clone();
+  const dir = await mkdtemp(join(tmpdir(), 'kult-photo-size-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const articleDir = join(dir, 'news', a.id);
+  await mkdir(articleDir, { recursive: true });
+  a.figures = a.figures.slice(0, 3);
+  for (const [i, fig] of a.figures.entries()) {
+    const name = i + '.jpg';
+    await sharp({ create: { width: 40, height: 20, channels: 3, background: ['red', 'blue', 'green'][i] } })
+      .withMetadata({ orientation: i === 0 ? 6 : 1 })
+      .jpeg().toFile(join(articleDir, name));
+    fig.src = `/news/${a.id}/${name}`;
+    fig.width = i === 0 ? 20 : 40;
+    fig.height = i === 0 ? 40 : 20;
+  }
+  a.korean.figures = structuredClone(a.figures);
+  assert.deepEqual((await validateNewsImages([a], dir)).errors, []);
+
+  // Raw dimensions ignore rotation. Even a proportional resize is inaccurate.
+  Object.assign(a.figures[0], { width: 40, height: 20 });
+  Object.assign(a.korean.figures[1], { width: 20, height: 10 });
+  assert.deepEqual((await validateNewsImages([a], dir)).errors, [
+    `${a.id} [en]: figure 1: declared 40x20, displayed 20x40`,
+    `${a.id} [ko]: figure 2: declared 20x10, displayed 40x20`,
+  ]);
 });
