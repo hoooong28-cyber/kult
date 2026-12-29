@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, cp, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { loadPublishedNews, validateNewsImages } from '../scripts/check-news-images.mjs';
 
@@ -119,4 +120,28 @@ test('each edition must declare the displayed dimensions, including EXIF rotatio
     `${a.id} [en]: figure 1: declared 40x20, displayed 20x40`,
     `${a.id} [ko]: figure 2: declared 20x10, displayed 40x20`,
   ]);
+});
+
+test('a fully transparent photo fails both editions but partial transparency is valid', async t => {
+  const a = structuredClone(articles.find(article => article.id === 'seoul-new-year-bell-2027'));
+  const dir = await mkdtemp(join(tmpdir(), 'kult-photo-alpha-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const articleDir = join(dir, 'news', a.id);
+  await cp(new URL('../public/news/' + a.id, import.meta.url), articleDir, { recursive: true });
+  const { src, width, height } = a.figures[0];
+  const target = join(dir, src.slice(1));
+  const photo = sharp(fileURLToPath(new URL('../public' + src, import.meta.url)));
+  const mask = Buffer.alloc(width * height);
+  const render = () => photo.clone().joinChannel(mask, {
+    raw: { width, height, channels: 1 },
+  }).webp().toFile(target);
+
+  await render();
+  assert.deepEqual((await validateNewsImages([a], dir)).errors, [
+    `${a.id} [en]: figure 1: fully transparent photo`,
+    `${a.id} [ko]: figure 1: fully transparent photo`,
+  ]);
+  mask.fill(255, width * 10);
+  await render();
+  assert.deepEqual((await validateNewsImages([a], dir)).errors, []);
 });

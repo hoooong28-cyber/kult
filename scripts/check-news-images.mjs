@@ -70,9 +70,13 @@ export async function validateNewsImages(articles, publicDir = join(root, 'publi
             try {
               // stats requires a complete pixel decode, not just metadata/header parsing.
               const image = sharp(bytes, { failOn: 'warning' });
-              await image.stats();
+              const { channels } = await image.stats();
+              const { autoOrient, hasAlpha } = await image.metadata();
               // Browsers apply EXIF orientation before displaying the photo.
-              decodeResults.set(hash, (await image.metadata()).autoOrient);
+              decodeResults.set(hash, {
+                ...autoOrient,
+                transparent: hasAlpha && channels.at(-1).max === 0,
+              });
             } catch {
               decodeResults.set(hash, false);
             }
@@ -81,6 +85,7 @@ export async function validateNewsImages(articles, publicDir = join(root, 'publi
           if (!size) errors.push(`${prefix}: photo cannot be fully decoded`);
           else if (size.width !== fig.width || size.height !== fig.height)
             errors.push(`${prefix}: declared ${fig.width}x${fig.height}, displayed ${size.width}x${size.height}`);
+          if (size?.transparent) errors.push(`${prefix}: fully transparent photo`);
           if (hashes.has(hash)) errors.push(`${prefix}: duplicate photo content`);
           hashes.add(hash);
         } catch { errors.push(`${prefix}: local photo missing or unreadable`); }
