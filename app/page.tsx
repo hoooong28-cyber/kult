@@ -35,7 +35,7 @@ export default function HomePage() {
             {lead ? <>
               <h1 id="cover-headline"><Link href={`/news/${lead.id}`}>{lead.title}</Link></h1>
               <p className={styles.deck}>{lead.deck}</p>
-              <Link className={styles.read} href={`/news/${lead.id}`}>Read the story <span aria-hidden="true">↗</span></Link>
+              <Link className={styles.read} href={`/news/${lead.id}`} aria-label={`Read the story: ${lead.title}`}>Read the story <span aria-hidden="true">↗</span></Link>
             </> : <>
               <h1 id="cover-headline">New from Korea</h1>
               <p className={styles.deck}>New releases from Korea and places worth knowing in Seoul.</p>
