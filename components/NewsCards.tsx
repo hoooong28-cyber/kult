@@ -18,7 +18,7 @@ export default function NewsCards({ home = false }: { home?: boolean }) {
       <ul className="grid gap-5 sm:grid-cols-2">
         {articles.map(article => (
           <li key={article.id}>
-            <Link href={`/news/${article.id}`} className="block h-full rounded-2xl border border-[#e6dfd3] p-5 transition-colors hover:border-[#bf703a] focus-visible:outline-2 focus-visible:outline-offset-4 sm:p-6">
+            <Link href={`/news/${article.id}`} aria-label={`${article.title} Read the story`} className="block h-full rounded-2xl border border-[#e6dfd3] p-5 transition-colors hover:border-[#bf703a] focus-visible:outline-2 focus-visible:outline-offset-4 sm:p-6">
               <p className="text-xs font-bold uppercase tracking-[.12em] text-stone-700">
                 {article.category} · <time dateTime={article.publishedAt}>{article.publishedAt}</time>
               </p>
