@@ -1230,7 +1230,7 @@ const news: NewsArticle[] = [{
   "id": "goryeo-celadon-rabbit-incense-burner",
   "author": "KULT",
   "category": "Design",
-  "publishedAt": "2026-12-28",
+  "publishedAt": "2027-01-01",
   "title": "Three Rabbits Hold Up This Goryeo Celadon Incense Burner",
   "deck": "A closer look at a Korean incense burner, from its pierced lid to the tiny animals underneath. Turn it around in the National Museum of Korea’s 3D viewer.",
   "paragraphs": [
