@@ -1230,7 +1230,7 @@ const news: NewsArticle[] = [{
   "id": "seoul-room-of-quiet-contemplation",
   "category": "Culture",
   "author": "KULT",
-  "publishedAt": "2026-12-27",
+  "publishedAt": "2027-01-01",
   "title": "Seoul’s Room of Quiet Contemplation After Dark",
   "deck": "See two pensive bodhisattvas at the National Museum of Korea on a free Wednesday or Saturday evening visit. Start with the crowns.",
   "paragraphs": [
@@ -1239,7 +1239,7 @@ const news: NewsArticle[] = [{
     "The surprise is how little metal it took to hold all that detail. The museum puts the thickness of this hollow casting at just two to four millimetres.",
     "On the other figure, three low curves trace the top of the head. The shoulders are bare. Follow the long, smooth line of the arm down to the lap and the bronze suddenly bunches up like cloth.",
     "Look where the fabric drops over the seat. One fold curls back on itself, then another hangs straight down. Move your eyes between the two statues and the busiest part of the sculpture has shifted from the crown to the knees.",
-    "On Wednesday, December 30, the museum stays open until 9 p.m., with last admission at 8:30 p.m. The permanent galleries are free. From the main hall, head up to the second floor and follow the signs for 사유의 방 near the donated collections.",
+    "The permanent galleries are free. From the main hall, head up to the second floor and follow the signs for 사유의 방 near the donated collections.",
     "The museum at 137 Seobinggo-ro, Yongsan-gu, Seoul opens at 9:30 a.m. Regular closing time is 5:30 p.m., or 9 p.m. on Wednesdays and Saturdays. Last admission is 30 minutes before closing. The museum is closed on January 1, 2027."
   ],
   "korean": {
@@ -1250,7 +1250,7 @@ const news: NewsArticle[] = [{
       "이 많은 장식을 떠낸 청동의 두께가 의외다. 국립중앙박물관에 따르면 속을 비워 주조한 이 반가사유상의 두께는 2~4㎜에 불과하다.",
       "다른 한 점은 관 위로 낮은 봉우리 세 개가 솟아 있다. 어깨는 훤히 드러나 있다. 매끈한 팔을 따라 무릎까지 내려오면 그제야 청동이 천처럼 구겨진다.",
       "의자 아래로 늘어진 옷자락을 보면 한 겹은 안으로 말리고 그 옆의 한 겹은 곧게 떨어진다. 두 점을 번갈아 보면 가장 눈이 바쁜 곳이 머리 위에서 무릎 아래로 옮겨 간다.",
-      "12월 30일 수요일은 밤 9시까지 문을 연다. 입장 마감은 저녁 8시 30분. 상설전시관은 무료다. 으뜸홀에서 2층으로 올라가 기증관 쪽 사유의 방 표지를 따라가면 된다.",
+      "상설전시관은 무료다. 으뜸홀에서 2층으로 올라가 기증관 쪽 사유의 방 표지를 따라가면 된다.",
       "서울 용산구 서빙고로 137. 오전 9시 30분에 문을 열고 수·토요일은 밤 9시, 나머지 요일은 오후 5시 30분에 닫는다. 입장은 폐관 30분 전까지다. 2027년 1월 1일은 휴관한다."
     ],
     "figures": [
@@ -1332,7 +1332,7 @@ const news: NewsArticle[] = [{
       "5": "03 / 용산에서 야간 관람하기"
     }
   },
-  "productNote": "Permanent collection · 2F · Free admission · Visitor information checked December 27, 2026.",
+  "productNote": "Permanent collection · 2F · Free admission · Visitor information checked January 1, 2027.",
   "coverLabel": "SEOUL / MUSEUM",
   "figures": [
     {
