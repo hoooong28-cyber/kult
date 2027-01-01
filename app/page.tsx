@@ -49,14 +49,14 @@ export default function HomePage() {
                 <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" decoding="async" />
               </Link>
               <figcaption className={styles.credit}>
-                <a href={image.credit.href}>Product image: {image.credit.label}</a>
+                <a href={image.credit.href}>Image credit: {image.credit.label}</a>
                 <span>{lead.category}</span>
               </figcaption>
             </figure> : lead.coverLabel && <Link href={`/news/${lead.id}`} className={styles.typeCover} aria-label={`Read: ${lead.title}`}>
               <span>Gentle Monster</span>
               <strong>{lead.coverLabel}</strong>
             </Link>}
-            <ul aria-label="Product links" className={styles.productLinks}>
+            <ul aria-label="Related links" className={styles.productLinks}>
               {lead.links.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}
             </ul>
           </div>}
